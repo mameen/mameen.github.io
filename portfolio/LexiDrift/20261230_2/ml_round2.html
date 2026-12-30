@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Round 2: we tested our model for real</title>
+<!-- The source of ml_round2.pdf. Change the words here, then run make.py. Colours: ../../brand/style.md. -->
+<style>
+  @page { size: 1080px 1350px; margin: 0 }
+  :root { --ld-bg: #F7F3EC; --ld-surface: #EFE9DF; --ld-ink: #1E1B18; --ld-accent: #B83B1E; --ld-accent-soft: #F7DDD5; --ld-line: #A79F92 }
+  * { box-sizing: border-box; margin: 0; print-color-adjust: exact }
+  body { font: 36px/1.45 Verdana, sans-serif; color: var(--ld-ink) }
+  section { width: 1080px; height: 1350px; padding: 90px 80px 130px; background: var(--ld-bg); position: relative; overflow: hidden; break-after: page; display: flex; flex-direction: column; justify-content: center; gap: 44px }
+  section:last-child { break-after: auto }
+  h1 { font-size: 104px; line-height: 1.1; color: var(--ld-accent) }
+  h2 { font-size: 68px; line-height: 1.18 }
+  .big { font-size: 46px; line-height: 1.35 }
+  .shot { width: 100%; border: 2px solid var(--ld-line); border-radius: 18px; display: block }
+  .crop { overflow: hidden; border: 2px solid var(--ld-line); border-radius: 18px }
+  .crop img { width: 100%; display: block }
+  .list { width: 720px; border-radius: 18px; display: block }
+  .card { background: var(--ld-surface); border: 2px solid var(--ld-line); border-radius: 24px; padding: 34px 40px }
+  .typed { font-size: 60px; display: flex; gap: 34px; align-items: center }
+  .typed b { background: var(--ld-accent-soft); border-radius: 12px; padding: 0 20px }
+  .steps { display: grid; gap: 30px }
+  .steps .card { display: flex; gap: 36px; align-items: center }
+  .steps i { flex: none; font: bold 64px Verdana; color: var(--ld-accent); width: 60px }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 30px }
+  .number { font-size: 92px; font-weight: bold; line-height: 1.15; color: var(--ld-accent) }
+  footer { position: absolute; left: 80px; right: 80px; bottom: 50px; display: flex; justify-content: space-between; align-items: center; font-size: 26px }
+  footer span { display: flex; align-items: center; gap: 16px }
+  footer img { width: 48px; border-radius: 10px }
+  a { color: var(--ld-accent) }
+  .note { font-size: 28px }
+  .flow { display: grid; gap: 14px; justify-items: center; text-align: center }
+  .flow .card { width: 100%; padding: 26px 36px }
+  .flow .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100% }
+  .flow .strong { background: var(--ld-accent); color: var(--ld-bg); border-color: var(--ld-accent) }
+  .flow span { font-size: 40px; line-height: 1; color: var(--ld-accent) }
+  .bars { display: grid; grid-template-columns: max-content 1fr; gap: 20px 28px; align-items: center }
+  .bars div { display: flex; align-items: center; gap: 18px; font-weight: bold; white-space: nowrap }
+  .bars div::before { content: ""; height: 46px; width: calc(var(--n) * 1%); background: var(--ld-accent); border-radius: 0 8px 8px 0 }
+  .bars .quiet::before { background: var(--ld-line) }
+  .tall div::before { height: 92px }
+  .tall { font-size: 36px }
+  .steps.tight { gap: 22px }
+  .steps.tight .card { padding: 26px 36px }
+  .rounds { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 16px; font-size: 32px; line-height: 1.3 }
+  .rounds > * { padding: 22px 20px; border-radius: 16px; background: var(--ld-surface); display: flex; align-items: center }
+  .rounds > :nth-child(3n + 1) { background: none; padding-left: 0 }
+  .rounds > b { background: none; padding-bottom: 0; font-size: 36px }
+  .rounds .now { background: var(--ld-accent-soft); font-weight: bold }
+  mark { background: var(--ld-accent-soft); color: inherit; border-radius: 8px; padding: 0 10px }
+  s { color: var(--ld-accent) }
+</style>
+
+<section>
+  <img src="../../brand/logo/png/logo-1024.png" width="500" alt="The LexiDrift chipmunk at its keyboard">
+  <h1>ML for typos, round 2</h1>
+  <p class="big">We gave our model a fair test. It made the app better, in a way we did not expect.</p>
+</section>
+
+<section>
+  <h2>What got better</h2>
+  <div class="rounds">
+    <b></b><b>Round 1</b><b>Round 2</b>
+    <p>A new misspelling, like becuase</p><p>only suggested</p><p class="now">fixed, about 2 in 3</p>
+    <p>A real word in the wrong place</p><p>left alone</p><p class="now">sometimes suggested</p>
+    <p>Sentences to learn from</p><p>212</p><p class="now">100,000</p>
+    <p>How we test</p><p>a test we had seen</p><p class="now">a locked test, once</p>
+  </div>
+  <p class="big">The first one needs no ML at all. Here is how we found that out.</p>
+  <p class="note">With the options as they come, except the second line: that one needs ML switched on. Real words that you often swap yourself were fixed in round 1 too, with ML on.</p>
+</section>
+
+<section>
+  <h2>Round 1 ended level.</h2>
+  <p>Our tiny model fixed about as many real typos as a simple rule without ML. So we changed three things:</p>
+  <div class="steps">
+    <div class="card"><i>1</i><p><b>More text</b><br>212 sentences → 100,000</p></div>
+    <div class="card"><i>2</i><p><b>Slips of real people</b><br>Half of the mistakes to learn from</p></div>
+    <div class="card"><i>3</i><p><b>A bigger model</b><br>4.4 → 11.2 million parameters</p></div>
+  </div>
+  <p class="note">The simple rule: take the closest common word, when it is close enough.</p>
+</section>
+
+<section>
+  <h2>First we wrote the rules. Then we locked them.</h2>
+  <div class="steps tight">
+    <div class="card"><p><b>Real typos,</b> marked in web texts.</p></div>
+    <div class="card"><p><b>260 to practise on.</b> Look as often as you like.</p></div>
+    <div class="card"><p><b>497 locked away.</b> For one test, at the end.</p></div>
+    <div class="card"><p><b>Three tries</b> at training. No more.</p></div>
+    <div class="card"><p><b>Beat the simple rule,</b> with the same limit on spoiling right words.</p></div>
+  </div>
+  <p>The goal: 15 more fixed out of every 100.</p>
+</section>
+
+<section>
+  <h2>Practice looked great.</h2>
+  <p>Fixed, out of 260 real typos:</p>
+  <div class="bars tall">
+    <p>Simple rule</p><div class="quiet" style="--n:66">89</div>
+    <p>+ try 1</p><div style="--n:74">100</div>
+    <p>+ try 2</p><div style="--n:73.3">99</div>
+    <p>+ try 3</p><div style="--n:79.3">107</div>
+  </div>
+  <p class="big">Seven more in every 100, and half as many wrong changes. Time to celebrate?</p>
+  <p class="note">Try 1: more text. Try 2: also slips of real people. Try 3: also the bigger model. For each try, the save we chose to report.</p>
+</section>
+
+<section>
+  <h2>Then we opened the locked test.</h2>
+  <p>Fixed, out of 497 real typos no model had been tested on:</p>
+  <div class="bars tall">
+    <p>Simple rule</p><div class="quiet" style="--n:72">162</div>
+    <p>+ our model</p><div style="--n:75.1">169</div>
+  </div>
+  <div class="card"><p class="number">+1.4 in 100</p><p>It could just as well be chance.</p></div>
+  <p class="big">No clear gain. Far from our goal of 15.</p>
+  <p class="note">95% range: from 1.4 fewer to 4.5 more. Right words changed: 139 and 145 of 113,591. We ran it once.</p>
+</section>
+
+<section>
+  <h2>Why did practice fool us?</h2>
+  <div class="two">
+    <div class="card"><p class="number">+6.9</p><p>in 100, on the practice typos</p></div>
+    <div class="card"><p class="number">+1.4</p><p>in 100, on the locked typos</p></div>
+  </div>
+  <p class="big">We picked the best of many versions on the practice typos. The best one is always a bit lucky.</p>
+  <p>And some of the slips it learned from came from those same practice texts.</p>
+  <p class="big"><b>Without the lock, we would have told you 6.9.</b></p>
+</section>
+
+<section>
+  <h2>One thing did hold up.</h2>
+  <div class="card big"><p>My brother is taller <s>then</s> → <mark><b>than</b></mark></p></div>
+  <p>A real word in the wrong place. A spelling rule never sees it. The model reads the sentence.</p>
+  <p>Fixed in the locked test, out of 248 such mistakes:</p>
+  <div class="bars tall">
+    <p>Simple rule</p><div class="quiet" style="--n:0.6">0</div>
+    <p>+ our model</p><div style="--n:40">16</div>
+  </div>
+  <p class="note">The bars show 0 and 16, not all 248: most of these mistakes are still missed. 7 became another wrong word. On misspelled words the simple rule was ahead, 162 to 153, but that can be chance.</p>
+</section>
+
+<section>
+  <h2>But it was wrong too often.</h2>
+  <p>Changing real words by itself, on the practice texts:</p>
+  <div class="two">
+    <div class="card"><p class="number">17</p><p>mistakes fixed</p></div>
+    <div class="card"><p class="number">31</p><p>right words spoiled</p></div>
+  </div>
+  <p class="big">Nobody wants a keyboard that breaks good words. So it does not get to.</p>
+  <p class="note">2 more mistakes became another wrong word. The practice texts have 59,333 right words.</p>
+</section>
+
+<section>
+  <h2>So now it only asks.</h2>
+  <div class="flow">
+    <div class="card big">My brother is taller <b>then</b></div>
+    <span>↓</span>
+    <div class="card strong big"><b>than</b> &nbsp;⇥ Tab</div>
+  </div>
+  <div class="steps tight">
+    <div class="card"><p><b>Right?</b> Press Tab.</p></div>
+    <div class="card"><p><b>Wrong?</b> Just keep typing. Your word stays.</p></div>
+  </div>
+  <p>We made it strict, so it speaks up rarely. About <b>1 in 3</b> suggestions was right.</p>
+  <p class="note">14 of 40, on the practice texts, so expect a little less. If you often make that same swap yourself, it does fix it.</p>
+</section>
+
+<section>
+  <h2>And the simple rule? It got the job.</h2>
+  <div class="card big"><p><s>becuase</s> → <mark><b>because</b></mark></p></div>
+  <div class="two">
+    <div class="card"><p class="number">2 in 3</p><p>misspelled words fixed, without any ML</p></div>
+    <div class="card"><p class="number" style="white-space: nowrap; font-size: 78px">0.24 ms</p><p>for one word</p></div>
+  </div>
+  <p>It is now on by default. Backspace brings your word back, and one switch turns it off.</p>
+  <p class="note">162 of 249 in the locked test; 26 became another wrong word. With mistakes like then for than counted too, it is 1 in 3. It also changed about 1 in 800 right words: rare ones that it does not know. English only.</p>
+</section>
+
+<section>
+  <h2>Bigger, and still quick</h2>
+  <div class="two">
+    <div class="card"><p class="number">11.2 M</p><p>parameters, from Google’s BERT-Mini</p></div>
+    <div class="card"><p class="number">22 MB</p><p>on disk</p></div>
+    <div class="card"><p class="number">4 ms</p><p>for one word, on one CPU thread</p></div>
+    <div class="card"><p class="number">5 min</p><p>to train, on one graphics card</p></div>
+  </div>
+  <p>The keyboard waits 40 ms at most. If the model is late, you just keep typing.</p>
+  <p class="note">Middle value on one computer: Ryzen 9 7900X, RTX 4090. A slower one was not tried.</p>
+</section>
+
+<section>
+  <h2>What we take with us</h2>
+  <div class="steps">
+    <div class="card"><i>1</i><p><b>Lock the test before you train.</b><br>Practice numbers flatter you.</p></div>
+    <div class="card"><i>2</i><p><b>Always race the simplest rule.</b><br>Ours was hard to beat.</p></div>
+    <div class="card"><i>3</i><p><b>Not sure? Ask, don’t act.</b><br>A wrong fix costs more than none.</p></div>
+  </div>
+  <p class="note">Still open: words that we kept out of training. There the simple rule fixed 949 of 1,089, and with the model only 480.</p>
+</section>
+
+<section>
+  <h2>The data</h2>
+  <div class="card"><p><b>Trained on:</b> 100,000 sentences from Tatoeba (tatoeba.org) and its contributors (CC BY 2.0 FR), and 212 of our own. We added the mistakes.</p></div>
+  <div class="card"><p><b>Tested on:</b> real typos marked in the Universal Dependencies English Web Treebank r2.19 (CC BY-SA 4.0). 109 slips to learn from came from its practice part.</p></div>
+  <div class="card"><p><b>Started from:</b> Google’s BERT-Mini (Apache 2.0).</p></div>
+  <p class="note">Nobody’s typing in LexiDrift was used. The web texts are not from people with dyslexia in particular.</p>
+</section>
+
+<section>
+  <h2>Try it. Doubt it. Tell us.</h2>
+  <img class="shot" src="options.png" alt="The options: Fix common typos is on. How it decides: Without ML is chosen, My habits + ML (trial) is below it">
+  <p>ML stays a trial, off by default. Everything runs on your computer, and what you type is not sent anywhere.</p>
+  <p class="big">The code, the model, the rules and every number are public:</p>
+  <p><a href="https://github.com/AlienTechSoftware/LexiDrift"><b>github.com/AlienTechSoftware/LexiDrift</b></a></p>
+  <p class="note">An early trial, in English. LexiDrift is a typing tool. It does not diagnose anything.</p>
+</section>
+
+<script>
+  const slides = document.querySelectorAll("section");
+  slides.forEach((slide, i) => {
+    const pictures = "";
+    slide.insertAdjacentHTML("beforeend",
+      `<footer><span><img src="../../brand/logo/png/logo-face-128.png" alt="">LexiDrift</span><span>${pictures}</span><span>${i + 1} / ${slides.length}</span></footer>`);
+  });
+  // For make.py: the slides whose content does not fit above the footer.
+  addEventListener("load", () => {
+    const tooFull = [...slides].flatMap((slide, i) => {
+      const page = slide.getBoundingClientRect();
+      const boxes = [...slide.children].filter((c) => c.tagName !== "FOOTER").map((c) => c.getBoundingClientRect());
+      const fits = boxes.every((b) => b.top >= page.top + 60 && b.bottom <= page.bottom - 110 && b.right <= page.right - 60);
+      return fits ? [] : [i + 1];
+    });
+    document.documentElement.dataset.tooFull = tooFull.join(" ");
+  });
+</script>
+</html>

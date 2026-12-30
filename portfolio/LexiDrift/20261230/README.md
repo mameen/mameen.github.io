@@ -24,6 +24,8 @@ new training, change them here too.
 Corrected on 2026-12-30: the first version compared the model only with habits, and called it 3.5 times as good. A simple fixer without
 ML fixes more in the same test.
 
+This is round 1, and stays as it was. What came next: [round 2](../20261230_2/README.md).
+
 ## Charts
 
 [charts/ml_results.embedded.html](charts/ml_results.embedded.html) is an interactive page with ten charts on the same model. It is
