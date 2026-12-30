@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Meet LexiDrift</title>
+<!-- The source of intro.pdf. Change the words here, then run make.py. Colours: ../../brand/style.md. -->
+<style>
+  @page { size: 1080px 1350px; margin: 0 }
+  :root { --ld-bg: #F7F3EC; --ld-surface: #EFE9DF; --ld-ink: #1E1B18; --ld-accent: #B83B1E; --ld-accent-soft: #F7DDD5; --ld-line: #A79F92 }
+  * { box-sizing: border-box; margin: 0; print-color-adjust: exact }
+  body { font: 36px/1.45 Verdana, sans-serif; color: var(--ld-ink) }
+  section { width: 1080px; height: 1350px; padding: 90px 80px 130px; background: var(--ld-bg); position: relative; overflow: hidden; break-after: page; display: flex; flex-direction: column; justify-content: center; gap: 44px }
+  section:last-child { break-after: auto }
+  h1 { font-size: 104px; line-height: 1.1; color: var(--ld-accent) }
+  h2 { font-size: 68px; line-height: 1.18 }
+  .big { font-size: 46px; line-height: 1.35 }
+  .shot { width: 100%; border: 2px solid var(--ld-line); border-radius: 18px; display: block }
+  .crop { overflow: hidden; border: 2px solid var(--ld-line); border-radius: 18px }
+  .crop img { width: 100%; display: block }
+  .list { width: 720px; border-radius: 18px; display: block }
+  .card { background: var(--ld-surface); border: 2px solid var(--ld-line); border-radius: 24px; padding: 34px 40px }
+  .typed { font-size: 60px; display: flex; gap: 34px; align-items: center }
+  .typed b { background: var(--ld-accent-soft); border-radius: 12px; padding: 0 20px }
+  .steps { display: grid; gap: 30px }
+  .steps .card { display: flex; gap: 36px; align-items: center }
+  .steps i { flex: none; font: bold 64px Verdana; color: var(--ld-accent); width: 60px }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 30px }
+  .number { font-size: 92px; font-weight: bold; line-height: 1.15; color: var(--ld-accent) }
+  footer { position: absolute; left: 80px; right: 80px; bottom: 50px; display: flex; justify-content: space-between; align-items: center; font-size: 26px }
+  footer span { display: flex; align-items: center; gap: 16px }
+  footer img { width: 48px; border-radius: 10px }
+  a { color: var(--ld-accent) }
+  .note { font-size: 28px }
+</style>
+
+<section>
+  <img src="../../brand/logo/png/logo-1024.png" width="560" alt="The LexiDrift chipmunk at its keyboard">
+  <h1>LexiDrift</h1>
+  <p class="big">A typing app that learns how <b>you</b> mistype, so your own mistakes can be fixed.</p>
+  <p>Made with dyslexia and ADHD in mind.</p>
+</section>
+
+<section>
+  <h2>Your typos have a pattern.</h2>
+  <div class="card typed">teh <span>→</span> <b>the</b></div>
+  <div class="card typed">dack <span>→</span> <b>back</b></div>
+  <div class="card typed">recieve <span>→</span> <b>receive</b></div>
+  <p class="big">Swapped letters. The key next door. The same slip, again and again.</p>
+  <p class="big">LexiDrift learns yours.</p>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="card"><i>1</i><p><b>See or hear a short line.</b><br>Words, paragraphs, or your own text.</p></div>
+    <div class="card"><i>2</i><p><b>Type it.</b><br>It notes each key, its timing, and how far off a slip was.</p></div>
+    <div class="card"><i>3</i><p><b>See your pattern.</b><br>A map of your own mistakes.</p></div>
+    <div class="card"><i>4</i><p><b>Get your own corrector.</b><br>A small file with what it learned from you.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>The only one to beat is you.</h2>
+  <img class="shot" src="../../howto/images/gauges.png" alt="Three gauges after a round: right first time, words a minute, and mistakes you fixed">
+  <p class="big">A star for your own best. No streaks, no rankings, nothing flashing.</p>
+</section>
+
+<section>
+  <h2>See where your fingers drift.</h2>
+  <img class="shot" src="../../howto/images/map.png" alt="A keyboard where the keys missed most are reddest, and a line from b to d">
+  <p>The redder the key, the more often it was missed. Here, <b>d</b> is typed for <b>b</b>.</p>
+</section>
+
+<section>
+  <h2>When unsure, it leaves your word alone.</h2>
+  <div class="two">
+    <div class="card"><p class="number">0</p><p>of 1,302 right words spoiled</p></div>
+    <div class="card"><p class="number">53</p><p>of 156 mistyped words fixed</p></div>
+  </div>
+  <p class="big">A wrong correction is worse than none.</p>
+  <p class="note">An early test on made-up typing, not on real people. 2 mistyped words became another wrong word. Real typing may differ.</p>
+</section>
+
+<section>
+  <h2>It is a real Windows keyboard.</h2>
+  <img class="list" src="keyboard-list.png" alt="The Windows keyboard list: LexiDrift is there for English and for Arabic, below the usual keyboards">
+  <p class="big">Press <b>Windows + Space</b> and pick LexiDrift, like any other keyboard. In English or Arabic.</p>
+  <p class="note">Early version: still being tested in everyday programs.</p>
+</section>
+
+<section>
+  <h2>Easy to read, your way.</h2>
+  <img class="shot" src="../../howto/images/contrast.png" alt="The app in its High Contrast theme">
+  <p class="big">9 colour themes, each light and dark. High Contrast is one of them.</p>
+  <p>The app speaks 8 languages. The guide comes in 23.</p>
+</section>
+
+<section>
+  <h2>Private by design. Built in Rust.</h2>
+  <div class="steps">
+    <div class="card"><p><b>Your typing stays on your computer.</b></p></div>
+    <div class="card"><p><b>Works today on Windows:</b> practice, reports, the mistake map and your corrector.</p></div>
+    <div class="card"><p><b>Early version:</b> the keyboard that fixes your typing in other programs.</p></div>
+  </div>
+  <p class="big">Look at the code, try it, tell us what you think:</p>
+  <p><a href="https://github.com/AlienCraftSoftware/LexiDrift"><b>github.com/AlienCraftSoftware/LexiDrift</b></a></p>
+  <p class="note">LexiDrift is a typing tool. It does not diagnose anything.</p>
+</section>
+
+<script>
+  const slides = document.querySelectorAll("section");
+  slides.forEach((slide, i) => {
+    const pictures = slide.querySelector(".shot") ? "Picture: made-up typing" : "";
+    slide.insertAdjacentHTML("beforeend",
+      `<footer><span><img src="../../brand/logo/png/logo-face-128.png" alt="">LexiDrift</span><span>${pictures}</span><span>${i + 1} / ${slides.length}</span></footer>`);
+  });
+  // For make.py: the slides whose content does not fit above the footer.
+  addEventListener("load", () => {
+    const tooFull = [...slides].flatMap((slide, i) => {
+      const page = slide.getBoundingClientRect();
+      const boxes = [...slide.children].filter((c) => c.tagName !== "FOOTER").map((c) => c.getBoundingClientRect());
+      const fits = boxes.every((b) => b.top >= page.top + 60 && b.bottom <= page.bottom - 110 && b.right <= page.right - 60);
+      return fits ? [] : [i + 1];
+    });
+    document.documentElement.dataset.tooFull = tooFull.join(" ");
+  });
+</script>
+</html>
