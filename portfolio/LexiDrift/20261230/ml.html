@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>A tiny model for your typos</title>
+<!-- The source of ml.pdf. Change the words here, then run make.py. Colours: ../../brand/style.md. -->
+<style>
+  @page { size: 1080px 1350px; margin: 0 }
+  :root { --ld-bg: #F7F3EC; --ld-surface: #EFE9DF; --ld-ink: #1E1B18; --ld-accent: #B83B1E; --ld-accent-soft: #F7DDD5; --ld-line: #A79F92 }
+  * { box-sizing: border-box; margin: 0; print-color-adjust: exact }
+  body { font: 36px/1.45 Verdana, sans-serif; color: var(--ld-ink) }
+  section { width: 1080px; height: 1350px; padding: 90px 80px 130px; background: var(--ld-bg); position: relative; overflow: hidden; break-after: page; display: flex; flex-direction: column; justify-content: center; gap: 44px }
+  section:last-child { break-after: auto }
+  h1 { font-size: 104px; line-height: 1.1; color: var(--ld-accent) }
+  h2 { font-size: 68px; line-height: 1.18 }
+  .big { font-size: 46px; line-height: 1.35 }
+  .shot { width: 100%; border: 2px solid var(--ld-line); border-radius: 18px; display: block }
+  .crop { overflow: hidden; border: 2px solid var(--ld-line); border-radius: 18px }
+  .crop img { width: 100%; display: block }
+  .list { width: 720px; border-radius: 18px; display: block }
+  .card { background: var(--ld-surface); border: 2px solid var(--ld-line); border-radius: 24px; padding: 34px 40px }
+  .typed { font-size: 60px; display: flex; gap: 34px; align-items: center }
+  .typed b { background: var(--ld-accent-soft); border-radius: 12px; padding: 0 20px }
+  .steps { display: grid; gap: 30px }
+  .steps .card { display: flex; gap: 36px; align-items: center }
+  .steps i { flex: none; font: bold 64px Verdana; color: var(--ld-accent); width: 60px }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 30px }
+  .number { font-size: 92px; font-weight: bold; line-height: 1.15; color: var(--ld-accent) }
+  footer { position: absolute; left: 80px; right: 80px; bottom: 50px; display: flex; justify-content: space-between; align-items: center; font-size: 26px }
+  footer span { display: flex; align-items: center; gap: 16px }
+  footer img { width: 48px; border-radius: 10px }
+  a { color: var(--ld-accent) }
+  .note { font-size: 28px }
+  .flow { display: grid; gap: 14px; justify-items: center; text-align: center }
+  .flow .card { width: 100%; padding: 26px 36px }
+  .flow .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100% }
+  .flow .strong { background: var(--ld-accent); color: var(--ld-bg); border-color: var(--ld-accent) }
+  .flow span { font-size: 40px; line-height: 1; color: var(--ld-accent) }
+  .bars { display: grid; grid-template-columns: max-content 1fr; gap: 20px 28px; align-items: center }
+  .bars div { display: flex; align-items: center; gap: 18px; font-weight: bold; white-space: nowrap }
+  .bars div::before { content: ""; height: 46px; width: calc(var(--n) * 1%); background: var(--ld-accent); border-radius: 0 8px 8px 0 }
+  .bars .quiet::before { background: var(--ld-line) }
+  .tall div::before { height: 92px }
+  .tall { font-size: 36px }
+  .steps.tight { gap: 22px }
+  .steps.tight .card { padding: 26px 36px }
+  mark { background: var(--ld-accent-soft); color: inherit; border-radius: 8px; padding: 0 10px }
+  s { color: var(--ld-accent) }
+</style>
+
+<section>
+  <img src="../../brand/logo/png/logo-1024.png" width="500" alt="The LexiDrift chipmunk at its keyboard">
+  <h1>A tiny model for your typos</h1>
+  <p class="big">Why LexiDrift tries machine learning, how it learns, and what came out so far.</p>
+</section>
+
+<section>
+  <h2>Why? Counting only knows the past.</h2>
+  <p>LexiDrift counts <b>your</b> usual mistakes and fixes those. Fast, clear, and very safe. But it has two blind spots:</p>
+  <div class="steps">
+    <div class="card"><i>1</i><p><b>A slip you never made before.</b><br>There is nothing to count yet.</p></div>
+    <div class="card"><i>2</i><p><b>A real word in the wrong place.</b><br>No spelling list can see it.</p></div>
+  </div>
+  <div class="card"><p class="number">46 of 368</p><p>mistakes fixed in our test, by habits alone</p></div>
+</section>
+
+<section>
+  <h2>The sentence knows.</h2>
+  <div class="card big"><p>I got a letter <s>form</s> → <mark><b>from</b></mark></p></div>
+  <div class="card big"><p>Please fill in the <mark><b>form</b></mark></p></div>
+  <p class="big">The same word: wrong in one sentence, right in the other. Rules cannot list every sentence. A model can read this one.</p>
+  <p class="note">Real answers of our model, for someone who mixes up these two words often. For anyone else it leaves both alone.</p>
+</section>
+
+<section>
+  <h2>Habits first. Then the model. Then a gate.</h2>
+  <div class="flow">
+    <div class="card"><b>You press Space</b></div>
+    <span>↓</span>
+    <div class="card"><b>1. Your habits</b><br>Known mistake? Fixed. Done.</div>
+    <span>↓</span>
+    <div class="card"><b>2. The model</b><br>Scores up to 12 real words for this sentence</div>
+    <span>↓</span>
+    <div class="card strong"><b>3. The gate</b><br>Clearly better? If not, your word stays.</div>
+  </div>
+  <p>It only picks from a list of words. So it cannot invent one.</p>
+</section>
+
+<section>
+  <h2>The model’s shape</h2>
+  <div class="flow" style="gap: 20px">
+    <div class="pair">
+      <div class="card"><b>The sentence</b><br>and what you typed</div>
+      <div class="card"><b>9 facts</b><br>about each slip</div>
+    </div>
+    <div class="pair">
+      <div class="card"><b>BERT-Tiny</b><br>2 layers, 128 wide</div>
+      <div class="card"><b>Slip part</b><br>9 → 32 → 1</div>
+    </div>
+    <span>↓</span>
+    <div class="card strong"><b>One score for each word</b></div>
+  </div>
+  <div class="two">
+    <div class="card"><p class="number">4.4 M</p><p>parameters</p></div>
+    <div class="card"><p class="number">8.8 MB</p><p>on disk</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Training data: nobody’s real typing</h2>
+  <p>Right sentences and single words. We add the mistakes ourselves, new ones each time: <b>512,000 examples</b>.</p>
+  <div class="bars">
+    <p>Letters swapped</p><div style="--n:60">30%</div>
+    <p>Letter missing</p><div style="--n:40">20%</div>
+    <p>Key next door</p><div style="--n:40">20%</div>
+    <p>Letter doubled</p><div style="--n:30">15%</div>
+    <p>Sounds or looks alike</p><div style="--n:20">10%</div>
+    <p>Wrong vowel</p><div style="--n:10">5%</div>
+  </div>
+  <p>Half of the words are typed right, so it also learns to <b>leave words alone</b>.</p>
+  <p class="note">The chart is for made-up slips. 1 in 4 mistakes is a mixed-up real word instead, like form for from. Only 212 sentences so far, and a list of 21,721 words. English only.</p>
+</section>
+
+<section>
+  <h2>RLHF: you correct our correction</h2>
+  <div class="steps tight">
+    <div class="card"><i>1</i><p>Say you type <b>teh</b>. We make it <s>ten</s>.</p></div>
+    <div class="card"><i>2</i><p>You press Backspace and type <mark><b>the</b></mark>.</p></div>
+    <div class="card"><i>3</i><p>That is feedback: <b>the</b> is right, <b>ten</b> was refused.</p></div>
+    <div class="card"><i>4</i><p>In refining, <b>the</b> must clearly beat <b>ten</b>.</p></div>
+  </div>
+  <p>The usual RLHF trains a second model to guess what people like. You already gave the right answer, so we learn from it <b>directly</b>, close to a method called DPO.</p>
+</section>
+
+<section>
+  <h2>A new model has to earn its place.</h2>
+  <div class="steps tight">
+    <div class="card"><p><b>At least 20 different corrections</b> to start.</p></div>
+    <div class="card"><p><b>1 in 4 is kept apart</b> to test on, never to train on.</p></div>
+    <div class="card"><p><b>Half is general text,</b> so it does not forget.</p></div>
+    <div class="card"><p><b>Not better? Thrown away.</b></p></div>
+    <div class="card"><p><b>Yours stays yours,</b> in your own folder.</p></div>
+  </div>
+  <p class="note">So far no gain is shown. We tried 6 made-up people: 4 gave too few corrections, and for 2 the new model was no better. Refining is a command you start yourself.</p>
+</section>
+
+<section>
+  <h2>Trained on a GPU. Runs on your CPU.</h2>
+  <div class="two">
+    <div class="card"><p class="number">1 ms</p><p>for one word, in Rust, on one CPU thread</p></div>
+    <div class="card"><p class="number">3 ms</p><p>with the trip from the keyboard to the app and back</p></div>
+  </div>
+  <p>All 4,000 training steps:</p>
+  <div class="bars">
+    <p>Graphics card</p><div style="--n:2.5">about 2 minutes</div>
+    <p>Processor</p><div class="quiet" style="--n:50">about 40 minutes</div>
+  </div>
+  <p>The keyboard waits 40 ms at most. If the model is late, you just keep typing.</p>
+  <p class="note">Middle values on one computer: Ryzen 9 7900X, RTX 4090. The 40 minutes are worked out from 20 steps.</p>
+</section>
+
+<section>
+  <h2>The outcome: not better yet</h2>
+  <p>Fixed in our <b>made-up</b> test, out of 368 mistakes:</p>
+  <div class="bars tall">
+    <p>Habits</p><div class="quiet" style="--n:18">46</div>
+    <p>Simple fixer</p><div class="quiet" style="--n:76">194</div>
+    <p>Our model</p><div style="--n:64">164</div>
+  </div>
+  <p>The simple fixer has no ML. It takes the closest common word, when that is close enough.</p>
+  <p class="note">Mistakes that became another wrong word: habits 0, simple fixer 25, model 21. Each was tested alone, on made-up typing in 22 sentences. We had seen this test before the last changes. A fair answer needs new, real sentences.</p>
+</section>
+
+<section>
+  <h2>On typos of real people: a tie</h2>
+  <p>Fixed, out of 260 marked typos in <b>real</b> web texts:</p>
+  <div class="bars tall">
+    <p>Simple fixer</p><div class="quiet" style="--n:76">89</div>
+    <p>+ our model</p><div style="--n:73">86</div>
+  </div>
+  <div class="card"><p class="number">9, not 19</p><p>typos became another wrong word, once our model helped.</p></div>
+  <p class="note">This simple fixer also knows how common a word is. Both may change equally few right words, about 1 in 1,000. This is the part for practice, and 3 more or less can be chance. 497 other typos are kept apart for one final test.</p>
+</section>
+
+<section>
+  <h2>What we learned</h2>
+  <div class="card"><p class="number">15 of 112</p><p>fixed by the model, when the word was not in its training sentences. The simple fixer: 74. It has seen only 212 sentences.</p></div>
+  <div class="card"><p class="number">4 of 784</p><p>right words that it did not know were changed by the model. The simple fixer: 210.</p></div>
+  <p class="big">So the model does not find more. It makes fewer wrong changes.</p>
+  <p class="note">Both numbers are from the made-up test. The 784 were single words from the model’s own list, hidden from both. Not real names, and not in a sentence.</p>
+</section>
+
+<section>
+  <h2>The data</h2>
+  <div class="card"><p><b>Trained on:</b> 212 sentences of our own, with made-up mistakes. It started from Google’s BERT-Tiny (Apache 2.0).</p></div>
+  <div class="card"><p><b>Tested on:</b> our made-up typing, and real typos from the Universal Dependencies English Web Treebank r2.19 (CC BY-SA 4.0).</p></div>
+  <div class="card"><p><b>Ready, not used yet:</b> 2 million sentences from Tatoeba (tatoeba.org) and its contributors (CC BY 2.0 FR).</p></div>
+  <p class="note">Nobody’s typing in LexiDrift was used. Links, licences and the script to get the texts are in ML/texts.</p>
+</section>
+
+<section>
+  <h2>A trial. Off by default.</h2>
+  <div class="crop" style="height: 176px; flex: none"><img src="../../howto/images/keyboard.png" style="margin: -497px 0 0 -20px" alt="The options: My habits only is chosen, My habits + ML (trial) is below it"></div>
+  <div class="steps tight">
+    <div class="card"><p><b>Runs on your computer.</b> What you type is not sent anywhere.</p></div>
+    <div class="card"><p><b>Public.</b> The code, the model and the made-up data.</p></div>
+  </div>
+  <p class="big">Look inside, and tell us what you would try next:</p>
+  <p><a href="https://github.com/AlienCraftSoftware/LexiDrift"><b>github.com/AlienCraftSoftware/LexiDrift</b></a></p>
+  <p class="note">An early trial, in English. LexiDrift is a typing tool. It does not diagnose anything.</p>
+</section>
+
+<script>
+  const slides = document.querySelectorAll("section");
+  slides.forEach((slide, i) => {
+    const pictures = slide.querySelector(".shot") ? "Picture: made-up typing" : "";
+    slide.insertAdjacentHTML("beforeend",
+      `<footer><span><img src="../../brand/logo/png/logo-face-128.png" alt="">LexiDrift</span><span>${pictures}</span><span>${i + 1} / ${slides.length}</span></footer>`);
+  });
+  // For make.py: the slides whose content does not fit above the footer.
+  addEventListener("load", () => {
+    const tooFull = [...slides].flatMap((slide, i) => {
+      const page = slide.getBoundingClientRect();
+      const boxes = [...slide.children].filter((c) => c.tagName !== "FOOTER").map((c) => c.getBoundingClientRect());
+      const fits = boxes.every((b) => b.top >= page.top + 60 && b.bottom <= page.bottom - 110 && b.right <= page.right - 60);
+      return fits ? [] : [i + 1];
+    });
+    document.documentElement.dataset.tooFull = tooFull.join(" ");
+  });
+</script>
+</html>

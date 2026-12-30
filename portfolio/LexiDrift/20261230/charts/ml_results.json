@@ -1,0 +1,3956 @@
+{
+ "tested": "2026-12-29",
+ "typos": {
+  "documents": 373,
+  "ways": [
+   {
+    "name": "simple fixer",
+    "right": {
+     "of": 59333,
+     "changed": 59
+    },
+    "groups": [
+     {
+      "name": "real mistakes",
+      "Fixed": 89,
+      "Changed to a wrong word": 19,
+      "Left alone": 152
+     },
+     {
+      "name": "of these, not a word",
+      "Fixed": 89,
+      "Changed to a wrong word": 19,
+      "Left alone": 23
+     },
+     {
+      "name": "of these, another real word",
+      "Fixed": 0,
+      "Changed to a wrong word": 0,
+      "Left alone": 129
+     },
+     {
+      "name": "words kept out of training",
+      "Fixed": 728,
+      "Changed to a wrong word": 80,
+      "Left alone": 31
+     }
+    ]
+   },
+   {
+    "name": "with neighbour counts",
+    "right": {
+     "of": 59333,
+     "changed": 59
+    },
+    "groups": [
+     {
+      "name": "real mistakes",
+      "Fixed": 90,
+      "Changed to a wrong word": 19,
+      "Left alone": 151
+     },
+     {
+      "name": "of these, not a word",
+      "Fixed": 89,
+      "Changed to a wrong word": 19,
+      "Left alone": 23
+     },
+     {
+      "name": "of these, another real word",
+      "Fixed": 1,
+      "Changed to a wrong word": 0,
+      "Left alone": 128
+     },
+     {
+      "name": "words kept out of training",
+      "Fixed": 728,
+      "Changed to a wrong word": 80,
+      "Left alone": 31
+     }
+    ]
+   },
+   {
+    "name": "with the model",
+    "right": {
+     "of": 59333,
+     "changed": 55
+    },
+    "groups": [
+     {
+      "name": "real mistakes",
+      "Fixed": 86,
+      "Changed to a wrong word": 9,
+      "Left alone": 165
+     },
+     {
+      "name": "of these, not a word",
+      "Fixed": 85,
+      "Changed to a wrong word": 9,
+      "Left alone": 37
+     },
+     {
+      "name": "of these, another real word",
+      "Fixed": 1,
+      "Changed to a wrong word": 0,
+      "Left alone": 128
+     },
+     {
+      "name": "words kept out of training",
+      "Fixed": 573,
+      "Changed to a wrong word": 55,
+      "Left alone": 211
+     }
+    ]
+   },
+   {
+    "name": "the model alone",
+    "right": {
+     "of": 59333,
+     "changed": 55
+    },
+    "groups": [
+     {
+      "name": "real mistakes",
+      "Fixed": 72,
+      "Changed to a wrong word": 18,
+      "Left alone": 170
+     },
+     {
+      "name": "of these, not a word",
+      "Fixed": 70,
+      "Changed to a wrong word": 18,
+      "Left alone": 43
+     },
+     {
+      "name": "of these, another real word",
+      "Fixed": 2,
+      "Changed to a wrong word": 0,
+      "Left alone": 127
+     },
+     {
+      "name": "words kept out of training",
+      "Fixed": 424,
+      "Changed to a wrong word": 98,
+      "Left alone": 317
+     }
+    ]
+   }
+  ]
+ },
+ "gate": 1.653,
+ "mistakes": 368,
+ "right_words": 2728,
+ "unknown": 784,
+ "sentences": 22,
+ "strange_right": 16,
+ "outcomes": [
+  {
+   "name": "Habits",
+   "Fixed": 46,
+   "Changed to a wrong word": 0,
+   "Left alone": 322,
+   "spoiled": 0
+  },
+  {
+   "name": "Model",
+   "Fixed": 164,
+   "Changed to a wrong word": 21,
+   "Left alone": 183,
+   "spoiled": 0,
+   "changed": 4
+  },
+  {
+   "name": "Simple fixer, careful",
+   "Fixed": 194,
+   "Changed to a wrong word": 25,
+   "Left alone": 149,
+   "spoiled": 0,
+   "changed": 210
+  },
+  {
+   "name": "Simple fixer, always on",
+   "Fixed": 220,
+   "Changed to a wrong word": 37,
+   "Left alone": 111,
+   "spoiled": 16,
+   "changed": 712
+  }
+ ],
+ "careful": 0.8,
+ "known": {
+  "fixed": 215,
+  "wrong": 21,
+  "spoiled": 0
+ },
+ "new": [
+  {
+   "name": "A mistake this person never made before",
+   "who": "Model",
+   "Fixed": 87,
+   "Changed to a wrong word": 16,
+   "Left alone": 105
+  },
+  {
+   "name": "A mistake this person never made before",
+   "who": "Simple fixer, careful",
+   "Fixed": 123,
+   "Changed to a wrong word": 14,
+   "Left alone": 71
+  },
+  {
+   "name": "A word that is not in the training sentences",
+   "who": "Model",
+   "Fixed": 15,
+   "Changed to a wrong word": 15,
+   "Left alone": 82
+  },
+  {
+   "name": "A word that is not in the training sentences",
+   "who": "Simple fixer, careful",
+   "Fixed": 74,
+   "Changed to a wrong word": 9,
+   "Left alone": 29
+  }
+ ],
+ "flows": [
+  {
+   "path": [
+    "Another real word",
+    "Not in its 12",
+    "Left alone"
+   ],
+   "count": 4
+  },
+  {
+   "path": [
+    "Another real word",
+    "Other word first",
+    "Left alone"
+   ],
+   "count": 24
+  },
+  {
+   "path": [
+    "Another real word",
+    "Right word first",
+    "Left alone"
+   ],
+   "count": 83
+  },
+  {
+   "path": [
+    "Not a word",
+    "Not in its 12",
+    "Left alone"
+   ],
+   "count": 2
+  },
+  {
+   "path": [
+    "Not a word",
+    "Other word first",
+    "Changed to a wrong word"
+   ],
+   "count": 21
+  },
+  {
+   "path": [
+    "Not a word",
+    "Other word first",
+    "Left alone"
+   ],
+   "count": 25
+  },
+  {
+   "path": [
+    "Not a word",
+    "Right word first",
+    "Fixed"
+   ],
+   "count": 164
+  },
+  {
+   "path": [
+    "Not a word",
+    "Right word first",
+    "Left alone"
+   ],
+   "count": 45
+  }
+ ],
+ "roc": [
+  {
+   "name": "All words",
+   "mistakes": 368,
+   "right": 2728,
+   "series": [
+    {
+     "name": "Whole score",
+     "auc": 0.9517,
+     "low": 0.928,
+     "high": 0.973,
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       52
+      ],
+      [
+       12,
+       52
+      ],
+      [
+       12,
+       64
+      ],
+      [
+       30,
+       64
+      ],
+      [
+       30,
+       168
+      ],
+      [
+       44,
+       168
+      ],
+      [
+       44,
+       212
+      ],
+      [
+       60,
+       212
+      ],
+      [
+       60,
+       216
+      ],
+      [
+       76,
+       216
+      ],
+      [
+       76,
+       225
+      ],
+      [
+       88,
+       225
+      ],
+      [
+       88,
+       226
+      ],
+      [
+       116,
+       226
+      ],
+      [
+       116,
+       249
+      ],
+      [
+       131,
+       249
+      ],
+      [
+       131,
+       265
+      ],
+      [
+       146,
+       265
+      ],
+      [
+       146,
+       268
+      ],
+      [
+       164,
+       268
+      ],
+      [
+       164,
+       286
+      ],
+      [
+       190,
+       286
+      ],
+      [
+       190,
+       295
+      ],
+      [
+       207,
+       295
+      ],
+      [
+       207,
+       306
+      ],
+      [
+       220,
+       306
+      ],
+      [
+       220,
+       315
+      ],
+      [
+       236,
+       315
+      ],
+      [
+       236,
+       317
+      ],
+      [
+       251,
+       317
+      ],
+      [
+       251,
+       320
+      ],
+      [
+       284,
+       320
+      ],
+      [
+       284,
+       321
+      ],
+      [
+       297,
+       321
+      ],
+      [
+       297,
+       333
+      ],
+      [
+       313,
+       333
+      ],
+      [
+       313,
+       334
+      ],
+      [
+       345,
+       334
+      ],
+      [
+       345,
+       337
+      ],
+      [
+       430,
+       337
+      ],
+      [
+       430,
+       343
+      ],
+      [
+       448,
+       343
+      ],
+      [
+       448,
+       347
+      ],
+      [
+       478,
+       347
+      ],
+      [
+       478,
+       349
+      ],
+      [
+       511,
+       349
+      ],
+      [
+       511,
+       352
+      ],
+      [
+       529,
+       352
+      ],
+      [
+       529,
+       354
+      ],
+      [
+       627,
+       354
+      ],
+      [
+       627,
+       355
+      ],
+      [
+       643,
+       355
+      ],
+      [
+       643,
+       361
+      ],
+      [
+       1072,
+       361
+      ],
+      [
+       1072,
+       366
+      ],
+      [
+       2002,
+       366
+      ],
+      [
+       2002,
+       368
+      ],
+      [
+       2728,
+       368
+      ]
+     ]
+    },
+    {
+     "name": "Sentence only",
+     "auc": 0.8962,
+     "low": 0.855,
+     "high": 0.935,
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       32
+      ],
+      [
+       12,
+       32
+      ],
+      [
+       12,
+       35
+      ],
+      [
+       30,
+       35
+      ],
+      [
+       30,
+       96
+      ],
+      [
+       44,
+       96
+      ],
+      [
+       44,
+       114
+      ],
+      [
+       88,
+       114
+      ],
+      [
+       88,
+       121
+      ],
+      [
+       104,
+       121
+      ],
+      [
+       104,
+       139
+      ],
+      [
+       116,
+       139
+      ],
+      [
+       116,
+       145
+      ],
+      [
+       134,
+       145
+      ],
+      [
+       134,
+       165
+      ],
+      [
+       149,
+       165
+      ],
+      [
+       149,
+       179
+      ],
+      [
+       164,
+       179
+      ],
+      [
+       164,
+       184
+      ],
+      [
+       176,
+       184
+      ],
+      [
+       176,
+       187
+      ],
+      [
+       189,
+       187
+      ],
+      [
+       189,
+       204
+      ],
+      [
+       206,
+       204
+      ],
+      [
+       206,
+       210
+      ],
+      [
+       237,
+       210
+      ],
+      [
+       237,
+       233
+      ],
+      [
+       252,
+       233
+      ],
+      [
+       252,
+       245
+      ],
+      [
+       284,
+       245
+      ],
+      [
+       284,
+       247
+      ],
+      [
+       297,
+       247
+      ],
+      [
+       297,
+       248
+      ],
+      [
+       315,
+       248
+      ],
+      [
+       315,
+       250
+      ],
+      [
+       331,
+       250
+      ],
+      [
+       331,
+       260
+      ],
+      [
+       345,
+       260
+      ],
+      [
+       345,
+       266
+      ],
+      [
+       371,
+       266
+      ],
+      [
+       371,
+       279
+      ],
+      [
+       385,
+       279
+      ],
+      [
+       385,
+       284
+      ],
+      [
+       396,
+       284
+      ],
+      [
+       396,
+       288
+      ],
+      [
+       414,
+       288
+      ],
+      [
+       414,
+       289
+      ],
+      [
+       428,
+       289
+      ],
+      [
+       428,
+       291
+      ],
+      [
+       443,
+       291
+      ],
+      [
+       443,
+       296
+      ],
+      [
+       461,
+       296
+      ],
+      [
+       461,
+       301
+      ],
+      [
+       476,
+       301
+      ],
+      [
+       476,
+       303
+      ],
+      [
+       511,
+       303
+      ],
+      [
+       511,
+       310
+      ],
+      [
+       542,
+       310
+      ],
+      [
+       542,
+       312
+      ],
+      [
+       559,
+       312
+      ],
+      [
+       559,
+       314
+      ],
+      [
+       607,
+       314
+      ],
+      [
+       607,
+       318
+      ],
+      [
+       625,
+       318
+      ],
+      [
+       625,
+       319
+      ],
+      [
+       641,
+       319
+      ],
+      [
+       641,
+       323
+      ],
+      [
+       659,
+       323
+      ],
+      [
+       659,
+       326
+      ],
+      [
+       729,
+       326
+      ],
+      [
+       729,
+       329
+      ],
+      [
+       797,
+       329
+      ],
+      [
+       797,
+       335
+      ],
+      [
+       824,
+       335
+      ],
+      [
+       824,
+       337
+      ],
+      [
+       887,
+       337
+      ],
+      [
+       887,
+       339
+      ],
+      [
+       934,
+       339
+      ],
+      [
+       934,
+       341
+      ],
+      [
+       964,
+       341
+      ],
+      [
+       964,
+       345
+      ],
+      [
+       982,
+       345
+      ],
+      [
+       982,
+       354
+      ],
+      [
+       1109,
+       354
+      ],
+      [
+       1109,
+       355
+      ],
+      [
+       1120,
+       355
+      ],
+      [
+       1120,
+       357
+      ],
+      [
+       1242,
+       357
+      ],
+      [
+       1242,
+       359
+      ],
+      [
+       1357,
+       359
+      ],
+      [
+       1357,
+       364
+      ],
+      [
+       1607,
+       364
+      ],
+      [
+       1607,
+       366
+      ],
+      [
+       1625,
+       366
+      ],
+      [
+       1625,
+       368
+      ],
+      [
+       2728,
+       368
+      ]
+     ]
+    },
+    {
+     "name": "Slip only",
+     "auc": 0.9335,
+     "low": 0.913,
+     "high": 0.951,
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       254
+      ],
+      [
+       16,
+       254
+      ],
+      [
+       16,
+       261
+      ],
+      [
+       28,
+       263
+      ],
+      [
+       28,
+       267
+      ],
+      [
+       44,
+       267
+      ],
+      [
+       44,
+       271
+      ],
+      [
+       57,
+       271
+      ],
+      [
+       57,
+       277
+      ],
+      [
+       68,
+       277
+      ],
+      [
+       68,
+       279
+      ],
+      [
+       84,
+       279
+      ],
+      [
+       84,
+       300
+      ],
+      [
+       102,
+       300
+      ],
+      [
+       102,
+       302
+      ],
+      [
+       164,
+       302
+      ],
+      [
+       178,
+       305
+      ],
+      [
+       224,
+       305
+      ],
+      [
+       224,
+       316
+      ],
+      [
+       242,
+       316
+      ],
+      [
+       242,
+       318
+      ],
+      [
+       309,
+       318
+      ],
+      [
+       309,
+       320
+      ],
+      [
+       351,
+       320
+      ],
+      [
+       351,
+       321
+      ],
+      [
+       446,
+       321
+      ],
+      [
+       446,
+       324
+      ],
+      [
+       478,
+       324
+      ],
+      [
+       496,
+       326
+      ],
+      [
+       570,
+       326
+      ],
+      [
+       570,
+       331
+      ],
+      [
+       809,
+       331
+      ],
+      [
+       809,
+       334
+      ],
+      [
+       988,
+       334
+      ],
+      [
+       988,
+       337
+      ],
+      [
+       1023,
+       346
+      ],
+      [
+       1095,
+       348
+      ],
+      [
+       1106,
+       351
+      ],
+      [
+       1106,
+       353
+      ],
+      [
+       1913,
+       353
+      ],
+      [
+       1913,
+       358
+      ],
+      [
+       1967,
+       358
+      ],
+      [
+       1967,
+       360
+      ],
+      [
+       1985,
+       360
+      ],
+      [
+       1996,
+       362
+      ],
+      [
+       2393,
+       362
+      ],
+      [
+       2393,
+       363
+      ],
+      [
+       2456,
+       363
+      ],
+      [
+       2456,
+       366
+      ],
+      [
+       2482,
+       366
+      ],
+      [
+       2482,
+       368
+      ],
+      [
+       2728,
+       368
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Real words only",
+   "mistakes": 111,
+   "right": 2712,
+   "series": [
+    {
+     "name": "Whole score",
+     "auc": 0.9435,
+     "low": 0.904,
+     "high": 0.976,
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       33
+      ],
+      [
+       12,
+       33
+      ],
+      [
+       12,
+       36
+      ],
+      [
+       30,
+       36
+      ],
+      [
+       30,
+       66
+      ],
+      [
+       44,
+       66
+      ],
+      [
+       44,
+       73
+      ],
+      [
+       76,
+       73
+      ],
+      [
+       76,
+       75
+      ],
+      [
+       88,
+       75
+      ],
+      [
+       88,
+       76
+      ],
+      [
+       131,
+       76
+      ],
+      [
+       131,
+       78
+      ],
+      [
+       164,
+       78
+      ],
+      [
+       164,
+       84
+      ],
+      [
+       190,
+       84
+      ],
+      [
+       190,
+       91
+      ],
+      [
+       207,
+       91
+      ],
+      [
+       207,
+       96
+      ],
+      [
+       220,
+       96
+      ],
+      [
+       220,
+       98
+      ],
+      [
+       284,
+       98
+      ],
+      [
+       284,
+       99
+      ],
+      [
+       297,
+       99
+      ],
+      [
+       297,
+       101
+      ],
+      [
+       313,
+       101
+      ],
+      [
+       313,
+       102
+      ],
+      [
+       513,
+       102
+      ],
+      [
+       513,
+       104
+      ],
+      [
+       1056,
+       104
+      ],
+      [
+       1056,
+       109
+      ],
+      [
+       1986,
+       109
+      ],
+      [
+       1986,
+       111
+      ],
+      [
+       2712,
+       111
+      ]
+     ]
+    },
+    {
+     "name": "Sentence only",
+     "auc": 0.9396,
+     "low": 0.892,
+     "high": 0.976,
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       32
+      ],
+      [
+       12,
+       32
+      ],
+      [
+       12,
+       35
+      ],
+      [
+       30,
+       35
+      ],
+      [
+       30,
+       70
+      ],
+      [
+       44,
+       70
+      ],
+      [
+       44,
+       76
+      ],
+      [
+       104,
+       76
+      ],
+      [
+       104,
+       78
+      ],
+      [
+       116,
+       78
+      ],
+      [
+       116,
+       80
+      ],
+      [
+       134,
+       80
+      ],
+      [
+       134,
+       82
+      ],
+      [
+       189,
+       82
+      ],
+      [
+       189,
+       84
+      ],
+      [
+       237,
+       84
+      ],
+      [
+       237,
+       95
+      ],
+      [
+       252,
+       95
+      ],
+      [
+       252,
+       98
+      ],
+      [
+       331,
+       98
+      ],
+      [
+       331,
+       100
+      ],
+      [
+       371,
+       100
+      ],
+      [
+       371,
+       101
+      ],
+      [
+       461,
+       101
+      ],
+      [
+       461,
+       103
+      ],
+      [
+       511,
+       103
+      ],
+      [
+       511,
+       104
+      ],
+      [
+       1341,
+       104
+      ],
+      [
+       1341,
+       109
+      ],
+      [
+       1609,
+       109
+      ],
+      [
+       1609,
+       111
+      ],
+      [
+       2712,
+       111
+      ]
+     ]
+    },
+    {
+     "name": "Slip only",
+     "auc": 0.7843,
+     "low": 0.705,
+     "high": 0.854,
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       12,
+       6
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       28,
+       10
+      ],
+      [
+       28,
+       14
+      ],
+      [
+       41,
+       14
+      ],
+      [
+       41,
+       20
+      ],
+      [
+       52,
+       20
+      ],
+      [
+       52,
+       22
+      ],
+      [
+       68,
+       22
+      ],
+      [
+       68,
+       43
+      ],
+      [
+       86,
+       43
+      ],
+      [
+       86,
+       45
+      ],
+      [
+       148,
+       45
+      ],
+      [
+       162,
+       48
+      ],
+      [
+       208,
+       48
+      ],
+      [
+       208,
+       59
+      ],
+      [
+       226,
+       59
+      ],
+      [
+       226,
+       61
+      ],
+      [
+       293,
+       61
+      ],
+      [
+       293,
+       63
+      ],
+      [
+       335,
+       63
+      ],
+      [
+       335,
+       64
+      ],
+      [
+       430,
+       64
+      ],
+      [
+       430,
+       67
+      ],
+      [
+       462,
+       67
+      ],
+      [
+       480,
+       69
+      ],
+      [
+       554,
+       69
+      ],
+      [
+       554,
+       74
+      ],
+      [
+       793,
+       74
+      ],
+      [
+       793,
+       77
+      ],
+      [
+       972,
+       77
+      ],
+      [
+       972,
+       80
+      ],
+      [
+       1007,
+       89
+      ],
+      [
+       1079,
+       91
+      ],
+      [
+       1090,
+       94
+      ],
+      [
+       1090,
+       96
+      ],
+      [
+       1897,
+       96
+      ],
+      [
+       1897,
+       101
+      ],
+      [
+       1951,
+       101
+      ],
+      [
+       1951,
+       103
+      ],
+      [
+       1969,
+       103
+      ],
+      [
+       1980,
+       105
+      ],
+      [
+       2377,
+       105
+      ],
+      [
+       2377,
+       106
+      ],
+      [
+       2440,
+       106
+      ],
+      [
+       2440,
+       109
+      ],
+      [
+       2466,
+       109
+      ],
+      [
+       2466,
+       111
+      ],
+      [
+       2712,
+       111
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "limits": [
+  {
+   "limit": 0.0,
+   "fixed": 187,
+   "wrong": 35,
+   "spoiled": 0
+  },
+  {
+   "limit": 0.1,
+   "fixed": 185,
+   "wrong": 35,
+   "spoiled": 0
+  },
+  {
+   "limit": 0.2,
+   "fixed": 185,
+   "wrong": 34,
+   "spoiled": 0
+  },
+  {
+   "limit": 0.3,
+   "fixed": 183,
+   "wrong": 34,
+   "spoiled": 0
+  },
+  {
+   "limit": 0.4,
+   "fixed": 176,
+   "wrong": 34,
+   "spoiled": 0
+  },
+  {
+   "limit": 0.5,
+   "fixed": 176,
+   "wrong": 30,
+   "spoiled": 0
+  },
+  {
+   "limit": 0.6,
+   "fixed": 176,
+   "wrong": 30,
+   "spoiled": 0
+  },
+  {
+   "limit": 0.7,
+   "fixed": 174,
+   "wrong": 30,
+   "spoiled": 0
+  },
+  {
+   "limit": 0.8,
+   "fixed": 172,
+   "wrong": 30,
+   "spoiled": 0
+  },
+  {
+   "limit": 0.9,
+   "fixed": 172,
+   "wrong": 30,
+   "spoiled": 0
+  },
+  {
+   "limit": 1.0,
+   "fixed": 171,
+   "wrong": 30,
+   "spoiled": 0
+  },
+  {
+   "limit": 1.1,
+   "fixed": 170,
+   "wrong": 30,
+   "spoiled": 0
+  },
+  {
+   "limit": 1.2,
+   "fixed": 167,
+   "wrong": 29,
+   "spoiled": 0
+  },
+  {
+   "limit": 1.3,
+   "fixed": 164,
+   "wrong": 29,
+   "spoiled": 0
+  },
+  {
+   "limit": 1.4,
+   "fixed": 164,
+   "wrong": 26,
+   "spoiled": 0
+  },
+  {
+   "limit": 1.5,
+   "fixed": 164,
+   "wrong": 21,
+   "spoiled": 0
+  },
+  {
+   "limit": 1.6,
+   "fixed": 164,
+   "wrong": 21,
+   "spoiled": 0
+  },
+  {
+   "limit": 1.653,
+   "fixed": 164,
+   "wrong": 21,
+   "spoiled": 0
+  },
+  {
+   "limit": 1.7,
+   "fixed": 164,
+   "wrong": 21,
+   "spoiled": 0
+  },
+  {
+   "limit": 1.8,
+   "fixed": 163,
+   "wrong": 21,
+   "spoiled": 0
+  },
+  {
+   "limit": 1.9,
+   "fixed": 159,
+   "wrong": 19,
+   "spoiled": 0
+  },
+  {
+   "limit": 2.0,
+   "fixed": 158,
+   "wrong": 18,
+   "spoiled": 0
+  },
+  {
+   "limit": 2.1,
+   "fixed": 155,
+   "wrong": 18,
+   "spoiled": 0
+  },
+  {
+   "limit": 2.2,
+   "fixed": 154,
+   "wrong": 18,
+   "spoiled": 0
+  },
+  {
+   "limit": 2.3,
+   "fixed": 151,
+   "wrong": 17,
+   "spoiled": 0
+  },
+  {
+   "limit": 2.4,
+   "fixed": 147,
+   "wrong": 17,
+   "spoiled": 0
+  },
+  {
+   "limit": 2.5,
+   "fixed": 143,
+   "wrong": 17,
+   "spoiled": 0
+  },
+  {
+   "limit": 2.6,
+   "fixed": 139,
+   "wrong": 13,
+   "spoiled": 0
+  },
+  {
+   "limit": 2.7,
+   "fixed": 137,
+   "wrong": 13,
+   "spoiled": 0
+  },
+  {
+   "limit": 2.8,
+   "fixed": 137,
+   "wrong": 13,
+   "spoiled": 0
+  },
+  {
+   "limit": 2.9,
+   "fixed": 137,
+   "wrong": 11,
+   "spoiled": 0
+  },
+  {
+   "limit": 3.0,
+   "fixed": 134,
+   "wrong": 9,
+   "spoiled": 0
+  },
+  {
+   "limit": 3.1,
+   "fixed": 133,
+   "wrong": 9,
+   "spoiled": 0
+  },
+  {
+   "limit": 3.2,
+   "fixed": 125,
+   "wrong": 9,
+   "spoiled": 0
+  },
+  {
+   "limit": 3.3,
+   "fixed": 120,
+   "wrong": 9,
+   "spoiled": 0
+  },
+  {
+   "limit": 3.4,
+   "fixed": 120,
+   "wrong": 9,
+   "spoiled": 0
+  },
+  {
+   "limit": 3.5,
+   "fixed": 118,
+   "wrong": 8,
+   "spoiled": 0
+  },
+  {
+   "limit": 3.6,
+   "fixed": 113,
+   "wrong": 8,
+   "spoiled": 0
+  },
+  {
+   "limit": 3.7,
+   "fixed": 111,
+   "wrong": 8,
+   "spoiled": 0
+  },
+  {
+   "limit": 3.8,
+   "fixed": 111,
+   "wrong": 8,
+   "spoiled": 0
+  },
+  {
+   "limit": 3.9,
+   "fixed": 102,
+   "wrong": 8,
+   "spoiled": 0
+  },
+  {
+   "limit": 4.0,
+   "fixed": 99,
+   "wrong": 3,
+   "spoiled": 0
+  },
+  {
+   "limit": 4.1,
+   "fixed": 95,
+   "wrong": 3,
+   "spoiled": 0
+  },
+  {
+   "limit": 4.2,
+   "fixed": 95,
+   "wrong": 3,
+   "spoiled": 0
+  },
+  {
+   "limit": 4.3,
+   "fixed": 94,
+   "wrong": 3,
+   "spoiled": 0
+  },
+  {
+   "limit": 4.4,
+   "fixed": 92,
+   "wrong": 3,
+   "spoiled": 0
+  },
+  {
+   "limit": 4.5,
+   "fixed": 89,
+   "wrong": 3,
+   "spoiled": 0
+  },
+  {
+   "limit": 4.6,
+   "fixed": 79,
+   "wrong": 3,
+   "spoiled": 0
+  },
+  {
+   "limit": 4.7,
+   "fixed": 68,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 4.8,
+   "fixed": 63,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 4.9,
+   "fixed": 59,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 5.0,
+   "fixed": 57,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 5.1,
+   "fixed": 54,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 5.2,
+   "fixed": 53,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 5.3,
+   "fixed": 50,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 5.4,
+   "fixed": 48,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 5.5,
+   "fixed": 48,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 5.6,
+   "fixed": 48,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 5.7,
+   "fixed": 45,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 5.8,
+   "fixed": 42,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 5.9,
+   "fixed": 39,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 6.0,
+   "fixed": 36,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 6.1,
+   "fixed": 35,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 6.2,
+   "fixed": 32,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 6.3,
+   "fixed": 28,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 6.4,
+   "fixed": 28,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 6.5,
+   "fixed": 26,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 6.6,
+   "fixed": 23,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 6.7,
+   "fixed": 21,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 6.8,
+   "fixed": 21,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 6.9,
+   "fixed": 19,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 7.0,
+   "fixed": 15,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 7.1,
+   "fixed": 9,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 7.2,
+   "fixed": 6,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 7.3,
+   "fixed": 6,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 7.4,
+   "fixed": 5,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 7.5,
+   "fixed": 3,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 7.6,
+   "fixed": 3,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 7.7,
+   "fixed": 3,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 7.8,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 7.9,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 8.0,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 8.1,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 8.2,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 8.3,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 8.4,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 8.5,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 8.6,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 8.7,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 8.8,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 8.9,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 9.0,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 9.1,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 9.2,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 9.3,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 9.4,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 9.5,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 9.6,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 9.7,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 9.8,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 9.9,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 10.0,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 10.1,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 10.2,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 10.3,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 10.4,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 10.5,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 10.6,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 10.7,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 10.8,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 10.9,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 11.0,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 11.1,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 11.2,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 11.3,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 11.4,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 11.5,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 11.6,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 11.7,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 11.8,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 11.9,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  },
+  {
+   "limit": 12.0,
+   "fixed": 0,
+   "wrong": 0,
+   "spoiled": 0
+  }
+ ],
+ "people": {
+  "fast_fingers": {
+   "Fixed": 42,
+   "Changed to a wrong word": 5,
+   "Left alone": 19
+  },
+  "swaps": {
+   "Fixed": 28,
+   "Changed to a wrong word": 5,
+   "Left alone": 23
+  },
+  "leaves_out": {
+   "Fixed": 30,
+   "Changed to a wrong word": 2,
+   "Left alone": 33
+  },
+  "look_alikes": {
+   "Fixed": 43,
+   "Changed to a wrong word": 3,
+   "Left alone": 19
+  },
+  "sound_alikes": {
+   "Fixed": 15,
+   "Changed to a wrong word": 3,
+   "Left alone": 19
+  },
+  "mixes_words": {
+   "Fixed": 6,
+   "Changed to a wrong word": 3,
+   "Left alone": 70
+  }
+ },
+ "steps": [
+  {
+   "step": 1000,
+   "Not a word": [
+    140,
+    177
+   ],
+   "Another real word": [
+    39,
+    47
+   ]
+  },
+  {
+   "step": 2000,
+   "Not a word": [
+    141,
+    177
+   ],
+   "Another real word": [
+    39,
+    47
+   ]
+  },
+  {
+   "step": 3000,
+   "Not a word": [
+    147,
+    177
+   ],
+   "Another real word": [
+    39,
+    47
+   ]
+  },
+  {
+   "step": 4000,
+   "Not a word": [
+    149,
+    177
+   ],
+   "Another real word": [
+    40,
+    47
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "before": "The",
+   "typed": "snop",
+   "right": "shop",
+   "end": "Changed to a wrong word",
+   "real": false,
+   "words": [
+    {
+     "word": "snop",
+     "all": 0.0,
+     "sentence": 0.0,
+     "slip": 0.0
+    },
+    {
+     "word": "shop",
+     "all": 0.33,
+     "sentence": -1.96,
+     "slip": 2.29
+    },
+    {
+     "word": "stop",
+     "all": -1.53,
+     "sentence": -3.57,
+     "slip": 2.04
+    },
+    {
+     "word": "snow",
+     "all": 4.69,
+     "sentence": 2.8,
+     "slip": 1.89
+    },
+    {
+     "word": "snoop",
+     "all": -6.49,
+     "sentence": -8.58,
+     "slip": 2.08
+    },
+    {
+     "word": "snap",
+     "all": -2.19,
+     "sentence": -3.96,
+     "slip": 1.76
+    },
+    {
+     "word": "shops",
+     "all": 1.89,
+     "sentence": 0.61,
+     "slip": 1.28
+    },
+    {
+     "word": "stops",
+     "all": -5.18,
+     "sentence": -6.02,
+     "slip": 0.84
+    },
+    {
+     "word": "soap",
+     "all": -4.13,
+     "sentence": -4.75,
+     "slip": 0.63
+    },
+    {
+     "word": "scope",
+     "all": -3.52,
+     "sentence": -4.31,
+     "slip": 0.79
+    },
+    {
+     "word": "slope",
+     "all": -2.36,
+     "sentence": -3.15,
+     "slip": 0.79
+    },
+    {
+     "word": "soup",
+     "all": 3.59,
+     "sentence": 3.02,
+     "slip": 0.57
+    }
+   ]
+  },
+  {
+   "before": "Fields",
+   "typed": "sild",
+   "right": "slid",
+   "end": "Changed to a wrong word",
+   "real": false,
+   "words": [
+    {
+     "word": "sild",
+     "all": 0.0,
+     "sentence": 0.0,
+     "slip": 0.0
+    },
+    {
+     "word": "sold",
+     "all": -1.35,
+     "sentence": -3.75,
+     "slip": 2.4
+    },
+    {
+     "word": "slid",
+     "all": -2.91,
+     "sentence": -5.6,
+     "slip": 2.7
+    },
+    {
+     "word": "wild",
+     "all": -2.52,
+     "sentence": -4.36,
+     "slip": 1.84
+    },
+    {
+     "word": "silk",
+     "all": -3.32,
+     "sentence": -5.14,
+     "slip": 1.82
+    },
+    {
+     "word": "mild",
+     "all": -4.07,
+     "sentence": -5.33,
+     "slip": 1.25
+    },
+    {
+     "word": "sid",
+     "all": -4.55,
+     "sentence": -6.07,
+     "slip": 1.52
+    },
+    {
+     "word": "lids",
+     "all": -7.07,
+     "sentence": -6.58,
+     "slip": -0.5
+    },
+    {
+     "word": "said",
+     "all": 2.53,
+     "sentence": 1.42,
+     "slip": 1.11
+    },
+    {
+     "word": "smile",
+     "all": -3.44,
+     "sentence": -4.92,
+     "slip": 1.48
+    },
+    {
+     "word": "side",
+     "all": -0.68,
+     "sentence": -1.81,
+     "slip": 1.13
+    },
+    {
+     "word": "solid",
+     "all": -2.44,
+     "sentence": -3.93,
+     "slip": 1.49
+    }
+   ]
+  },
+  {
+   "before": "A boy with a green bag counted the cars, while his sister drew a",
+   "typed": "bied",
+   "right": "bird",
+   "end": "Changed to a wrong word",
+   "real": false,
+   "words": [
+    {
+     "word": "bied",
+     "all": 0.0,
+     "sentence": 0.0,
+     "slip": 0.0
+    },
+    {
+     "word": "bird",
+     "all": 0.4,
+     "sentence": -1.88,
+     "slip": 2.28
+    },
+    {
+     "word": "died",
+     "all": -4.17,
+     "sentence": -5.78,
+     "slip": 1.61
+    },
+    {
+     "word": "bed",
+     "all": 0.85,
+     "sentence": -0.98,
+     "slip": 1.83
+    },
+    {
+     "word": "tied",
+     "all": -4.45,
+     "sentence": -5.82,
+     "slip": 1.37
+    },
+    {
+     "word": "bid",
+     "all": -2.45,
+     "sentence": -4.07,
+     "slip": 1.63
+    },
+    {
+     "word": "lied",
+     "all": -6.84,
+     "sentence": -8.1,
+     "slip": 1.26
+    },
+    {
+     "word": "bred",
+     "all": -4.99,
+     "sentence": -6.72,
+     "slip": 1.73
+    },
+    {
+     "word": "bind",
+     "all": -5.17,
+     "sentence": -6.89,
+     "slip": 1.72
+    },
+    {
+     "word": "bled",
+     "all": -7.58,
+     "sentence": -9.24,
+     "slip": 1.66
+    },
+    {
+     "word": "bien",
+     "all": -7.02,
+     "sentence": -8.66,
+     "slip": 1.64
+    },
+    {
+     "word": "brief",
+     "all": 1.9,
+     "sentence": 0.55,
+     "slip": 1.35
+    }
+   ]
+  },
+  {
+   "before": "The smell is the best part of the",
+   "typed": "wholw",
+   "right": "whole",
+   "end": "Fixed",
+   "real": false,
+   "words": [
+    {
+     "word": "wholw",
+     "all": 0.0,
+     "sentence": 0.0,
+     "slip": 0.0
+    },
+    {
+     "word": "whole",
+     "all": 2.43,
+     "sentence": 0.02,
+     "slip": 2.41
+    },
+    {
+     "word": "while",
+     "all": -3.26,
+     "sentence": -4.93,
+     "slip": 1.67
+    },
+    {
+     "word": "show",
+     "all": -2.77,
+     "sentence": -3.17,
+     "slip": 0.4
+    },
+    {
+     "word": "who",
+     "all": -5.96,
+     "sentence": -6.4,
+     "slip": 0.44
+    },
+    {
+     "word": "whose",
+     "all": -7.43,
+     "sentence": -8.41,
+     "slip": 0.98
+    },
+    {
+     "word": "how",
+     "all": -8.6,
+     "sentence": -8.39,
+     "slip": -0.2
+    },
+    {
+     "word": "hole",
+     "all": -2.77,
+     "sentence": -2.89,
+     "slip": 0.13
+    },
+    {
+     "word": "whorls",
+     "all": -8.97,
+     "sentence": -10.09,
+     "slip": 1.12
+    },
+    {
+     "word": "howl",
+     "all": -6.61,
+     "sentence": -6.66,
+     "slip": 0.05
+    },
+    {
+     "word": "whale",
+     "all": -4.07,
+     "sentence": -4.78,
+     "slip": 0.71
+    },
+    {
+     "word": "hold",
+     "all": -6.0,
+     "sentence": -5.79,
+     "slip": -0.21
+    }
+   ]
+  },
+  {
+   "before": "There is a small shop near the bridge that sells",
+   "typed": "odl",
+   "right": "old",
+   "end": "Fixed",
+   "real": false,
+   "words": [
+    {
+     "word": "odl",
+     "all": 0.0,
+     "sentence": 0.0,
+     "slip": 0.0
+    },
+    {
+     "word": "old",
+     "all": 2.9,
+     "sentence": -0.02,
+     "slip": 2.92
+    },
+    {
+     "word": "oil",
+     "all": 0.67,
+     "sentence": -1.27,
+     "slip": 1.94
+    },
+    {
+     "word": "odd",
+     "all": -4.17,
+     "sentence": -6.0,
+     "slip": 1.84
+    },
+    {
+     "word": "owl",
+     "all": -4.63,
+     "sentence": -6.35,
+     "slip": 1.72
+    },
+    {
+     "word": "ol",
+     "all": -5.83,
+     "sentence": -7.32,
+     "slip": 1.49
+    },
+    {
+     "word": "odi",
+     "all": -8.6,
+     "sentence": -10.27,
+     "slip": 1.67
+    },
+    {
+     "word": "dl",
+     "all": -8.29,
+     "sentence": -9.24,
+     "slip": 0.96
+    },
+    {
+     "word": "ode",
+     "all": -7.44,
+     "sentence": -9.09,
+     "slip": 1.66
+    },
+    {
+     "word": "del",
+     "all": -5.86,
+     "sentence": -6.25,
+     "slip": 0.38
+    },
+    {
+     "word": "model",
+     "all": -6.59,
+     "sentence": -7.29,
+     "slip": 0.7
+    },
+    {
+     "word": "oddly",
+     "all": -5.45,
+     "sentence": -6.66,
+     "slip": 1.21
+    }
+   ]
+  },
+  {
+   "before": "We had plums for",
+   "typed": "bessert",
+   "right": "dessert",
+   "end": "Fixed",
+   "real": false,
+   "words": [
+    {
+     "word": "bessert",
+     "all": 0.0,
+     "sentence": 0.0,
+     "slip": 0.0
+    },
+    {
+     "word": "dessert",
+     "all": 4.59,
+     "sentence": 3.41,
+     "slip": 1.18
+    },
+    {
+     "word": "desert",
+     "all": -0.24,
+     "sentence": -0.5,
+     "slip": 0.25
+    },
+    {
+     "word": "bassett",
+     "all": -5.77,
+     "sentence": -6.39,
+     "slip": 0.62
+    },
+    {
+     "word": "lesser",
+     "all": -6.55,
+     "sentence": -6.11,
+     "slip": -0.44
+    },
+    {
+     "word": "assert",
+     "all": -9.81,
+     "sentence": -9.25,
+     "slip": -0.56
+    },
+    {
+     "word": "deserts",
+     "all": -6.31,
+     "sentence": -5.3,
+     "slip": -1.02
+    },
+    {
+     "word": "blessed",
+     "all": -5.2,
+     "sentence": -4.2,
+     "slip": -0.99
+    },
+    {
+     "word": "knesset",
+     "all": -5.89,
+     "sentence": -4.4,
+     "slip": -1.48
+    },
+    {
+     "word": "bessie",
+     "all": -5.21,
+     "sentence": -4.05,
+     "slip": -1.16
+    },
+    {
+     "word": "dresser",
+     "all": -7.06,
+     "sentence": -5.47,
+     "slip": -1.58
+    },
+    {
+     "word": "asserts",
+     "all": -9.65,
+     "sentence": -8.05,
+     "slip": -1.6
+    }
+   ]
+  },
+  {
+   "before": "The",
+   "typed": "mraket",
+   "right": "market",
+   "end": "Fixed",
+   "real": false,
+   "words": [
+    {
+     "word": "mraket",
+     "all": 0.0,
+     "sentence": 0.0,
+     "slip": 0.0
+    },
+    {
+     "word": "market",
+     "all": 2.93,
+     "sentence": 0.1,
+     "slip": 2.83
+    },
+    {
+     "word": "markets",
+     "all": -3.27,
+     "sentence": -4.74,
+     "slip": 1.47
+    },
+    {
+     "word": "marker",
+     "all": -1.71,
+     "sentence": -3.03,
+     "slip": 1.32
+    },
+    {
+     "word": "marked",
+     "all": -3.7,
+     "sentence": -4.73,
+     "slip": 1.03
+    },
+    {
+     "word": "make",
+     "all": -5.51,
+     "sentence": -5.8,
+     "slip": 0.29
+    },
+    {
+     "word": "maker",
+     "all": -4.68,
+     "sentence": -5.23,
+     "slip": 0.55
+    },
+    {
+     "word": "makes",
+     "all": -6.95,
+     "sentence": -7.26,
+     "slip": 0.3
+    },
+    {
+     "word": "bracket",
+     "all": -3.75,
+     "sentence": -3.92,
+     "slip": 0.17
+    },
+    {
+     "word": "drake",
+     "all": -8.81,
+     "sentence": -8.38,
+     "slip": -0.43
+    },
+    {
+     "word": "brake",
+     "all": -5.4,
+     "sentence": -4.9,
+     "slip": -0.5
+    },
+    {
+     "word": "brakes",
+     "all": -4.8,
+     "sentence": -4.51,
+     "slip": -0.29
+    }
+   ]
+  },
+  {
+   "before": "The dog",
+   "typed": "ra",
+   "right": "ran",
+   "end": "Left alone",
+   "real": true,
+   "words": [
+    {
+     "word": "ra",
+     "all": 0.0,
+     "sentence": 0.0,
+     "slip": 0.0
+    },
+    {
+     "word": "a",
+     "all": 0.87,
+     "sentence": 1.05,
+     "slip": -0.17
+    },
+    {
+     "word": "re",
+     "all": -1.62,
+     "sentence": -1.64,
+     "slip": 0.02
+    },
+    {
+     "word": "ran",
+     "all": 6.0,
+     "sentence": 5.72,
+     "slip": 0.28
+    },
+    {
+     "word": "ar",
+     "all": -2.29,
+     "sentence": -2.28,
+     "slip": -0.02
+    },
+    {
+     "word": "ray",
+     "all": -1.28,
+     "sentence": -1.46,
+     "slip": 0.18
+    },
+    {
+     "word": "fa",
+     "all": -3.04,
+     "sentence": -2.61,
+     "slip": -0.42
+    },
+    {
+     "word": "la",
+     "all": -2.27,
+     "sentence": -1.68,
+     "slip": -0.59
+    },
+    {
+     "word": "ta",
+     "all": -3.95,
+     "sentence": -3.45,
+     "slip": -0.5
+    },
+    {
+     "word": "raw",
+     "all": -2.63,
+     "sentence": -2.74,
+     "slip": 0.11
+    },
+    {
+     "word": "rs",
+     "all": -3.46,
+     "sentence": -3.44,
+     "slip": -0.02
+    },
+    {
+     "word": "raf",
+     "all": -1.98,
+     "sentence": -2.07,
+     "slip": 0.09
+    }
+   ]
+  },
+  {
+   "before": "Try not to",
+   "typed": "loose",
+   "right": "lose",
+   "end": "Left alone",
+   "real": true,
+   "words": [
+    {
+     "word": "loose",
+     "all": 0.0,
+     "sentence": 0.0,
+     "slip": 0.0
+    },
+    {
+     "word": "lose",
+     "all": 5.33,
+     "sentence": 5.35,
+     "slip": -0.01
+    },
+    {
+     "word": "loosen",
+     "all": -1.4,
+     "sentence": -1.24,
+     "slip": -0.16
+    },
+    {
+     "word": "goose",
+     "all": -6.33,
+     "sentence": -5.28,
+     "slip": -1.05
+    },
+    {
+     "word": "moose",
+     "all": -7.94,
+     "sentence": -6.85,
+     "slip": -1.09
+    },
+    {
+     "word": "love",
+     "all": -4.51,
+     "sentence": -3.27,
+     "slip": -1.24
+    },
+    {
+     "word": "lost",
+     "all": -5.13,
+     "sentence": -3.85,
+     "slip": -1.28
+    },
+    {
+     "word": "close",
+     "all": -2.66,
+     "sentence": -1.05,
+     "slip": -1.6
+    },
+    {
+     "word": "lowe",
+     "all": -6.3,
+     "sentence": -5.11,
+     "slip": -1.19
+    },
+    {
+     "word": "los",
+     "all": -8.17,
+     "sentence": -6.58,
+     "slip": -1.59
+    },
+    {
+     "word": "rose",
+     "all": -6.86,
+     "sentence": -4.96,
+     "slip": -1.9
+    },
+    {
+     "word": "loss",
+     "all": -5.16,
+     "sentence": -3.76,
+     "slip": -1.4
+    }
+   ]
+  },
+  {
+   "before": "Bring a bag, and do not wear your best",
+   "typed": "shies",
+   "right": "shoes",
+   "end": "Left alone",
+   "real": false,
+   "words": [
+    {
+     "word": "shies",
+     "all": 0.0,
+     "sentence": 0.0,
+     "slip": 0.0
+    },
+    {
+     "word": "shoes",
+     "all": 0.94,
+     "sentence": -1.31,
+     "slip": 2.25
+    },
+    {
+     "word": "ships",
+     "all": -2.1,
+     "sentence": -4.04,
+     "slip": 1.94
+    },
+    {
+     "word": "skies",
+     "all": -6.39,
+     "sentence": -8.11,
+     "slip": 1.72
+    },
+    {
+     "word": "spies",
+     "all": -4.68,
+     "sentence": -6.39,
+     "slip": 1.71
+    },
+    {
+     "word": "shows",
+     "all": -3.82,
+     "sentence": -5.24,
+     "slip": 1.42
+    },
+    {
+     "word": "his",
+     "all": -5.83,
+     "sentence": -5.85,
+     "slip": 0.02
+    },
+    {
+     "word": "she",
+     "all": -4.78,
+     "sentence": -5.3,
+     "slip": 0.52
+    },
+    {
+     "word": "this",
+     "all": -2.42,
+     "sentence": -2.59,
+     "slip": 0.17
+    },
+    {
+     "word": "series",
+     "all": -4.61,
+     "sentence": -5.8,
+     "slip": 1.19
+    },
+    {
+     "word": "shield",
+     "all": -7.13,
+     "sentence": -8.44,
+     "slip": 1.31
+    },
+    {
+     "word": "shakes",
+     "all": -7.54,
+     "sentence": -8.77,
+     "slip": 1.23
+    }
+   ]
+  },
+  {
+   "before": "There is a small shop near the bridge that sells old",
+   "typed": "maaps",
+   "right": "maps",
+   "end": "Left alone",
+   "real": false,
+   "words": [
+    {
+     "word": "maaps",
+     "all": 0.0,
+     "sentence": 0.0,
+     "slip": 0.0
+    },
+    {
+     "word": "maps",
+     "all": -2.33,
+     "sentence": -4.5,
+     "slip": 2.17
+    },
+    {
+     "word": "mass",
+     "all": -3.36,
+     "sentence": -4.23,
+     "slip": 0.87
+    },
+    {
+     "word": "map",
+     "all": -2.72,
+     "sentence": -3.32,
+     "slip": 0.61
+    },
+    {
+     "word": "mars",
+     "all": -5.11,
+     "sentence": -5.85,
+     "slip": 0.74
+    },
+    {
+     "word": "caps",
+     "all": -5.89,
+     "sentence": -6.06,
+     "slip": 0.17
+    },
+    {
+     "word": "laps",
+     "all": -8.6,
+     "sentence": -8.75,
+     "slip": 0.15
+    },
+    {
+     "word": "mps",
+     "all": -9.2,
+     "sentence": -9.66,
+     "slip": 0.46
+    },
+    {
+     "word": "mans",
+     "all": -5.35,
+     "sentence": -5.98,
+     "slip": 0.63
+    },
+    {
+     "word": "mas",
+     "all": -6.23,
+     "sentence": -6.66,
+     "slip": 0.43
+    },
+    {
+     "word": "gaps",
+     "all": -3.59,
+     "sentence": -3.68,
+     "slip": 0.09
+    },
+    {
+     "word": "mats",
+     "all": -5.68,
+     "sentence": -6.27,
+     "slip": 0.59
+    }
+   ]
+  },
+  {
+   "before": "Some of the towns on them are",
+   "typed": "goen",
+   "right": "gone",
+   "end": "Left alone",
+   "real": false,
+   "words": [
+    {
+     "word": "goen",
+     "all": 0.0,
+     "sentence": 0.0,
+     "slip": 0.0
+    },
+    {
+     "word": "gone",
+     "all": 0.55,
+     "sentence": -2.26,
+     "slip": 2.81
+    },
+    {
+     "word": "glen",
+     "all": -5.04,
+     "sentence": -7.22,
+     "slip": 2.18
+    },
+    {
+     "word": "gown",
+     "all": -9.01,
+     "sentence": -11.16,
+     "slip": 2.15
+    },
+    {
+     "word": "goes",
+     "all": -3.62,
+     "sentence": -5.56,
+     "slip": 1.94
+    },
+    {
+     "word": "gen",
+     "all": -6.91,
+     "sentence": -8.5,
+     "slip": 1.59
+    },
+    {
+     "word": "gwen",
+     "all": -9.35,
+     "sentence": -11.09,
+     "slip": 1.75
+    },
+    {
+     "word": "goin",
+     "all": -3.93,
+     "sentence": -5.63,
+     "slip": 1.7
+    },
+    {
+     "word": "given",
+     "all": -2.89,
+     "sentence": -4.43,
+     "slip": 1.55
+    },
+    {
+     "word": "open",
+     "all": 0.93,
+     "sentence": 0.35,
+     "slip": 0.58
+    },
+    {
+     "word": "going",
+     "all": 1.32,
+     "sentence": 0.13,
+     "slip": 1.19
+    },
+    {
+     "word": "grown",
+     "all": -4.59,
+     "sentence": -5.93,
+     "slip": 1.35
+    }
+   ]
+  },
+  {
+   "before": "There is a small",
+   "typed": "shoq",
+   "right": "shop",
+   "end": "Left alone",
+   "real": false,
+   "words": [
+    {
+     "word": "shoq",
+     "all": 0.0,
+     "sentence": 0.0,
+     "slip": 0.0
+    },
+    {
+     "word": "show",
+     "all": -1.84,
+     "sentence": -4.35,
+     "slip": 2.52
+    },
+    {
+     "word": "shot",
+     "all": -1.98,
+     "sentence": -3.98,
+     "slip": 2.0
+    },
+    {
+     "word": "shop",
+     "all": -1.83,
+     "sentence": -3.72,
+     "slip": 1.89
+    },
+    {
+     "word": "shoe",
+     "all": -0.54,
+     "sentence": -2.3,
+     "slip": 1.76
+    },
+    {
+     "word": "sho",
+     "all": -4.02,
+     "sentence": -5.47,
+     "slip": 1.46
+    },
+    {
+     "word": "shows",
+     "all": -6.13,
+     "sentence": -7.59,
+     "slip": 1.46
+    },
+    {
+     "word": "shown",
+     "all": -7.76,
+     "sentence": -9.18,
+     "slip": 1.42
+    },
+    {
+     "word": "short",
+     "all": 0.49,
+     "sentence": -0.6,
+     "slip": 1.1
+    },
+    {
+     "word": "shook",
+     "all": -7.14,
+     "sentence": -8.14,
+     "slip": 0.99
+    },
+    {
+     "word": "shock",
+     "all": -3.83,
+     "sentence": -4.72,
+     "slip": 0.88
+    },
+    {
+     "word": "shore",
+     "all": -3.69,
+     "sentence": -4.57,
+     "slip": 0.88
+    }
+   ]
+  },
+  {
+   "before": "The",
+   "typed": "swell",
+   "right": "smell",
+   "end": "Left alone",
+   "real": true,
+   "words": [
+    {
+     "word": "swell",
+     "all": 0.0,
+     "sentence": 0.0,
+     "slip": 0.0
+    },
+    {
+     "word": "well",
+     "all": -1.69,
+     "sentence": -1.1,
+     "slip": -0.59
+    },
+    {
+     "word": "dwell",
+     "all": -4.82,
+     "sentence": -4.28,
+     "slip": -0.54
+    },
+    {
+     "word": "sell",
+     "all": -5.12,
+     "sentence": -4.67,
+     "slip": -0.45
+    },
+    {
+     "word": "smell",
+     "all": 0.46,
+     "sentence": 0.72,
+     "slip": -0.26
+    },
+    {
+     "word": "shell",
+     "all": 1.85,
+     "sentence": 2.12,
+     "slip": -0.27
+    },
+    {
+     "word": "spell",
+     "all": -0.24,
+     "sentence": 0.04,
+     "slip": -0.28
+    },
+    {
+     "word": "wells",
+     "all": -3.92,
+     "sentence": -2.39,
+     "slip": -1.53
+    },
+    {
+     "word": "will",
+     "all": 0.9,
+     "sentence": 3.01,
+     "slip": -2.12
+    },
+    {
+     "word": "still",
+     "all": -0.46,
+     "sentence": 0.98,
+     "slip": -1.44
+    },
+    {
+     "word": "small",
+     "all": 1.67,
+     "sentence": 3.16,
+     "slip": -1.49
+    },
+    {
+     "word": "tell",
+     "all": -2.96,
+     "sentence": -0.69,
+     "slip": -2.27
+    }
+   ]
+  },
+  {
+   "before": "A boy with a green bag counted the cars, while his sister drew a bird",
+   "typed": "no",
+   "right": "on",
+   "end": "Left alone",
+   "real": true,
+   "words": [
+    {
+     "word": "no",
+     "all": 0.0,
+     "sentence": 0.0,
+     "slip": 0.0
+    },
+    {
+     "word": "on",
+     "all": -0.06,
+     "sentence": -0.17,
+     "slip": 0.11
+    },
+    {
+     "word": "not",
+     "all": -0.58,
+     "sentence": -0.65,
+     "slip": 0.07
+    },
+    {
+     "word": "to",
+     "all": -0.51,
+     "sentence": 0.17,
+     "slip": -0.68
+    },
+    {
+     "word": "now",
+     "all": 0.96,
+     "sentence": 0.99,
+     "slip": -0.02
+    },
+    {
+     "word": "so",
+     "all": -2.69,
+     "sentence": -1.8,
+     "slip": -0.9
+    },
+    {
+     "word": "do",
+     "all": -7.62,
+     "sentence": -6.71,
+     "slip": -0.92
+    },
+    {
+     "word": "non",
+     "all": -4.49,
+     "sentence": -4.31,
+     "slip": -0.18
+    },
+    {
+     "word": "know",
+     "all": -6.91,
+     "sentence": -5.14,
+     "slip": -1.76
+    },
+    {
+     "word": "go",
+     "all": -3.9,
+     "sentence": -2.91,
+     "slip": -0.99
+    },
+    {
+     "word": "ho",
+     "all": -3.92,
+     "sentence": -2.99,
+     "slip": -0.94
+    },
+    {
+     "word": "nor",
+     "all": -6.91,
+     "sentence": -6.57,
+     "slip": -0.33
+    }
+   ]
+  },
+  {
+   "before": "Ask him whether he wants",
+   "typed": "te",
+   "right": "tea",
+   "end": "Left alone",
+   "real": true,
+   "words": [
+    {
+     "word": "te",
+     "all": 0.0,
+     "sentence": 0.0,
+     "slip": 0.0
+    },
+    {
+     "word": "the",
+     "all": 8.92,
+     "sentence": 8.18,
+     "slip": 0.74
+    },
+    {
+     "word": "to",
+     "all": 9.43,
+     "sentence": 9.17,
+     "slip": 0.26
+    },
+    {
+     "word": "he",
+     "all": 3.3,
+     "sentence": 3.53,
+     "slip": -0.23
+    },
+    {
+     "word": "re",
+     "all": -4.56,
+     "sentence": -4.48,
+     "slip": -0.08
+    },
+    {
+     "word": "be",
+     "all": -2.15,
+     "sentence": -1.81,
+     "slip": -0.34
+    },
+    {
+     "word": "me",
+     "all": 5.21,
+     "sentence": 5.59,
+     "slip": -0.37
+    },
+    {
+     "word": "et",
+     "all": -5.98,
+     "sentence": -6.11,
+     "slip": 0.13
+    },
+    {
+     "word": "we",
+     "all": 1.13,
+     "sentence": 1.55,
+     "slip": -0.42
+    },
+    {
+     "word": "ten",
+     "all": 5.04,
+     "sentence": 4.78,
+     "slip": 0.26
+    },
+    {
+     "word": "de",
+     "all": -4.13,
+     "sentence": -3.63,
+     "slip": -0.5
+    },
+    {
+     "word": "ve",
+     "all": -6.22,
+     "sentence": -5.65,
+     "slip": -0.58
+    }
+   ]
+  },
+  {
+   "before": "Fields slid past, brown and then",
+   "typed": "brit",
+   "right": "bright",
+   "end": "Left alone",
+   "real": true,
+   "words": [
+    {
+     "word": "brit",
+     "all": 0.0,
+     "sentence": 0.0,
+     "slip": 0.0
+    },
+    {
+     "word": "bit",
+     "all": -2.39,
+     "sentence": -2.13,
+     "slip": -0.27
+    },
+    {
+     "word": "brig",
+     "all": -7.13,
+     "sentence": -7.19,
+     "slip": 0.05
+    },
+    {
+     "word": "grit",
+     "all": -2.46,
+     "sentence": -1.96,
+     "slip": -0.49
+    },
+    {
+     "word": "beit",
+     "all": -4.18,
+     "sentence": -4.18,
+     "slip": -0.0
+    },
+    {
+     "word": "bait",
+     "all": -3.78,
+     "sentence": -3.41,
+     "slip": -0.37
+    },
+    {
+     "word": "bret",
+     "all": -3.9,
+     "sentence": -3.49,
+     "slip": -0.41
+    },
+    {
+     "word": "writ",
+     "all": -1.92,
+     "sentence": -1.0,
+     "slip": -0.92
+    },
+    {
+     "word": "brat",
+     "all": -5.74,
+     "sentence": -5.32,
+     "slip": -0.42
+    },
+    {
+     "word": "birth",
+     "all": -6.57,
+     "sentence": -6.01,
+     "slip": -0.56
+    },
+    {
+     "word": "bring",
+     "all": 0.68,
+     "sentence": 1.33,
+     "slip": -0.65
+    },
+    {
+     "word": "built",
+     "all": -1.3,
+     "sentence": -0.34,
+     "slip": -0.96
+    }
+   ]
+  },
+  {
+   "before": "We had",
+   "typed": "poums",
+   "right": "plums",
+   "end": "Left alone",
+   "real": false,
+   "words": [
+    {
+     "word": "poums",
+     "all": 0.0,
+     "sentence": 0.0,
+     "slip": 0.0
+    },
+    {
+     "word": "poems",
+     "all": -2.69,
+     "sentence": -4.54,
+     "slip": 1.85
+    },
+    {
+     "word": "pound",
+     "all": -5.21,
+     "sentence": -6.43,
+     "slip": 1.21
+    },
+    {
+     "word": "pounds",
+     "all": -6.15,
+     "sentence": -7.44,
+     "slip": 1.29
+    },
+    {
+     "word": "plus",
+     "all": -4.9,
+     "sentence": -5.57,
+     "slip": 0.67
+    },
+    {
+     "word": "opus",
+     "all": -12.9,
+     "sentence": -12.99,
+     "slip": 0.09
+    },
+    {
+     "word": "hours",
+     "all": -4.12,
+     "sentence": -4.12,
+     "slip": 0.01
+    },
+    {
+     "word": "pius",
+     "all": -11.33,
+     "sentence": -11.82,
+     "slip": 0.49
+    },
+    {
+     "word": "nouns",
+     "all": -8.54,
+     "sentence": -8.67,
+     "slip": 0.13
+    },
+    {
+     "word": "louis",
+     "all": -8.58,
+     "sentence": -8.53,
+     "slip": -0.05
+    },
+    {
+     "word": "plum",
+     "all": -4.27,
+     "sentence": -4.71,
+     "slip": 0.44
+    },
+    {
+     "word": "forms",
+     "all": -6.83,
+     "sentence": -6.77,
+     "slip": -0.06
+    }
+   ]
+  }
+ ],
+ "times": [
+  {
+   "name": "The model, one word",
+   "middle": 1.0,
+   "most": 1.6,
+   "slowest": 3.0
+  },
+  {
+   "name": "Asking the app over the pipe, without the model",
+   "middle": 1.7,
+   "most": 2.0,
+   "slowest": 2.5
+  },
+  {
+   "name": "Asking the app, with the model",
+   "middle": 2.7,
+   "most": 3.5,
+   "slowest": 4.4
+  },
+  {
+   "name": "Loading the model, once",
+   "middle": 37.0,
+   "most": 42.0,
+   "slowest": 42.0
+  }
+ ],
+ "waits": 40
+}

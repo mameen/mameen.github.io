@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LexiDrift: the model in charts</title>
+<!-- The source of ml_results.embedded.html. Change this file, then run make.py. Colours: docs/brand/style.md. -->
+<style>
+  :root { --bg: #F7F3EC; --surface: #EFE9DF; --ink: #1E1B18; --accent: #B83B1E; --soft: #F7DDD5; --line: #A79F92; --grid: #DDD5C8;
+    --fixed: #00806A; --wrong: #8B4FB8; --left: #B9B0A2; --whole: #B83B1E; --sentence: #2F6FB0; --slip: #8A6D00 }
+  :root[data-theme=dark] { --bg: #141312; --surface: #1E1C1A; --ink: #EFEAE2; --accent: #FF886B; --soft: #3A211B; --line: #6F675D; --grid: #35312D;
+    --fixed: #00A383; --wrong: #A874D6; --left: #5E574F; --whole: #E8674A; --sentence: #4F93D6; --slip: #B08A00 }
+  * { box-sizing: border-box }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 Verdana, sans-serif }
+  main { max-width: 1040px; margin: 0 auto; padding: 24px 20px 60px; display: grid; gap: 28px }
+  main > * { min-width: 0 }
+  h1 { font-size: 36px; line-height: 1.2; margin: 0; color: var(--accent) }
+  h2 { font-size: 23px; line-height: 1.3; margin: 0; flex: 1 }
+  p { margin: 0; max-width: 78ch }
+  a { color: var(--accent) }
+  header { display: grid; gap: 14px }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 16px }
+  .card { border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; display: grid; gap: 14px }
+  .card > * { min-width: 0 }
+  .scope { border-left: 8px solid var(--accent); background: var(--surface) }
+  .title { display: flex; gap: 16px; align-items: start }
+  button, select, summary { font: inherit; color: var(--ink); cursor: pointer }
+  button, select { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; max-width: 100% }
+  .small { font-size: 14px; padding: 4px 10px; white-space: nowrap }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 15px }
+  .legend[hidden] { display: none }
+  .legend button { display: flex; align-items: center; gap: 8px; text-align: left }
+  .legend button[aria-pressed=false] { opacity: .55; text-decoration: line-through }
+  .legend i { width: 16px; height: 16px; border-radius: 4px; flex: none }
+  svg { display: block; width: 100%; overflow: visible }
+  svg text { font: 14px Verdana, sans-serif; fill: var(--ink) }
+  svg .bold { font-weight: bold }
+  svg .grid { stroke: var(--grid) }
+  svg .axis { stroke: var(--line) }
+  svg .edge { stroke: var(--bg); stroke-width: 2 }
+  .off { display: none }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px }
+  .two h3 { font-size: 16px; margin: 0 0 8px }
+  .numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px }
+  .numbers div { background: var(--surface); border-radius: 10px; padding: 12px 16px; font-size: 15px; line-height: 1.4 }
+  .numbers b { display: block; font-size: 32px; line-height: 1.2 }
+  input[type=range] { width: 100%; accent-color: var(--accent); height: 28px }
+  mark { background: var(--soft); color: inherit; border-radius: 5px; padding: 1px 7px }
+  table { border-collapse: collapse; font-size: 15px; margin-top: 10px }
+  th, td { text-align: left; padding: 6px 18px 6px 0; border-bottom: 1px solid var(--grid) }
+  details > div { overflow-x: auto }
+  #tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--bg); padding: 8px 12px; border-radius: 8px; font-size: 14px; line-height: 1.45; max-width: 300px; white-space: pre-line; z-index: 9 }
+  #tip[hidden] { display: none }
+  @media (max-width: 720px) { .two { grid-template-columns: 1fr } .card { padding: 16px 14px } h1 { font-size: 28px } .numbers { gap: 8px } .numbers div { padding: 10px } .numbers b { font-size: 24px } }
+</style>
+
+<main>
+  <header>
+    <div class="top"><b>LexiDrift</b><button id="theme" class="small">Light / dark</button></div>
+    <h1>The model in charts</h1>
+    <p id="intro"></p>
+    <details>
+      <summary>How to read this page</summary>
+      <p>Point at a chart for exact numbers. Press a name above a chart to hide or show it. Under every chart is a table with the same numbers.
+      This page is one file: it loads nothing and sends nothing.</p>
+    </details>
+  </header>
+  <section class="card scope"><p id="scope"></p></section>
+</main>
+<div id="tip" hidden></div>
+
+<script id="visual-analytics-embedded-data" type="application/json">{"tested":"2026-12-29","typos":{"documents":373,"ways":[{"name":"simple fixer","right":{"of":59333,"changed":59},"groups":[{"name":"real mistakes","Fixed":89,"Changed to a wrong word":19,"Left alone":152},{"name":"of these, not a word","Fixed":89,"Changed to a wrong word":19,"Left alone":23},{"name":"of these, another real word","Fixed":0,"Changed to a wrong word":0,"Left alone":129},{"name":"words kept out of training","Fixed":728,"Changed to a wrong word":80,"Left alone":31}]},{"name":"with neighbour counts","right":{"of":59333,"changed":59},"groups":[{"name":"real mistakes","Fixed":90,"Changed to a wrong word":19,"Left alone":151},{"name":"of these, not a word","Fixed":89,"Changed to a wrong word":19,"Left alone":23},{"name":"of these, another real word","Fixed":1,"Changed to a wrong word":0,"Left alone":128},{"name":"words kept out of training","Fixed":728,"Changed to a wrong word":80,"Left alone":31}]},{"name":"with the model","right":{"of":59333,"changed":55},"groups":[{"name":"real mistakes","Fixed":86,"Changed to a wrong word":9,"Left alone":165},{"name":"of these, not a word","Fixed":85,"Changed to a wrong word":9,"Left alone":37},{"name":"of these, another real word","Fixed":1,"Changed to a wrong word":0,"Left alone":128},{"name":"words kept out of training","Fixed":573,"Changed to a wrong word":55,"Left alone":211}]},{"name":"the model alone","right":{"of":59333,"changed":55},"groups":[{"name":"real mistakes","Fixed":72,"Changed to a wrong word":18,"Left alone":170},{"name":"of these, not a word","Fixed":70,"Changed to a wrong word":18,"Left alone":43},{"name":"of these, another real word","Fixed":2,"Changed to a wrong word":0,"Left alone":127},{"name":"words kept out of training","Fixed":424,"Changed to a wrong word":98,"Left alone":317}]}]},"gate":1.653,"mistakes":368,"right_words":2728,"unknown":784,"sentences":22,"strange_right":16,"outcomes":[{"name":"Habits","Fixed":46,"Changed to a wrong word":0,"Left alone":322,"spoiled":0},{"name":"Model","Fixed":164,"Changed to a wrong word":21,"Left alone":183,"spoiled":0,"changed":4},{"name":"Simple fixer, careful","Fixed":194,"Changed to a wrong word":25,"Left alone":149,"spoiled":0,"changed":210},{"name":"Simple fixer, always on","Fixed":220,"Changed to a wrong word":37,"Left alone":111,"spoiled":16,"changed":712}],"careful":0.8,"known":{"fixed":215,"wrong":21,"spoiled":0},"new":[{"name":"A mistake this person never made before","who":"Model","Fixed":87,"Changed to a wrong word":16,"Left alone":105},{"name":"A mistake this person never made before","who":"Simple fixer, careful","Fixed":123,"Changed to a wrong word":14,"Left alone":71},{"name":"A word that is not in the training sentences","who":"Model","Fixed":15,"Changed to a wrong word":15,"Left alone":82},{"name":"A word that is not in the training sentences","who":"Simple fixer, careful","Fixed":74,"Changed to a wrong word":9,"Left alone":29}],"flows":[{"path":["Another real word","Not in its 12","Left alone"],"count":4},{"path":["Another real word","Other word first","Left alone"],"count":24},{"path":["Another real word","Right word first","Left alone"],"count":83},{"path":["Not a word","Not in its 12","Left alone"],"count":2},{"path":["Not a word","Other word first","Changed to a wrong word"],"count":21},{"path":["Not a word","Other word first","Left alone"],"count":25},{"path":["Not a word","Right word first","Fixed"],"count":164},{"path":["Not a word","Right word first","Left alone"],"count":45}],"roc":[{"name":"All words","mistakes":368,"right":2728,"series":[{"name":"Whole score","auc":0.9517,"low":0.928,"high":0.973,"points":[[0,0],[0,52],[12,52],[12,64],[30,64],[30,168],[44,168],[44,212],[60,212],[60,216],[76,216],[76,225],[88,225],[88,226],[116,226],[116,249],[131,249],[131,265],[146,265],[146,268],[164,268],[164,286],[190,286],[190,295],[207,295],[207,306],[220,306],[220,315],[236,315],[236,317],[251,317],[251,320],[284,320],[284,321],[297,321],[297,333],[313,333],[313,334],[345,334],[345,337],[430,337],[430,343],[448,343],[448,347],[478,347],[478,349],[511,349],[511,352],[529,352],[529,354],[627,354],[627,355],[643,355],[643,361],[1072,361],[1072,366],[2002,366],[2002,368],[2728,368]]},{"name":"Sentence only","auc":0.8962,"low":0.855,"high":0.935,"points":[[0,0],[0,32],[12,32],[12,35],[30,35],[30,96],[44,96],[44,114],[88,114],[88,121],[104,121],[104,139],[116,139],[116,145],[134,145],[134,165],[149,165],[149,179],[164,179],[164,184],[176,184],[176,187],[189,187],[189,204],[206,204],[206,210],[237,210],[237,233],[252,233],[252,245],[284,245],[284,247],[297,247],[297,248],[315,248],[315,250],[331,250],[331,260],[345,260],[345,266],[371,266],[371,279],[385,279],[385,284],[396,284],[396,288],[414,288],[414,289],[428,289],[428,291],[443,291],[443,296],[461,296],[461,301],[476,301],[476,303],[511,303],[511,310],[542,310],[542,312],[559,312],[559,314],[607,314],[607,318],[625,318],[625,319],[641,319],[641,323],[659,323],[659,326],[729,326],[729,329],[797,329],[797,335],[824,335],[824,337],[887,337],[887,339],[934,339],[934,341],[964,341],[964,345],[982,345],[982,354],[1109,354],[1109,355],[1120,355],[1120,357],[1242,357],[1242,359],[1357,359],[1357,364],[1607,364],[1607,366],[1625,366],[1625,368],[2728,368]]},{"name":"Slip only","auc":0.9335,"low":0.913,"high":0.951,"points":[[0,0],[0,254],[16,254],[16,261],[28,263],[28,267],[44,267],[44,271],[57,271],[57,277],[68,277],[68,279],[84,279],[84,300],[102,300],[102,302],[164,302],[178,305],[224,305],[224,316],[242,316],[242,318],[309,318],[309,320],[351,320],[351,321],[446,321],[446,324],[478,324],[496,326],[570,326],[570,331],[809,331],[809,334],[988,334],[988,337],[1023,346],[1095,348],[1106,351],[1106,353],[1913,353],[1913,358],[1967,358],[1967,360],[1985,360],[1996,362],[2393,362],[2393,363],[2456,363],[2456,366],[2482,366],[2482,368],[2728,368]]}]},{"name":"Real words only","mistakes":111,"right":2712,"series":[{"name":"Whole score","auc":0.9435,"low":0.904,"high":0.976,"points":[[0,0],[0,33],[12,33],[12,36],[30,36],[30,66],[44,66],[44,73],[76,73],[76,75],[88,75],[88,76],[131,76],[131,78],[164,78],[164,84],[190,84],[190,91],[207,91],[207,96],[220,96],[220,98],[284,98],[284,99],[297,99],[297,101],[313,101],[313,102],[513,102],[513,104],[1056,104],[1056,109],[1986,109],[1986,111],[2712,111]]},{"name":"Sentence only","auc":0.9396,"low":0.892,"high":0.976,"points":[[0,0],[0,32],[12,32],[12,35],[30,35],[30,70],[44,70],[44,76],[104,76],[104,78],[116,78],[116,80],[134,80],[134,82],[189,82],[189,84],[237,84],[237,95],[252,95],[252,98],[331,98],[331,100],[371,100],[371,101],[461,101],[461,103],[511,103],[511,104],[1341,104],[1341,109],[1609,109],[1609,111],[2712,111]]},{"name":"Slip only","auc":0.7843,"low":0.705,"high":0.854,"points":[[0,0],[0,4],[12,6],[12,10],[28,10],[28,14],[41,14],[41,20],[52,20],[52,22],[68,22],[68,43],[86,43],[86,45],[148,45],[162,48],[208,48],[208,59],[226,59],[226,61],[293,61],[293,63],[335,63],[335,64],[430,64],[430,67],[462,67],[480,69],[554,69],[554,74],[793,74],[793,77],[972,77],[972,80],[1007,89],[1079,91],[1090,94],[1090,96],[1897,96],[1897,101],[1951,101],[1951,103],[1969,103],[1980,105],[2377,105],[2377,106],[2440,106],[2440,109],[2466,109],[2466,111],[2712,111]]}]}],"limits":[{"limit":0.0,"fixed":187,"wrong":35,"spoiled":0},{"limit":0.1,"fixed":185,"wrong":35,"spoiled":0},{"limit":0.2,"fixed":185,"wrong":34,"spoiled":0},{"limit":0.3,"fixed":183,"wrong":34,"spoiled":0},{"limit":0.4,"fixed":176,"wrong":34,"spoiled":0},{"limit":0.5,"fixed":176,"wrong":30,"spoiled":0},{"limit":0.6,"fixed":176,"wrong":30,"spoiled":0},{"limit":0.7,"fixed":174,"wrong":30,"spoiled":0},{"limit":0.8,"fixed":172,"wrong":30,"spoiled":0},{"limit":0.9,"fixed":172,"wrong":30,"spoiled":0},{"limit":1.0,"fixed":171,"wrong":30,"spoiled":0},{"limit":1.1,"fixed":170,"wrong":30,"spoiled":0},{"limit":1.2,"fixed":167,"wrong":29,"spoiled":0},{"limit":1.3,"fixed":164,"wrong":29,"spoiled":0},{"limit":1.4,"fixed":164,"wrong":26,"spoiled":0},{"limit":1.5,"fixed":164,"wrong":21,"spoiled":0},{"limit":1.6,"fixed":164,"wrong":21,"spoiled":0},{"limit":1.653,"fixed":164,"wrong":21,"spoiled":0},{"limit":1.7,"fixed":164,"wrong":21,"spoiled":0},{"limit":1.8,"fixed":163,"wrong":21,"spoiled":0},{"limit":1.9,"fixed":159,"wrong":19,"spoiled":0},{"limit":2.0,"fixed":158,"wrong":18,"spoiled":0},{"limit":2.1,"fixed":155,"wrong":18,"spoiled":0},{"limit":2.2,"fixed":154,"wrong":18,"spoiled":0},{"limit":2.3,"fixed":151,"wrong":17,"spoiled":0},{"limit":2.4,"fixed":147,"wrong":17,"spoiled":0},{"limit":2.5,"fixed":143,"wrong":17,"spoiled":0},{"limit":2.6,"fixed":139,"wrong":13,"spoiled":0},{"limit":2.7,"fixed":137,"wrong":13,"spoiled":0},{"limit":2.8,"fixed":137,"wrong":13,"spoiled":0},{"limit":2.9,"fixed":137,"wrong":11,"spoiled":0},{"limit":3.0,"fixed":134,"wrong":9,"spoiled":0},{"limit":3.1,"fixed":133,"wrong":9,"spoiled":0},{"limit":3.2,"fixed":125,"wrong":9,"spoiled":0},{"limit":3.3,"fixed":120,"wrong":9,"spoiled":0},{"limit":3.4,"fixed":120,"wrong":9,"spoiled":0},{"limit":3.5,"fixed":118,"wrong":8,"spoiled":0},{"limit":3.6,"fixed":113,"wrong":8,"spoiled":0},{"limit":3.7,"fixed":111,"wrong":8,"spoiled":0},{"limit":3.8,"fixed":111,"wrong":8,"spoiled":0},{"limit":3.9,"fixed":102,"wrong":8,"spoiled":0},{"limit":4.0,"fixed":99,"wrong":3,"spoiled":0},{"limit":4.1,"fixed":95,"wrong":3,"spoiled":0},{"limit":4.2,"fixed":95,"wrong":3,"spoiled":0},{"limit":4.3,"fixed":94,"wrong":3,"spoiled":0},{"limit":4.4,"fixed":92,"wrong":3,"spoiled":0},{"limit":4.5,"fixed":89,"wrong":3,"spoiled":0},{"limit":4.6,"fixed":79,"wrong":3,"spoiled":0},{"limit":4.7,"fixed":68,"wrong":0,"spoiled":0},{"limit":4.8,"fixed":63,"wrong":0,"spoiled":0},{"limit":4.9,"fixed":59,"wrong":0,"spoiled":0},{"limit":5.0,"fixed":57,"wrong":0,"spoiled":0},{"limit":5.1,"fixed":54,"wrong":0,"spoiled":0},{"limit":5.2,"fixed":53,"wrong":0,"spoiled":0},{"limit":5.3,"fixed":50,"wrong":0,"spoiled":0},{"limit":5.4,"fixed":48,"wrong":0,"spoiled":0},{"limit":5.5,"fixed":48,"wrong":0,"spoiled":0},{"limit":5.6,"fixed":48,"wrong":0,"spoiled":0},{"limit":5.7,"fixed":45,"wrong":0,"spoiled":0},{"limit":5.8,"fixed":42,"wrong":0,"spoiled":0},{"limit":5.9,"fixed":39,"wrong":0,"spoiled":0},{"limit":6.0,"fixed":36,"wrong":0,"spoiled":0},{"limit":6.1,"fixed":35,"wrong":0,"spoiled":0},{"limit":6.2,"fixed":32,"wrong":0,"spoiled":0},{"limit":6.3,"fixed":28,"wrong":0,"spoiled":0},{"limit":6.4,"fixed":28,"wrong":0,"spoiled":0},{"limit":6.5,"fixed":26,"wrong":0,"spoiled":0},{"limit":6.6,"fixed":23,"wrong":0,"spoiled":0},{"limit":6.7,"fixed":21,"wrong":0,"spoiled":0},{"limit":6.8,"fixed":21,"wrong":0,"spoiled":0},{"limit":6.9,"fixed":19,"wrong":0,"spoiled":0},{"limit":7.0,"fixed":15,"wrong":0,"spoiled":0},{"limit":7.1,"fixed":9,"wrong":0,"spoiled":0},{"limit":7.2,"fixed":6,"wrong":0,"spoiled":0},{"limit":7.3,"fixed":6,"wrong":0,"spoiled":0},{"limit":7.4,"fixed":5,"wrong":0,"spoiled":0},{"limit":7.5,"fixed":3,"wrong":0,"spoiled":0},{"limit":7.6,"fixed":3,"wrong":0,"spoiled":0},{"limit":7.7,"fixed":3,"wrong":0,"spoiled":0},{"limit":7.8,"fixed":0,"wrong":0,"spoiled":0},{"limit":7.9,"fixed":0,"wrong":0,"spoiled":0},{"limit":8.0,"fixed":0,"wrong":0,"spoiled":0},{"limit":8.1,"fixed":0,"wrong":0,"spoiled":0},{"limit":8.2,"fixed":0,"wrong":0,"spoiled":0},{"limit":8.3,"fixed":0,"wrong":0,"spoiled":0},{"limit":8.4,"fixed":0,"wrong":0,"spoiled":0},{"limit":8.5,"fixed":0,"wrong":0,"spoiled":0},{"limit":8.6,"fixed":0,"wrong":0,"spoiled":0},{"limit":8.7,"fixed":0,"wrong":0,"spoiled":0},{"limit":8.8,"fixed":0,"wrong":0,"spoiled":0},{"limit":8.9,"fixed":0,"wrong":0,"spoiled":0},{"limit":9.0,"fixed":0,"wrong":0,"spoiled":0},{"limit":9.1,"fixed":0,"wrong":0,"spoiled":0},{"limit":9.2,"fixed":0,"wrong":0,"spoiled":0},{"limit":9.3,"fixed":0,"wrong":0,"spoiled":0},{"limit":9.4,"fixed":0,"wrong":0,"spoiled":0},{"limit":9.5,"fixed":0,"wrong":0,"spoiled":0},{"limit":9.6,"fixed":0,"wrong":0,"spoiled":0},{"limit":9.7,"fixed":0,"wrong":0,"spoiled":0},{"limit":9.8,"fixed":0,"wrong":0,"spoiled":0},{"limit":9.9,"fixed":0,"wrong":0,"spoiled":0},{"limit":10.0,"fixed":0,"wrong":0,"spoiled":0},{"limit":10.1,"fixed":0,"wrong":0,"spoiled":0},{"limit":10.2,"fixed":0,"wrong":0,"spoiled":0},{"limit":10.3,"fixed":0,"wrong":0,"spoiled":0},{"limit":10.4,"fixed":0,"wrong":0,"spoiled":0},{"limit":10.5,"fixed":0,"wrong":0,"spoiled":0},{"limit":10.6,"fixed":0,"wrong":0,"spoiled":0},{"limit":10.7,"fixed":0,"wrong":0,"spoiled":0},{"limit":10.8,"fixed":0,"wrong":0,"spoiled":0},{"limit":10.9,"fixed":0,"wrong":0,"spoiled":0},{"limit":11.0,"fixed":0,"wrong":0,"spoiled":0},{"limit":11.1,"fixed":0,"wrong":0,"spoiled":0},{"limit":11.2,"fixed":0,"wrong":0,"spoiled":0},{"limit":11.3,"fixed":0,"wrong":0,"spoiled":0},{"limit":11.4,"fixed":0,"wrong":0,"spoiled":0},{"limit":11.5,"fixed":0,"wrong":0,"spoiled":0},{"limit":11.6,"fixed":0,"wrong":0,"spoiled":0},{"limit":11.7,"fixed":0,"wrong":0,"spoiled":0},{"limit":11.8,"fixed":0,"wrong":0,"spoiled":0},{"limit":11.9,"fixed":0,"wrong":0,"spoiled":0},{"limit":12.0,"fixed":0,"wrong":0,"spoiled":0}],"people":{"fast_fingers":{"Fixed":42,"Changed to a wrong word":5,"Left alone":19},"swaps":{"Fixed":28,"Changed to a wrong word":5,"Left alone":23},"leaves_out":{"Fixed":30,"Changed to a wrong word":2,"Left alone":33},"look_alikes":{"Fixed":43,"Changed to a wrong word":3,"Left alone":19},"sound_alikes":{"Fixed":15,"Changed to a wrong word":3,"Left alone":19},"mixes_words":{"Fixed":6,"Changed to a wrong word":3,"Left alone":70}},"steps":[{"step":1000,"Not a word":[140,177],"Another real word":[39,47]},{"step":2000,"Not a word":[141,177],"Another real word":[39,47]},{"step":3000,"Not a word":[147,177],"Another real word":[39,47]},{"step":4000,"Not a word":[149,177],"Another real word":[40,47]}],"examples":[{"before":"The","typed":"snop","right":"shop","end":"Changed to a wrong word","real":false,"words":[{"word":"snop","all":0.0,"sentence":0.0,"slip":0.0},{"word":"shop","all":0.33,"sentence":-1.96,"slip":2.29},{"word":"stop","all":-1.53,"sentence":-3.57,"slip":2.04},{"word":"snow","all":4.69,"sentence":2.8,"slip":1.89},{"word":"snoop","all":-6.49,"sentence":-8.58,"slip":2.08},{"word":"snap","all":-2.19,"sentence":-3.96,"slip":1.76},{"word":"shops","all":1.89,"sentence":0.61,"slip":1.28},{"word":"stops","all":-5.18,"sentence":-6.02,"slip":0.84},{"word":"soap","all":-4.13,"sentence":-4.75,"slip":0.63},{"word":"scope","all":-3.52,"sentence":-4.31,"slip":0.79},{"word":"slope","all":-2.36,"sentence":-3.15,"slip":0.79},{"word":"soup","all":3.59,"sentence":3.02,"slip":0.57}]},{"before":"Fields","typed":"sild","right":"slid","end":"Changed to a wrong word","real":false,"words":[{"word":"sild","all":0.0,"sentence":0.0,"slip":0.0},{"word":"sold","all":-1.35,"sentence":-3.75,"slip":2.4},{"word":"slid","all":-2.91,"sentence":-5.6,"slip":2.7},{"word":"wild","all":-2.52,"sentence":-4.36,"slip":1.84},{"word":"silk","all":-3.32,"sentence":-5.14,"slip":1.82},{"word":"mild","all":-4.07,"sentence":-5.33,"slip":1.25},{"word":"sid","all":-4.55,"sentence":-6.07,"slip":1.52},{"word":"lids","all":-7.07,"sentence":-6.58,"slip":-0.5},{"word":"said","all":2.53,"sentence":1.42,"slip":1.11},{"word":"smile","all":-3.44,"sentence":-4.92,"slip":1.48},{"word":"side","all":-0.68,"sentence":-1.81,"slip":1.13},{"word":"solid","all":-2.44,"sentence":-3.93,"slip":1.49}]},{"before":"A boy with a green bag counted the cars, while his sister drew a","typed":"bied","right":"bird","end":"Changed to a wrong word","real":false,"words":[{"word":"bied","all":0.0,"sentence":0.0,"slip":0.0},{"word":"bird","all":0.4,"sentence":-1.88,"slip":2.28},{"word":"died","all":-4.17,"sentence":-5.78,"slip":1.61},{"word":"bed","all":0.85,"sentence":-0.98,"slip":1.83},{"word":"tied","all":-4.45,"sentence":-5.82,"slip":1.37},{"word":"bid","all":-2.45,"sentence":-4.07,"slip":1.63},{"word":"lied","all":-6.84,"sentence":-8.1,"slip":1.26},{"word":"bred","all":-4.99,"sentence":-6.72,"slip":1.73},{"word":"bind","all":-5.17,"sentence":-6.89,"slip":1.72},{"word":"bled","all":-7.58,"sentence":-9.24,"slip":1.66},{"word":"bien","all":-7.02,"sentence":-8.66,"slip":1.64},{"word":"brief","all":1.9,"sentence":0.55,"slip":1.35}]},{"before":"The smell is the best part of the","typed":"wholw","right":"whole","end":"Fixed","real":false,"words":[{"word":"wholw","all":0.0,"sentence":0.0,"slip":0.0},{"word":"whole","all":2.43,"sentence":0.02,"slip":2.41},{"word":"while","all":-3.26,"sentence":-4.93,"slip":1.67},{"word":"show","all":-2.77,"sentence":-3.17,"slip":0.4},{"word":"who","all":-5.96,"sentence":-6.4,"slip":0.44},{"word":"whose","all":-7.43,"sentence":-8.41,"slip":0.98},{"word":"how","all":-8.6,"sentence":-8.39,"slip":-0.2},{"word":"hole","all":-2.77,"sentence":-2.89,"slip":0.13},{"word":"whorls","all":-8.97,"sentence":-10.09,"slip":1.12},{"word":"howl","all":-6.61,"sentence":-6.66,"slip":0.05},{"word":"whale","all":-4.07,"sentence":-4.78,"slip":0.71},{"word":"hold","all":-6.0,"sentence":-5.79,"slip":-0.21}]},{"before":"There is a small shop near the bridge that sells","typed":"odl","right":"old","end":"Fixed","real":false,"words":[{"word":"odl","all":0.0,"sentence":0.0,"slip":0.0},{"word":"old","all":2.9,"sentence":-0.02,"slip":2.92},{"word":"oil","all":0.67,"sentence":-1.27,"slip":1.94},{"word":"odd","all":-4.17,"sentence":-6.0,"slip":1.84},{"word":"owl","all":-4.63,"sentence":-6.35,"slip":1.72},{"word":"ol","all":-5.83,"sentence":-7.32,"slip":1.49},{"word":"odi","all":-8.6,"sentence":-10.27,"slip":1.67},{"word":"dl","all":-8.29,"sentence":-9.24,"slip":0.96},{"word":"ode","all":-7.44,"sentence":-9.09,"slip":1.66},{"word":"del","all":-5.86,"sentence":-6.25,"slip":0.38},{"word":"model","all":-6.59,"sentence":-7.29,"slip":0.7},{"word":"oddly","all":-5.45,"sentence":-6.66,"slip":1.21}]},{"before":"We had plums for","typed":"bessert","right":"dessert","end":"Fixed","real":false,"words":[{"word":"bessert","all":0.0,"sentence":0.0,"slip":0.0},{"word":"dessert","all":4.59,"sentence":3.41,"slip":1.18},{"word":"desert","all":-0.24,"sentence":-0.5,"slip":0.25},{"word":"bassett","all":-5.77,"sentence":-6.39,"slip":0.62},{"word":"lesser","all":-6.55,"sentence":-6.11,"slip":-0.44},{"word":"assert","all":-9.81,"sentence":-9.25,"slip":-0.56},{"word":"deserts","all":-6.31,"sentence":-5.3,"slip":-1.02},{"word":"blessed","all":-5.2,"sentence":-4.2,"slip":-0.99},{"word":"knesset","all":-5.89,"sentence":-4.4,"slip":-1.48},{"word":"bessie","all":-5.21,"sentence":-4.05,"slip":-1.16},{"word":"dresser","all":-7.06,"sentence":-5.47,"slip":-1.58},{"word":"asserts","all":-9.65,"sentence":-8.05,"slip":-1.6}]},{"before":"The","typed":"mraket","right":"market","end":"Fixed","real":false,"words":[{"word":"mraket","all":0.0,"sentence":0.0,"slip":0.0},{"word":"market","all":2.93,"sentence":0.1,"slip":2.83},{"word":"markets","all":-3.27,"sentence":-4.74,"slip":1.47},{"word":"marker","all":-1.71,"sentence":-3.03,"slip":1.32},{"word":"marked","all":-3.7,"sentence":-4.73,"slip":1.03},{"word":"make","all":-5.51,"sentence":-5.8,"slip":0.29},{"word":"maker","all":-4.68,"sentence":-5.23,"slip":0.55},{"word":"makes","all":-6.95,"sentence":-7.26,"slip":0.3},{"word":"bracket","all":-3.75,"sentence":-3.92,"slip":0.17},{"word":"drake","all":-8.81,"sentence":-8.38,"slip":-0.43},{"word":"brake","all":-5.4,"sentence":-4.9,"slip":-0.5},{"word":"brakes","all":-4.8,"sentence":-4.51,"slip":-0.29}]},{"before":"The dog","typed":"ra","right":"ran","end":"Left alone","real":true,"words":[{"word":"ra","all":0.0,"sentence":0.0,"slip":0.0},{"word":"a","all":0.87,"sentence":1.05,"slip":-0.17},{"word":"re","all":-1.62,"sentence":-1.64,"slip":0.02},{"word":"ran","all":6.0,"sentence":5.72,"slip":0.28},{"word":"ar","all":-2.29,"sentence":-2.28,"slip":-0.02},{"word":"ray","all":-1.28,"sentence":-1.46,"slip":0.18},{"word":"fa","all":-3.04,"sentence":-2.61,"slip":-0.42},{"word":"la","all":-2.27,"sentence":-1.68,"slip":-0.59},{"word":"ta","all":-3.95,"sentence":-3.45,"slip":-0.5},{"word":"raw","all":-2.63,"sentence":-2.74,"slip":0.11},{"word":"rs","all":-3.46,"sentence":-3.44,"slip":-0.02},{"word":"raf","all":-1.98,"sentence":-2.07,"slip":0.09}]},{"before":"Try not to","typed":"loose","right":"lose","end":"Left alone","real":true,"words":[{"word":"loose","all":0.0,"sentence":0.0,"slip":0.0},{"word":"lose","all":5.33,"sentence":5.35,"slip":-0.01},{"word":"loosen","all":-1.4,"sentence":-1.24,"slip":-0.16},{"word":"goose","all":-6.33,"sentence":-5.28,"slip":-1.05},{"word":"moose","all":-7.94,"sentence":-6.85,"slip":-1.09},{"word":"love","all":-4.51,"sentence":-3.27,"slip":-1.24},{"word":"lost","all":-5.13,"sentence":-3.85,"slip":-1.28},{"word":"close","all":-2.66,"sentence":-1.05,"slip":-1.6},{"word":"lowe","all":-6.3,"sentence":-5.11,"slip":-1.19},{"word":"los","all":-8.17,"sentence":-6.58,"slip":-1.59},{"word":"rose","all":-6.86,"sentence":-4.96,"slip":-1.9},{"word":"loss","all":-5.16,"sentence":-3.76,"slip":-1.4}]},{"before":"Bring a bag, and do not wear your best","typed":"shies","right":"shoes","end":"Left alone","real":false,"words":[{"word":"shies","all":0.0,"sentence":0.0,"slip":0.0},{"word":"shoes","all":0.94,"sentence":-1.31,"slip":2.25},{"word":"ships","all":-2.1,"sentence":-4.04,"slip":1.94},{"word":"skies","all":-6.39,"sentence":-8.11,"slip":1.72},{"word":"spies","all":-4.68,"sentence":-6.39,"slip":1.71},{"word":"shows","all":-3.82,"sentence":-5.24,"slip":1.42},{"word":"his","all":-5.83,"sentence":-5.85,"slip":0.02},{"word":"she","all":-4.78,"sentence":-5.3,"slip":0.52},{"word":"this","all":-2.42,"sentence":-2.59,"slip":0.17},{"word":"series","all":-4.61,"sentence":-5.8,"slip":1.19},{"word":"shield","all":-7.13,"sentence":-8.44,"slip":1.31},{"word":"shakes","all":-7.54,"sentence":-8.77,"slip":1.23}]},{"before":"There is a small shop near the bridge that sells old","typed":"maaps","right":"maps","end":"Left alone","real":false,"words":[{"word":"maaps","all":0.0,"sentence":0.0,"slip":0.0},{"word":"maps","all":-2.33,"sentence":-4.5,"slip":2.17},{"word":"mass","all":-3.36,"sentence":-4.23,"slip":0.87},{"word":"map","all":-2.72,"sentence":-3.32,"slip":0.61},{"word":"mars","all":-5.11,"sentence":-5.85,"slip":0.74},{"word":"caps","all":-5.89,"sentence":-6.06,"slip":0.17},{"word":"laps","all":-8.6,"sentence":-8.75,"slip":0.15},{"word":"mps","all":-9.2,"sentence":-9.66,"slip":0.46},{"word":"mans","all":-5.35,"sentence":-5.98,"slip":0.63},{"word":"mas","all":-6.23,"sentence":-6.66,"slip":0.43},{"word":"gaps","all":-3.59,"sentence":-3.68,"slip":0.09},{"word":"mats","all":-5.68,"sentence":-6.27,"slip":0.59}]},{"before":"Some of the towns on them are","typed":"goen","right":"gone","end":"Left alone","real":false,"words":[{"word":"goen","all":0.0,"sentence":0.0,"slip":0.0},{"word":"gone","all":0.55,"sentence":-2.26,"slip":2.81},{"word":"glen","all":-5.04,"sentence":-7.22,"slip":2.18},{"word":"gown","all":-9.01,"sentence":-11.16,"slip":2.15},{"word":"goes","all":-3.62,"sentence":-5.56,"slip":1.94},{"word":"gen","all":-6.91,"sentence":-8.5,"slip":1.59},{"word":"gwen","all":-9.35,"sentence":-11.09,"slip":1.75},{"word":"goin","all":-3.93,"sentence":-5.63,"slip":1.7},{"word":"given","all":-2.89,"sentence":-4.43,"slip":1.55},{"word":"open","all":0.93,"sentence":0.35,"slip":0.58},{"word":"going","all":1.32,"sentence":0.13,"slip":1.19},{"word":"grown","all":-4.59,"sentence":-5.93,"slip":1.35}]},{"before":"There is a small","typed":"shoq","right":"shop","end":"Left alone","real":false,"words":[{"word":"shoq","all":0.0,"sentence":0.0,"slip":0.0},{"word":"show","all":-1.84,"sentence":-4.35,"slip":2.52},{"word":"shot","all":-1.98,"sentence":-3.98,"slip":2.0},{"word":"shop","all":-1.83,"sentence":-3.72,"slip":1.89},{"word":"shoe","all":-0.54,"sentence":-2.3,"slip":1.76},{"word":"sho","all":-4.02,"sentence":-5.47,"slip":1.46},{"word":"shows","all":-6.13,"sentence":-7.59,"slip":1.46},{"word":"shown","all":-7.76,"sentence":-9.18,"slip":1.42},{"word":"short","all":0.49,"sentence":-0.6,"slip":1.1},{"word":"shook","all":-7.14,"sentence":-8.14,"slip":0.99},{"word":"shock","all":-3.83,"sentence":-4.72,"slip":0.88},{"word":"shore","all":-3.69,"sentence":-4.57,"slip":0.88}]},{"before":"The","typed":"swell","right":"smell","end":"Left alone","real":true,"words":[{"word":"swell","all":0.0,"sentence":0.0,"slip":0.0},{"word":"well","all":-1.69,"sentence":-1.1,"slip":-0.59},{"word":"dwell","all":-4.82,"sentence":-4.28,"slip":-0.54},{"word":"sell","all":-5.12,"sentence":-4.67,"slip":-0.45},{"word":"smell","all":0.46,"sentence":0.72,"slip":-0.26},{"word":"shell","all":1.85,"sentence":2.12,"slip":-0.27},{"word":"spell","all":-0.24,"sentence":0.04,"slip":-0.28},{"word":"wells","all":-3.92,"sentence":-2.39,"slip":-1.53},{"word":"will","all":0.9,"sentence":3.01,"slip":-2.12},{"word":"still","all":-0.46,"sentence":0.98,"slip":-1.44},{"word":"small","all":1.67,"sentence":3.16,"slip":-1.49},{"word":"tell","all":-2.96,"sentence":-0.69,"slip":-2.27}]},{"before":"A boy with a green bag counted the cars, while his sister drew a bird","typed":"no","right":"on","end":"Left alone","real":true,"words":[{"word":"no","all":0.0,"sentence":0.0,"slip":0.0},{"word":"on","all":-0.06,"sentence":-0.17,"slip":0.11},{"word":"not","all":-0.58,"sentence":-0.65,"slip":0.07},{"word":"to","all":-0.51,"sentence":0.17,"slip":-0.68},{"word":"now","all":0.96,"sentence":0.99,"slip":-0.02},{"word":"so","all":-2.69,"sentence":-1.8,"slip":-0.9},{"word":"do","all":-7.62,"sentence":-6.71,"slip":-0.92},{"word":"non","all":-4.49,"sentence":-4.31,"slip":-0.18},{"word":"know","all":-6.91,"sentence":-5.14,"slip":-1.76},{"word":"go","all":-3.9,"sentence":-2.91,"slip":-0.99},{"word":"ho","all":-3.92,"sentence":-2.99,"slip":-0.94},{"word":"nor","all":-6.91,"sentence":-6.57,"slip":-0.33}]},{"before":"Ask him whether he wants","typed":"te","right":"tea","end":"Left alone","real":true,"words":[{"word":"te","all":0.0,"sentence":0.0,"slip":0.0},{"word":"the","all":8.92,"sentence":8.18,"slip":0.74},{"word":"to","all":9.43,"sentence":9.17,"slip":0.26},{"word":"he","all":3.3,"sentence":3.53,"slip":-0.23},{"word":"re","all":-4.56,"sentence":-4.48,"slip":-0.08},{"word":"be","all":-2.15,"sentence":-1.81,"slip":-0.34},{"word":"me","all":5.21,"sentence":5.59,"slip":-0.37},{"word":"et","all":-5.98,"sentence":-6.11,"slip":0.13},{"word":"we","all":1.13,"sentence":1.55,"slip":-0.42},{"word":"ten","all":5.04,"sentence":4.78,"slip":0.26},{"word":"de","all":-4.13,"sentence":-3.63,"slip":-0.5},{"word":"ve","all":-6.22,"sentence":-5.65,"slip":-0.58}]},{"before":"Fields slid past, brown and then","typed":"brit","right":"bright","end":"Left alone","real":true,"words":[{"word":"brit","all":0.0,"sentence":0.0,"slip":0.0},{"word":"bit","all":-2.39,"sentence":-2.13,"slip":-0.27},{"word":"brig","all":-7.13,"sentence":-7.19,"slip":0.05},{"word":"grit","all":-2.46,"sentence":-1.96,"slip":-0.49},{"word":"beit","all":-4.18,"sentence":-4.18,"slip":-0.0},{"word":"bait","all":-3.78,"sentence":-3.41,"slip":-0.37},{"word":"bret","all":-3.9,"sentence":-3.49,"slip":-0.41},{"word":"writ","all":-1.92,"sentence":-1.0,"slip":-0.92},{"word":"brat","all":-5.74,"sentence":-5.32,"slip":-0.42},{"word":"birth","all":-6.57,"sentence":-6.01,"slip":-0.56},{"word":"bring","all":0.68,"sentence":1.33,"slip":-0.65},{"word":"built","all":-1.3,"sentence":-0.34,"slip":-0.96}]},{"before":"We had","typed":"poums","right":"plums","end":"Left alone","real":false,"words":[{"word":"poums","all":0.0,"sentence":0.0,"slip":0.0},{"word":"poems","all":-2.69,"sentence":-4.54,"slip":1.85},{"word":"pound","all":-5.21,"sentence":-6.43,"slip":1.21},{"word":"pounds","all":-6.15,"sentence":-7.44,"slip":1.29},{"word":"plus","all":-4.9,"sentence":-5.57,"slip":0.67},{"word":"opus","all":-12.9,"sentence":-12.99,"slip":0.09},{"word":"hours","all":-4.12,"sentence":-4.12,"slip":0.01},{"word":"pius","all":-11.33,"sentence":-11.82,"slip":0.49},{"word":"nouns","all":-8.54,"sentence":-8.67,"slip":0.13},{"word":"louis","all":-8.58,"sentence":-8.53,"slip":-0.05},{"word":"plum","all":-4.27,"sentence":-4.71,"slip":0.44},{"word":"forms","all":-6.83,"sentence":-6.77,"slip":-0.06}]}],"times":[{"name":"The model, one word","middle":1.0,"most":1.6,"slowest":3.0},{"name":"Asking the app over the pipe, without the model","middle":1.7,"most":2.0,"slowest":2.5},{"name":"Asking the app, with the model","middle":2.7,"most":3.5,"slowest":4.4},{"name":"Loading the model, once","middle":37.0,"most":42.0,"slowest":42.0}],"waits":40}</script>
+<script>
+const D = JSON.parse(document.getElementById("visual-analytics-embedded-data").textContent);
+const ENDS = ["Fixed", "Changed to a wrong word", "Left alone"];
+const COLOR = { "Fixed": "var(--fixed)", "Changed to a wrong word": "var(--wrong)", "Left alone": "var(--left)",
+  "Whole score": "var(--whole)", "Sentence only": "var(--sentence)", "Slip only": "var(--slip)", "Not a word": "var(--sentence)", "Another real word": "var(--slip)" };
+const PEOPLE = { fast_fingers: "Hits the key next door", swaps: "Swaps letters", leaves_out: "Leaves letters out", look_alikes: "Mixes b and d",
+  sound_alikes: "Writes by sound", mixes_words: "Mixes real words" };
+const SHORT = { "Another real word": "Real word", "Right word first": "Right first", "Other word first": "Other first", "Changed to a wrong word": "Wrong word" };
+const main = document.querySelector("main"), tip = document.getElementById("tip");
+const number = (n) => n.toLocaleString("en-US"), percent = (part, all, digits = 0) => (100 * part / all).toFixed(digits) + "%";
+const sum = (list, get) => list.reduce((all, x) => all + get(x), 0);
+const signed = (n) => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n).toFixed(1);
+const letters = (text) => text.length * 8.6; // a safe width for a text of 14 pixels
+
+function node(name, attributes = {}, parent, text) {
+  const made = document.createElementNS("http://www.w3.org/2000/svg", name);
+  for (const [key, value] of Object.entries(attributes)) made.setAttribute(key, value);
+  if (text !== undefined) made.textContent = text;
+  parent?.append(made);
+  return made;
+}
+function html(name, attributes = {}, parent, text) {
+  const made = Object.assign(document.createElement(name), attributes);
+  if (text !== undefined) made.textContent = text;
+  parent?.append(made);
+  return made;
+}
+function showTip(event, text) {
+  tip.textContent = text;
+  tip.hidden = false;
+  const box = tip.getBoundingClientRect();
+  tip.style.left = Math.max(8, Math.min(event.clientX + 16, innerWidth - box.width - 8)) + "px";
+  tip.style.top = (event.clientY + 20 + box.height > innerHeight ? event.clientY - box.height - 12 : event.clientY + 20) + "px";
+}
+const hideTip = () => { tip.hidden = true; };
+function hint(mark, text) {
+  mark.addEventListener("pointermove", (event) => showTip(event, text));
+  mark.addEventListener("pointerleave", hideTip);
+  return mark;
+}
+
+/** A card with a title, a line of text, a legend, a chart and a table. `draw(svg, width)` returns the height. */
+let count = 0;
+function card({ title, text, legend = [], charts, table, before }) {
+  const box = html("section", { className: "card" }, main), hidden = new Set();
+  const head = html("div", { className: "title" }, box);
+  html("h2", {}, head, `[${++count}] ${title}`);
+  const toggle = html("button", { className: "small", disabled: !legend.length }, head, legend.length ? "Hide legend" : "No legend");
+  html("p", {}, box, text);
+  const names = html("div", { className: "legend", hidden: !legend.length }, box);
+  toggle.onclick = () => { names.hidden = !names.hidden; toggle.textContent = names.hidden ? "Show legend" : "Hide legend"; };
+  const apply = () => box.querySelectorAll("[data-series]").forEach((mark) => mark.classList.toggle("off", hidden.has(mark.dataset.series)));
+  for (const name of legend) {
+    const button = html("button", {}, names);
+    button.setAttribute("aria-pressed", "true");
+    html("i", {}, button).style.background = COLOR[name];
+    button.append(name);
+    button.onclick = () => {
+      hidden.has(name) ? hidden.delete(name) : hidden.add(name);
+      button.setAttribute("aria-pressed", String(!hidden.has(name)));
+      apply();
+    };
+  }
+  before?.(box);
+  const place = charts.length > 1 ? html("div", { className: "two" }, box) : box, redraws = [];
+  for (const { name, about, draw } of charts) {
+    const cell = html("div", {}, place);
+    if (name) html("h3", {}, cell, name);
+    const svg = node("svg", { role: "img", "aria-label": about ?? title }, cell);
+    const redraw = () => {
+      const width = cell.clientWidth;
+      svg.replaceChildren();
+      const height = draw(svg, width);
+      svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      apply();
+    };
+    redraws.push(redraw);
+    let last = 0;
+    new ResizeObserver(() => { if (cell.clientWidth !== last) { last = cell.clientWidth; redraw(); } }).observe(cell);
+  }
+  const details = html("details", {}, box);
+  html("summary", {}, details, "The numbers as a table");
+  const rows = html("table", {}, html("div", {}, details));
+  const fill = () => {
+    rows.replaceChildren();
+    table().forEach((row, i) => { const line = html("tr", {}, rows); row.forEach((cell) => html(i ? "td" : "th", {}, line, cell)); });
+  };
+  fill();
+  return () => { redraws.forEach((redraw) => redraw()); fill(); };
+}
+
+/** Bars that add up. Rows: [name, {part: amount}]. */
+function stacked(rows, most, tall) {
+  return (svg, width) => {
+    const narrow = width < 560, left = narrow ? 0 : Math.max(...rows.map((r) => letters(r[0]))) + 16, step = tall + (narrow ? 46 : 20);
+    rows.forEach(([name, parts], i) => {
+      const y = i * step + (narrow ? 24 : 0), all = sum(ENDS, (end) => parts[end]);
+      node("text", narrow ? { x: 0, y: y - 8 } : { x: left - 16, y: y + tall / 2 + 5, "text-anchor": "end" }, svg, name);
+      let x = left;
+      for (const end of ENDS) {
+        const wide = parts[end] / most * (width - left);
+        if (!parts[end]) continue;
+        const group = hint(node("g", { "data-series": end }, svg), `${name}\n${end}: ${parts[end]} of ${all} (${percent(parts[end], all)})`);
+        node("rect", { x, y, width: wide, height: tall, fill: COLOR[end], class: "edge" }, group);
+        if (wide > letters(String(parts[end])) + 6)
+          node("text", { x: x + wide / 2, y: y + tall / 2 + 5, "text-anchor": "middle", class: "bold", style: end === "Left alone" ? "" : "fill: var(--bg)" }, group, parts[end]);
+        x += wide;
+      }
+    });
+    return rows.length * step;
+  };
+}
+
+function frame(svg, { x, y, xTicks, yTicks, xName, yName, xText = String, yText = String }) {
+  const [left, right] = x.range, [bottom, top] = y.range;
+  for (const t of yTicks) {
+    node("line", { x1: left, x2: right, y1: y(t), y2: y(t), class: "grid" }, svg);
+    node("text", { x: left - 8, y: y(t) + 5, "text-anchor": "end" }, svg, yText(t));
+  }
+  for (const t of xTicks) {
+    node("line", { x1: x(t), x2: x(t), y1: top, y2: bottom, class: "grid" }, svg);
+    node("text", { x: x(t), y: bottom + 22, "text-anchor": "middle" }, svg, xText(t));
+  }
+  node("line", { x1: left, x2: right, y1: bottom, y2: bottom, class: "axis" }, svg);
+  node("text", { x: (left + right) / 2, y: bottom + 46, "text-anchor": "middle" }, svg, xName);
+  node("text", { x: 0, y: top - 14 }, svg, yName);
+}
+const scale = (from, to, start, end) => Object.assign((v) => start + (v - from) / (to - from) * (end - start), { range: [start, end], back: (p) => from + (p - start) / (end - start) * (to - from) });
+
+const [habits, model, careful, always] = D.outcomes, first = sum(D.flows.filter((f) => f.path[1] === "Right word first"), (f) => f.count);
+document.getElementById("intro").textContent = `LexiDrift fixes typing mistakes. Counting your habits fixed ${habits.Fixed} of ${D.mistakes} mistakes in our test. A small model that also reads the sentence fixed ${model.Fixed}. A simple fixer without machine learning fixed ${careful.Fixed}. So these charts do not show that the model is the better choice. They show how it works, and where it fails.`;
+document.getElementById("scope").innerHTML = `<b>What this does not prove:</b> that it helps real people. Only chart 1 uses real typos. In all others the mistakes are made up. That test has ${number(D.mistakes + D.right_words)} words, but only ${D.sentences} different sentences, typed by six made-up people. Of the words typed right, only ${D.strange_right} could be changed at all, and all of those are the same word. The gate was also changed twice after we had seen results on this test. A fair answer needs new, real sentences. Model of ${D.tested}, English only. <b>Corrected 2026-12-30:</b> the first version of this page left out the simple fixer. <b>Data:</b> <a href="https://github.com/UniversalDependencies/UD_English-EWT">Universal Dependencies English Web Treebank</a> r2.19, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, for chart 1. Made-up typing of this project for the rest.`;
+
+const WAYS = { "simple fixer": "Simple fixer", "with neighbour counts": "+ word counts", "with the model": "+ our model", "the model alone": "Model alone" };
+const typos = (i, way = 0) => D.typos.ways[way].groups[i], allOf = (g) => sum(ENDS, (e) => g[e]);
+card({
+  title: "Real typos: ML does not fix more, but errs less",
+  text: `${allOf(typos(0))} typos of real people, from ${D.typos.documents} web texts in the English Web Treebank. All ways may change equally few right words, at most ${D.typos.ways[0].right.changed} of ${number(D.typos.ways[0].right.of)}. The simple fixer takes a close and common word. It fixed ${typos(0).Fixed}, and with our model added ${typos(0, 2).Fixed}. The model made fewer wrong changes: ${typos(0, 2)[ENDS[1]]} instead of ${typos(0)[ENDS[1]]}. Half of these typos are another real word, such as “then” for “than”, and hardly any of those is fixed. This is the part for practice, so the settings were chosen on it. A bigger part is kept apart for one final test.`,
+  legend: ENDS,
+  charts: [1, 2].map((i) => ({ name: ["", "What was typed is not a word", "It is another real word"][i], draw: stacked(D.typos.ways.map((w) => [WAYS[w.name], w.groups[i]]), allOf(typos(i)), 44) })),
+  table: () => [["", "Way", ...ENDS, "Right words changed"], ...D.typos.ways.flatMap((w) => w.groups.slice(0, 3).map((g) => [g.name, WAYS[w.name], ...ENDS.map((e) => g[e]), `${w.right.changed} of ${number(w.right.of)}`]))],
+});
+
+card({
+  title: "Made-up test: a simple fixer without ML fixes more",
+  text: `What happened to the ${D.mistakes} mistakes. Each way was tested alone. The simple fixer takes the closest common word. Careful: only when it is at most ${D.careful} slips away, chosen on other sentences so that 90% of its changes are right. The other side of it: of ${D.unknown} right words that they were made not to know, the careful one changed ${careful.changed}, the model ${model.changed}. Those were single words from the list of the model, not real names.`,
+  legend: ENDS,
+  charts: [{ draw: stacked(D.outcomes.map((o) => [o.name, o]), D.mistakes, 44) }],
+  table: () => [["", ...ENDS, "Right words spoiled", "Unknown right words changed"], ...D.outcomes.map((o) => [o.name, ...ENDS.map((e) => o[e]), `${o.spoiled} of ${number(D.right_words)}`, o.changed === undefined ? "not tested" : `${o.changed} of ${D.unknown}`])],
+});
+
+const fresh = (who, i) => D.new.filter((n) => n.who === who)[i], total = (n) => sum(ENDS, (e) => n[e]);
+card({
+  title: "The model is weak on words it was not trained on",
+  text: `Of the mistakes a person had never made before, the model fixed ${fresh("Model", 0).Fixed} of ${total(fresh("Model", 0))}. When the right word is not in its training sentences, it fixed only ${fresh("Model", 1).Fixed} of ${total(fresh("Model", 1))}. The careful simple fixer did better on both.`,
+  legend: ENDS,
+  charts: [0, 1].map((i) => ({ name: fresh("Model", i).name, draw: stacked([["Model", fresh("Model", i)], ["Simple fixer", fresh("Simple fixer, careful", i)]], total(fresh("Model", i)), 44) })),
+  table: () => [["", "Way", ...ENDS], ...D.new.map((n) => [n.name, n.who, ...ENDS.map((e) => n[e])])],
+});
+
+const blocked = sum(D.flows.filter((f) => f.path[1] === "Right word first" && f.path[2] === "Left alone"), (f) => f.count);
+card({
+  title: "It often knew the word, but the gate said no",
+  text: `The way of every mistake, from what was typed to what happened. The model put the right word first for ${first} of ${D.mistakes}. The gate held ${blocked} of those back. Real words are only changed for a person who has mixed up the same two before, and this test starts without anyone's past. With what each made-up person had mixed up before, the model fixes ${D.known.fixed}, with ${D.known.wrong} wrong words.`,
+  legend: ENDS,
+  charts: [{
+    draw(svg, width) {
+      const narrow = width < 640, high = 380, gap = 16, thick = 14, top = 34;
+      const columns = [["Not a word", "Another real word"], ["Right word first", "Other word first", "Not in its 12"], ENDS];
+      const unit = (high - 2 * gap) / D.mistakes, xs = [0, (width - thick) * (narrow ? .5 : .46), width - thick], at = {};
+      (narrow ? ["Typed", "Ranking", "Result"] : ["What was typed", "The model’s ranking", "What happened"]).forEach((name, c) =>
+        node("text", { x: c === 2 ? width : c ? xs[c] + thick / 2 : 0, y: 14, "text-anchor": ["start", "middle", "end"][c], class: "bold", style: narrow ? "font-size: 11px" : "" }, svg, name));
+      const ribbons = node("g", {}, svg);
+      columns.forEach((names, c) => {
+        let y = top;
+        for (const name of names) {
+          const all = sum(D.flows.filter((f) => f.path[c] === name), (f) => f.count), tall = all * unit;
+          at[c + name] = { y, out: y, in: y };
+          hint(node("rect", { x: xs[c], y, width: thick, height: tall, fill: "var(--ink)", rx: 2 }, svg), `${name}: ${all} of ${D.mistakes}`);
+          const label = node("text", { x: c === 2 ? xs[c] - 8 : xs[c] + thick + 8, y: y + tall / 2 + 5, "text-anchor": c === 2 ? "end" : "start", style: `paint-order: stroke; stroke: var(--bg); stroke-width: 5px;${narrow ? "font-size: 11px" : ""}` }, svg);
+          label.textContent = `${narrow ? SHORT[name] ?? name : name}: ${all}`;
+          y += tall + gap;
+        }
+      });
+      const order = (f, c) => columns[c].indexOf(f.path[c]);
+      const flows = [...D.flows].sort((a, b) => order(a, 0) - order(b, 0) || order(a, 1) - order(b, 1) || order(a, 2) - order(b, 2));
+      for (const c of [0, 1]) {
+        const mine = c ? [...flows].sort((a, b) => order(a, 1) - order(b, 1) || order(a, 2) - order(b, 2) || order(a, 0) - order(b, 0)) : flows;
+        const starts = new Map(), ends = new Map();
+        for (const f of mine) { starts.set(f, at[c + f.path[c]].out); at[c + f.path[c]].out += f.count * unit; }
+        const into = c ? [...mine].sort((a, b) => order(a, 2) - order(b, 2) || order(a, 1) - order(b, 1)) : [...mine].sort((a, b) => order(a, 1) - order(b, 1) || order(a, 2) - order(b, 2) || order(a, 0) - order(b, 0));
+        for (const f of into) { ends.set(f, at[c + 1 + f.path[c + 1]].in); at[c + 1 + f.path[c + 1]].in += f.count * unit; }
+        for (const f of mine) {
+          const x0 = xs[c] + thick, x1 = xs[c + 1], m = (x0 + x1) / 2, h = f.count * unit, a = starts.get(f), b = ends.get(f);
+          hint(node("path", { d: `M${x0},${a}C${m},${a} ${m},${b} ${x1},${b}V${b + h}C${m},${b + h} ${m},${a + h} ${x0},${a + h}Z`, fill: COLOR[f.path[2]], "fill-opacity": .62, "data-series": f.path[2] }, ribbons),
+            `${f.path.join(" → ")}\n${f.count} of ${D.mistakes} mistakes`);
+        }
+      }
+      return top + high + 4;
+    },
+  }],
+  table: () => [["What was typed", "The model’s ranking", "What happened", "Mistakes"], ...D.flows.map((f) => [...f.path, f.count])],
+});
+
+const [every, real] = D.roc, auc = (r, name) => r.series.find((s) => s.name === name).auc.toFixed(2);
+card({
+  title: "Inside the model: real words need the sentence",
+  text: `Can the score tell a mistake from a right word? Up is mistakes caught. Right is right words wrongly suspected. A curve close to the top left corner is good, the dashed line is guessing. This is called a ROC curve. AUC is the area under it: 0.5 is guessing, 1 is perfect. For real words in the wrong place, the sentence alone reaches ${auc(real, "Sentence only")}, the slip alone ${auc(real, "Slip only")}.`,
+  legend: ["Whole score", "Sentence only", "Slip only"],
+  charts: D.roc.map((r) => ({
+    name: `${r.name}: ${r.mistakes} mistakes, ${number(r.right)} right words`, about: `ROC curves, ${r.name}`,
+    draw(svg, width) {
+      const x = scale(0, 1, 52, width - 12), high = Math.min(width - 64, 400), y = scale(0, 1, 30 + high, 30), ticks = [0, .25, .5, .75, 1], shown = (v) => Math.round(100 * v) + "%";
+      frame(svg, { x, y, xTicks: ticks, yTicks: ticks, xName: "Right words suspected", yName: "Mistakes caught", xText: shown, yText: shown });
+      node("line", { x1: x(0), y1: y(0), x2: x(1), y2: y(1), class: "axis", "stroke-dasharray": "6 6" }, svg);
+      r.series.toReversed().forEach((s) =>
+        node("path", { d: "M" + s.points.map(([f, c]) => `${x(f / r.right).toFixed(1)},${y(c / r.mistakes).toFixed(1)}`).join("L"), fill: "none", stroke: COLOR[s.name], "stroke-width": 2.5, "stroke-linejoin": "round", "data-series": s.name }, svg));
+      r.series.forEach((s, i) => {
+        const group = node("g", { "data-series": s.name }, svg), top = y(0) - 78 + i * 26;
+        node("rect", { x: x(1) - 214, y: top, width: 14, height: 14, rx: 3, fill: COLOR[s.name] }, group);
+        node("text", { x: x(1) - 192, y: top + 12 }, group, `${s.name}: AUC ${s.auc.toFixed(2)}`);
+      });
+      const cross = node("line", { y1: y(1), y2: y(0), class: "axis", visibility: "hidden" }, svg);
+      const area = node("rect", { x: x(0), y: y(1), width: x(1) - x(0), height: y(0) - y(1), fill: "transparent" }, svg);
+      area.addEventListener("pointermove", (event) => {
+        const box = svg.getBoundingClientRect(), share = Math.max(0, Math.min(1, x.back((event.clientX - box.left) * width / box.width)));
+        const caught = (s) => {
+          const after = s.points.findIndex(([f]) => f / r.right > share);
+          if (after < 1) return s.points.at(-1)[1];
+          const [a, b] = [s.points[after - 1], s.points[after]];
+          return a[1] + (b[1] - a[1]) * (share * r.right - a[0]) / (b[0] - a[0]);
+        };
+        cross.setAttribute("x1", x(share)); cross.setAttribute("x2", x(share)); cross.setAttribute("visibility", "visible");
+        showTip(event, `${(100 * share).toFixed(1)}% of right words suspected\n` + r.series.map((s) => `${s.name}: ${percent(caught(s), r.mistakes)} of mistakes caught`).join("\n"));
+      });
+      area.addEventListener("pointerleave", () => { hideTip(); cross.setAttribute("visibility", "hidden"); });
+      return y(0) + 54;
+    },
+  })),
+  table: () => [["Words", "Score", "AUC", "Range (95%)"], ...D.roc.flatMap((r) => r.series.map((s) => [r.name, s.name, s.auc.toFixed(3), `${s.low.toFixed(2)} to ${s.high.toFixed(2)}`]))],
+  before: (box) => html("p", {}, box, `“Sentence only” and “slip only” are the two halves of the same trained model, each looked at alone. The ranges are in the table: they are wide, because there are only ${D.sentences} different sentences.`),
+});
+
+let limit = D.gate, slider, readout;
+const near = () => D.limits.reduce((best, l) => Math.abs(l.limit - limit) < Math.abs(best.limit - limit) ? l : best);
+const showGate = card({
+  title: "The gate: careful or eager",
+  text: "Another word must beat yours by this much before anything is changed. Move the slider: a higher gate makes fewer wrong changes, and fixes less. The dashed line is the gate in the app.",
+  legend: ENDS.slice(0, 2),
+  before(box) {
+    readout = html("div", { className: "numbers" }, box);
+    readout.setAttribute("aria-live", "polite");
+    const row = html("label", {}, box, "Gate");
+    slider = html("input", { type: "range", min: 0, max: D.limits.length - 1, step: 1, value: D.limits.findIndex((l) => l.limit === D.gate) }, row);
+    const back = html("button", { className: "small" }, html("div", {}, box), "Back to the gate in the app");
+    slider.oninput = () => { limit = D.limits[slider.value].limit; showGate(); numbers(); };
+    back.onclick = () => { slider.value = D.limits.findIndex((l) => l.limit === D.gate); slider.oninput(); };
+  },
+  charts: [{
+    draw(svg, width) {
+      const x = scale(0, 12, 44, width - 12), y = scale(0, 200, 290, 30), now = near();
+      frame(svg, { x, y, xTicks: [0, 2, 4, 6, 8, 10, 12], yTicks: [0, 50, 100, 150, 200], xName: "Gate", yName: "Mistakes" });
+      node("line", { x1: x(D.gate), x2: x(D.gate), y1: y(200), y2: y(0), stroke: "var(--ink)", "stroke-dasharray": "5 5" }, svg);
+      for (const [name, key] of [["Fixed", "fixed"], ["Changed to a wrong word", "wrong"]]) {
+        node("path", { d: "M" + D.limits.map((l) => `${x(l.limit).toFixed(1)},${y(l[key]).toFixed(1)}`).join("L"), fill: "none", stroke: COLOR[name], "stroke-width": 2.5, "data-series": name }, svg);
+        node("circle", { cx: x(now.limit), cy: y(now[key]), r: 7, fill: COLOR[name], stroke: "var(--bg)", "stroke-width": 2, "data-series": name }, svg);
+      }
+      const area = node("rect", { x: x(0), y: y(200), width: x(12) - x(0), height: y(0) - y(200), fill: "transparent" }, svg);
+      area.addEventListener("pointermove", (event) => {
+        const box = svg.getBoundingClientRect(), at = x.back((event.clientX - box.left) * width / box.width);
+        const l = D.limits.reduce((best, one) => Math.abs(one.limit - at) < Math.abs(best.limit - at) ? one : best);
+        showTip(event, `Gate ${l.limit.toFixed(1)}\nFixed: ${l.fixed}\nWrong word: ${l.wrong}\nRight words spoiled: ${l.spoiled}`);
+      });
+      area.addEventListener("pointerleave", hideTip);
+      return y(0) + 54;
+    },
+  }],
+  table: () => [["Gate", ...ENDS.slice(0, 2), "Right words spoiled"], ...D.limits.filter((l) => l.limit === D.gate || Number.isInteger(l.limit)).map((l) => [l.limit === D.gate ? `${l.limit.toFixed(2)} (in the app)` : l.limit, l.fixed, l.wrong, l.spoiled])],
+});
+function numbers() {
+  const l = near();
+  readout.replaceChildren();
+  for (const [value, name] of [[l.fixed, `of ${D.mistakes} mistakes fixed`], [l.wrong, "changed to a wrong word"], [l.spoiled, `of ${D.strange_right} right words that are not in its list, spoiled`]]) {
+    const cell = html("div", {}, readout);
+    html("b", {}, cell, value);
+    cell.append(name);
+  }
+  slider.setAttribute("aria-valuetext", `Gate ${l.limit.toFixed(1)}`);
+}
+numbers();
+
+const people = Object.entries(D.people).map(([key, parts]) => [PEOPLE[key], parts]).sort((a, b) => b[1].Fixed / sum(ENDS, (e) => b[1][e]) - a[1].Fixed / sum(ENDS, (e) => a[1][e]));
+card({
+  title: "Mixed-up real words are the hardest",
+  text: "The same mistakes, for each of the six made-up people. The best helped is on top. The last one types real words for each other, such as form for from, and the gate leaves nearly all of those alone.",
+  legend: ENDS,
+  charts: [{ draw: stacked(people, Math.max(...people.map(([, p]) => sum(ENDS, (e) => p[e]))), 34) }],
+  table: () => [["Made-up person", ...ENDS, "Share fixed"], ...people.map(([name, p]) => [name, ...ENDS.map((e) => p[e]), percent(p.Fixed, sum(ENDS, (e) => p[e]))])],
+});
+
+const KINDS = ["Not a word", "Another real word"], begin = D.steps[0], done = D.steps.at(-1);
+card({
+  title: "Little changed after the first 1,000 steps",
+  text: `How often the right word came first, on ${begin[KINDS[0]][1] + begin[KINDS[1]][1]} mistakes that were kept apart to check the training. After ${number(begin.step)} steps it was ${percent(...begin[KINDS[0]])} for mistakes that are not a word, after ${number(done.step)} steps ${percent(...done[KINDS[0]])}. It was not measured before step ${number(begin.step)}.`,
+  legend: KINDS,
+  charts: [{
+    draw(svg, width) {
+      const x = scale(1000, 4000, 70, width - 70), y = scale(0, 100, 290, 30);
+      frame(svg, { x, y, xTicks: D.steps.map((s) => s.step), yTicks: [0, 25, 50, 75, 100], xName: "Training steps", yName: "Right word first", xText: number, yText: (t) => t + "%" });
+      for (const kind of KINDS) {
+        const group = node("g", { "data-series": kind }, svg), share = (s) => 100 * s[kind][0] / s[kind][1];
+        node("path", { d: "M" + D.steps.map((s) => `${x(s.step)},${y(share(s))}`).join("L"), fill: "none", stroke: COLOR[kind], "stroke-width": 2.5 }, group);
+        for (const s of D.steps) hint(node("circle", { cx: x(s.step), cy: y(share(s)), r: 6, fill: COLOR[kind], stroke: "var(--bg)", "stroke-width": 2 }, group), `${kind}, ${number(s.step)} steps\n${s[kind][0]} of ${s[kind][1]} (${share(s).toFixed(0)}%)`);
+      }
+      return y(0) + 54;
+    },
+  }],
+  table: () => [["Steps", ...KINDS], ...D.steps.map((s) => [number(s.step), ...KINDS.map((k) => `${s[k][0]} of ${s[k][1]}`)])],
+});
+
+let chosen = 0, choice, line;
+const PARTS = { "Whole score": "all", "Sentence only": "sentence", "Slip only": "slip" };
+const showWords = card({
+  title: "Look inside one decision",
+  text: `Real answers of the model in the test. Every bar is one word it could choose. Right of the line: better than what was typed. The dashed line is the gate for words that are not in its list. The examples are spread evenly over the results, not picked by hand.`,
+  before(box) {
+    choice = html("select", { ariaLabel: "Example" }, box);
+    for (const end of ENDS) {
+      const group = html("optgroup", { label: end }, choice);
+      D.examples.forEach((e, i) => { if (e.end === end) html("option", { value: i }, group, `${e.typed} (meant: ${e.right})`); });
+    }
+    choice.value = chosen = D.examples.findIndex((e) => e.end === "Fixed");
+    line = html("p", {}, box);
+    choice.onchange = () => { chosen = Number(choice.value); showWords(); sentence(); };
+  },
+  charts: [{
+    draw(svg, width) {
+      const e = D.examples[chosen], words = e.words.slice(1).sort((a, b) => b.all - a.all), step = 30;
+      const low = Math.min(-2, ...words.map((w) => w.all)), high = Math.max(3, ...words.map((w) => w.all));
+      const left = Math.max(...words.map((w) => letters(w.word + " (meant)"))) + 12, x = scale(low, high, left + 48, width - 52), bottom = 26 + words.length * step;
+      words.forEach((w, i) => {
+        const y = 26 + i * step, from = Math.min(x(0), x(w.all)), right = w.word === e.right;
+        node("text", { x: left, y: y + 15, "text-anchor": "end", class: right ? "bold" : "" }, svg, w.word + (right ? " (meant)" : ""));
+        const group = hint(node("g", {}, svg), `${w.word}: ${signed(w.all)}\nFrom the sentence: ${signed(w.sentence)}\nFrom the slip: ${signed(w.slip)}`);
+        node("rect", { x: 0, y: y - 4, width, height: step, fill: "transparent" }, group);
+        node("rect", { x: from, y, width: Math.max(1, Math.abs(x(w.all) - x(0))), height: 20, rx: 3, fill: right ? "var(--fixed)" : "var(--left)" }, group);
+        node("text", { x: x(w.all) + (w.all < 0 ? -6 : 6), y: y + 15, "text-anchor": w.all < 0 ? "end" : "start" }, group, signed(w.all));
+      });
+      node("line", { x1: x(0), x2: x(0), y1: 20, y2: bottom, stroke: "var(--ink)" }, svg);
+      node("text", { x: x(0) - 6, y: 12, "text-anchor": "end" }, svg, e.typed);
+      if (!e.real) {
+        node("line", { x1: x(D.gate), x2: x(D.gate), y1: 20, y2: bottom, stroke: "var(--accent)", "stroke-dasharray": "5 5" }, svg);
+        node("text", { x: x(D.gate) + 6, y: 12 }, svg, "gate");
+      }
+      return bottom + 4;
+    },
+  }],
+  table: () => [["Word", "Whole score", "Sentence only", "Slip only"], ...D.examples[chosen].words.map((w) => [w.word, ...Object.values(PARTS).map((k) => signed(w[k]))])],
+});
+function sentence() {
+  const e = D.examples[chosen], best = e.words.slice(1).reduce((a, b) => a.all >= b.all ? a : b);
+  line.replaceChildren(e.before ? e.before + " " : "");
+  html("mark", {}, line, e.typed);
+  const result = { "Fixed": `Changed to “${best.word}”. That is right.`, "Changed to a wrong word": `Changed to “${best.word}”, but “${e.right}” was meant.`,
+    "Left alone": e.real ? `Left alone: “${e.typed}” is in its list of words. Those are only changed for a person who has made that swap before.` : `Left alone: no word is better by ${D.gate.toFixed(2)} or more.` }[e.end];
+  line.append(" ", html("br"), result);
+}
+sentence();
+
+card({
+  title: "It answers long before the keyboard stops waiting",
+  text: `The dot is the middle time, the bar goes to the slowest. The keyboard waits ${D.waits} ms at most, then you just keep typing. Loading happens once, when the app starts, and nobody waits for it. One computer, an AMD Ryzen 9 7900X, one thread, no graphics card.`,
+  charts: [{
+    draw(svg, width) {
+      const narrow = width < 640, left = narrow ? 8 : Math.max(...D.times.map((t) => letters(t.name))) + 8, x = scale(0, 45, left, width - 16), step = narrow ? 58 : 44, top = 34;
+      const bottom = top + D.times.length * step;
+      for (const t of [0, 10, 20, 30, 40]) {
+        node("line", { x1: x(t), x2: x(t), y1: top - 8, y2: bottom, class: "grid" }, svg);
+        node("text", { x: x(t), y: bottom + 20, "text-anchor": "middle" }, svg, t + " ms");
+      }
+      node("line", { x1: x(D.waits), x2: x(D.waits), y1: top - 8, y2: bottom, stroke: "var(--ink)", "stroke-dasharray": "5 5", "stroke-width": 1.5 }, svg);
+      node("text", { x: x(D.waits) + 8, y: 14, "text-anchor": "end" }, svg, "The keyboard stops waiting");
+      D.times.forEach((t, i) => {
+        const y = top + i * step + (narrow ? 36 : step / 2);
+        node("text", narrow ? { x: left, y: y - 16, style: "font-size: 12px" } : { x: left - 16, y: y + 5, "text-anchor": "end" }, svg, t.name);
+        const group = hint(node("g", {}, svg), `${t.name}\nMiddle: ${t.middle} ms\n95 of 100 within: ${t.most} ms\nSlowest: ${t.slowest} ms`);
+        node("rect", { x: x(0), y: y - 16, width: x(45) - x(0), height: 32, fill: "transparent" }, group);
+        node("line", { x1: x(t.middle), x2: x(t.slowest), y1: y, y2: y, stroke: "var(--accent)", "stroke-width": 5, "stroke-linecap": "round", opacity: .45 }, group);
+        node("circle", { cx: x(t.middle), cy: y, r: 7, fill: "var(--accent)", stroke: "var(--bg)", "stroke-width": 2 }, group);
+        const inside = x(t.slowest) > width - 80;
+        node("text", { x: inside ? x(t.middle) - 14 : x(t.slowest) + 12, y: y + 5, "text-anchor": inside ? "end" : "start", class: "bold" }, group, `${t.middle} ms`);
+      });
+      return bottom + 30;
+    },
+  }],
+  table: () => [["Part", "Middle", "95 of 100 within", "Slowest"], ...D.times.map((t) => [t.name, ...[t.middle, t.most, t.slowest].map((v) => v + " ms")])],
+});
+
+const end = html("section", { className: "card" }, main);
+html("h2", {}, end, "What has no chart");
+html("p", {}, end, "Learning from your corrections (RLHF). It is built, but it has shown no gain yet, so there is nothing to draw.");
+html("a", { href: "https://github.com/AlienCraftSoftware/LexiDrift" }, html("p", {}, end), "The code, the model and the made-up data");
+
+const root = document.documentElement, KEY = "lexidrift-charts-theme";
+let kept = null;
+try { kept = localStorage.getItem(KEY); } catch { /* some browsers do not allow it for local files */ }
+root.dataset.theme = kept ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+document.getElementById("theme").onclick = () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  try { localStorage.setItem(KEY, root.dataset.theme); } catch { /* the same */ }
+};
+</script>
+</html>
