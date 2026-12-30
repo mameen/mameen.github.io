@@ -75,9 +75,9 @@ const D = JSON.parse(document.getElementById("visual-analytics-embedded-data").t
 const ENDS = ["Fixed", "Changed to a wrong word", "Left alone"], GOOD = "Suggested the right word", BAD = "Suggested a wrong word";
 const COLOR = { "Fixed": "var(--fixed)", "Changed to a wrong word": "var(--wrong)", "Left alone": "var(--left)", [GOOD]: "var(--good)", [BAD]: "var(--bad)",
   "Simple rule": "var(--left)", "Round 1": "var(--sentence)", "Round 2": "var(--whole)", "Round 1 model": "var(--sentence)", "Round 2 model": "var(--whole)",
-  "Practice": "var(--sentence)", "Locked": "var(--whole)", "Right": "var(--fixed)", "Wrong": "var(--wrong)",
+  "Practice": "var(--sentence)", "Locked": "var(--whole)", "Right word changed": "var(--whole)", "Right": "var(--fixed)", "Wrong": "var(--wrong)",
   "Try 1: more text": "var(--sentence)", "Try 2: real slips": "var(--slip)", "Try 3: bigger model": "var(--whole)" };
-const SHORT = { "Another real word": "Real word", "The simple rule": "Simple rule", "Changed to a wrong word": "Wrong word", [GOOD]: "Suggest: right", [BAD]: "Suggest: wrong" };
+const SHORT = { "Another real word": "Real word", "Rule and ML together": "Together", "Changed to a wrong word": "Wrong word", [GOOD]: "Suggest: right", [BAD]: "Suggest: wrong" };
 const main = document.querySelector("main"), tip = document.getElementById("tip");
 const number = (n) => n.toLocaleString("en-US"), percent = (part, all, digits = 0) => (100 * part / all).toFixed(digits) + "%";
 const sum = (list, get) => list.reduce((all, x) => all + get(x), 0);
@@ -162,14 +162,14 @@ function card({ title, text, legend = [], charts, table, before }) {
 }
 
 /** Bars that add up. Rows: [name, {part: amount}]. */
-function stacked(rows, most, tall) {
+function stacked(rows, most, tall, ENDS_ = ENDS) {
   return (svg, width) => {
     const narrow = width < 560, left = narrow ? 0 : Math.max(...rows.map((r) => letters(r[0]))) + 16, step = tall + (narrow ? 46 : 20);
     rows.forEach(([name, parts], i) => {
-      const y = i * step + (narrow ? 24 : 0), all = sum(ENDS, (end) => parts[end]);
+      const y = i * step + (narrow ? 24 : 0), all = sum(ENDS_, (end) => parts[end]);
       node("text", narrow ? { x: 0, y: y - 8 } : { x: left - 16, y: y + tall / 2 + 5, "text-anchor": "end" }, svg, name);
       let x = left;
-      for (const end of ENDS) {
+      for (const end of ENDS_) {
         const wide = parts[end] / most * (width - left);
         if (!parts[end]) continue;
         const group = hint(node("g", { "data-series": end }, svg), `${name}\n${end}: ${parts[end]} of ${all} (${percent(parts[end], all)})`);
@@ -202,13 +202,25 @@ const scale = (from, to, start, end) => Object.assign((v) => start + (v - from) 
 const RIGHT = D.locked.ways[1].right, gain = D.gains.map((g) => g.all), at = (l) => D.limits.find((x) => x.limit === l), now = at(D.suggest), all = (l) => l.right + l.other + l.needless;
 const share = (g) => 100 * g.Fixed / sum(ENDS, (e) => g[e]), range = (r) => `${signed(r[0])} to ${signed(r[1])}`;
 const [simple, ours, alone] = D.locked.ways, both = (w) => Object.fromEntries(ENDS.map((e) => [e, w.groups[0][e] + w.groups[1][e]]));
-document.getElementById("intro").textContent = `In round 1 our small model was about level with a simple rule that needs no machine learning. In round 2 it got more text, slips of real people, and a bigger base. Then it took one locked test. There it fixed ${both(ours).Fixed} of ${gain[1].of} typos, the simple rule ${both(simple).Fixed}: no clear gain. But it catches some real words in the wrong place, which the rule never does. So the app now fixes misspelled words with the simple rule, and lets the model suggest.`;
-document.getElementById("scope").innerHTML = `<b>How to trust this page:</b> charts marked “locked” come from ${D.locked.documents} texts that were used once, after training. Charts marked “practice” come from texts we could look at as often as we liked, and from which we chose the best model. Some slips to learn from also came from them. So practice numbers are a bit too good. English only. The writers are not people with dyslexia in particular. <b>Data:</b> typos from the <a href="https://github.com/UniversalDependencies/UD_English-EWT">Universal Dependencies English Web Treebank</a> r2.19, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Training sentences from <a href="https://tatoeba.org">Tatoeba</a>, <a href="https://creativecommons.org/licenses/by/2.0/fr/">CC BY 2.0 FR</a>. <a href="../../20261230/charts/ml_results.embedded.html">The charts of round 1</a>`;
+const harm = D.proof.harm, PROOF = D.proof.ways, less = Math.round(100 * (harm[0] - harm[1]) / harm[0]);
+document.getElementById("intro").textContent = `In round 1 our small model was about level with a simple rule that needs no machine learning. In round 2 it got more text, slips of real people, and a bigger base. Then it took one locked test. There it fixed ${both(ours).Fixed} of ${gain[1].of} typos, the simple rule ${both(simple).Fixed}: no clear gain. So we let the rule and the model decide together, and locked a second test on new texts. That one it passed: ${harm[0]} harmful changes became ${harm[1]}. With ML switched on, the app now works this way.`;
+document.getElementById("scope").innerHTML = `<b>How to trust this page:</b> charts marked “locked” come from texts that were used once, after training: ${D.locked.documents} in the first test, ${D.proof.documents} new ones in the second. Charts marked “practice” come from texts we could look at as often as we liked, and from which we chose the best model. Some slips to learn from also came from them. So practice numbers are a bit too good. English only. The writers are not people with dyslexia in particular. <b>Data:</b> typos from the <a href="https://github.com/UniversalDependencies/UD_English-EWT">Universal Dependencies English Web Treebank</a> r2.19, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The second test: <a href="https://github.com/UniversalDependencies/UD_English-GUM">Universal Dependencies English GUM</a> r2.19, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, only used for testing. Training sentences from <a href="https://tatoeba.org">Tatoeba</a>, <a href="https://creativecommons.org/licenses/by/2.0/fr/">CC BY 2.0 FR</a>. <a href="../../20261230/charts/ml_results.embedded.html">The charts of round 1</a>`;
+
+const HARM = ["Right word changed", "Changed to a wrong word"], NAMES = { "rule first": "Rule alone", "together": "Rule + ML together" };
+const harmful = Object.entries(PROOF).map(([way, p]) => [NAMES[way], { [HARM[0]]: p["right words changed"], [HARM[1]]: p["to a wrong word"] }]);
+card({
+  title: `Together, ${less}% fewer harmful changes (second locked test)`,
+  text: `A harmful change is a right word that gets changed, or a typo that becomes another wrong word. On ${D.proof.documents} new texts with ${number(PROOF.together["right words"])} right words, the rule alone made ${harm[0]}, both together ${harm[1]}. That is ${-D.proof.difference} fewer, and the range that chance allows (95%) is ${-D.proof.range[1]} to ${-D.proof.range[0]} fewer. The rules were locked before, and it ran once.`,
+  legend: HARM,
+  charts: [{ draw: stacked(harmful, harm[0], 60, HARM) }],
+  table: () => [["Way", ...HARM, "Both", "Misspelled words fixed"], ...Object.entries(PROOF).map(([way, p], i) => [NAMES[way], p["right words changed"], p["to a wrong word"], harm[i], `${p.fixed} of ${p.misspelled}`])],
+  before: (box) => html("p", {}, box, `Not shown: that it also fixes more. It fixed ${PROOF.together.fixed} instead of ${PROOF["rule first"].fixed} of ${PROOF.together.misspelled} misspelled words, and that is too few to tell.`),
+});
 
 const SIDES = ["Simple rule", "Round 1", "Round 2"], [madeUp, , realWords, keptOut] = D.rounds;
 card({
   title: "Round 1 and round 2, side by side",
-  text: `How many mistakes were fixed, of 100. The model of round 2 fixes more in our made-up test (${madeUp["Round 2"].Fixed} instead of ${madeUp["Round 1"].Fixed}), and more real words in the wrong place (${realWords["Round 2"].Fixed} instead of ${realWords["Round 1"].Fixed}). It got worse on words that we kept out of the training of round 2: ${keptOut["Round 2"].Fixed} instead of ${keptOut["Round 1"].Fixed}. Practice texts, except the made-up test.`,
+  text: `How many mistakes were fixed, of 100. The model of round 2 fixes more in our made-up test (${madeUp["Round 2"].Fixed} instead of ${madeUp["Round 1"].Fixed}), and more real words in the wrong place (${realWords["Round 2"].Fixed} instead of ${realWords["Round 1"].Fixed}). Its weak spot: words it never trained on. There the simple rule fixes ${keptOut["Simple rule"].Fixed}, with the model ${keptOut["Round 2"].Fixed}. Practice texts, except the made-up test.`,
   legend: SIDES,
   charts: [{
     draw(svg, width) {
@@ -218,13 +230,13 @@ card({
         node("text", { x: x(t), y: bottom + 20, "text-anchor": "middle" }, svg, t + "%");
       }
       D.rounds.forEach((r, i) => {
-        const y = 10 + i * step + (narrow ? 50 : step / 2), a = x(share(r["Round 1"])), b = x(share(r["Round 2"])), way = Math.sign(b - a);
+        const y = 10 + i * step + (narrow ? 50 : step / 2), a = r["Round 1"] ? x(share(r["Round 1"])) : NaN, b = x(share(r["Round 2"])), way = Math.sign(b - a);
         node("text", narrow ? { x: left, y: y - 28 } : { x: left - 20, y: y + 5, "text-anchor": "end" }, svg, r.name);
         if (Math.abs(b - a) > 24) {
           node("line", { x1: a, x2: b - way * 16, y1: y, y2: y, stroke: "var(--ink)", "stroke-width": 2 }, svg);
           node("path", { d: `M${b - way * 10},${y}l${-way * 9},-6v12Z`, fill: "var(--ink)" }, svg);
         }
-        for (const side of SIDES) {
+        for (const side of SIDES.filter((s) => r[s])) {
           const total = sum(ENDS, (e) => r[side][e]), group = hint(node("g", { "data-series": side }, svg), `${r.name}\n${side}: ${r[side].Fixed} of ${total} fixed (${share(r[side]).toFixed(0)}%)\n${r[side][ENDS[1]]} became a wrong word`);
           const cx = x(share(r[side]));
           if (side === "Simple rule") node("rect", { x: cx - 3, y: y - 17, width: 6, height: 34, rx: 2, fill: "var(--line)" }, group);
@@ -234,12 +246,12 @@ card({
       return bottom + 28;
     },
   }],
-  table: () => [["Mistakes", "Way", ...ENDS, "Share fixed"], ...D.rounds.flatMap((r) => SIDES.map((s) => [r.name, s, ...ENDS.map((e) => r[s][e]), share(r[s]).toFixed(0) + "%"]))],
-  before: (box) => html("p", {}, box, "The upright bar is the simple rule. In the made-up test each way worked alone, and the rule there is a simpler one. In the others the model works together with the rule."),
+  table: () => [["Mistakes", "Way", ...ENDS, "Share fixed"], ...D.rounds.flatMap((r) => SIDES.filter((s) => r[s]).map((s) => [r.name, s, ...ENDS.map((e) => r[s][e]), share(r[s]).toFixed(0) + "%"]))],
+  before: (box) => html("p", {}, box, "The upright bar is the simple rule. In the made-up test round 2 works as in the app, together with the rule, and the upright bar is a simpler rule. In the others the model and the rule were combined as in the first locked test. The last line has no dot for round 1: its model had trained on those words, so the two cannot be compared."),
 });
 
 card({
-  title: "The locked test: ahead on real words only",
+  title: "The first locked test: ahead on real words only",
   text: `${gain[1].of} typos of real people, used once. On misspelled words the simple rule fixed ${simple.groups[0].Fixed}, with our model ${ours.groups[0].Fixed}. On real words in the wrong place, such as “then” for “than”, the rule fixed none, with our model ${ours.groups[1].Fixed}. Fewer mistakes became a wrong word: ${both(ours)[ENDS[1]]} instead of ${both(simple)[ENDS[1]]}. Right words changed: ${simple.right.changed} by the rule, ${ours.right.changed} with our model, of ${number(RIGHT.of)}.`,
   legend: ENDS,
   charts: [0, 1].map((i) => ({ name: ["What was typed is not a word", "It is another real word"][i], draw: stacked(D.locked.ways.map((w) => [w.name, w.groups[i]]), simple.groups[i].of, 44) })),
@@ -308,12 +320,12 @@ card({
 const count2 = (...path) => sum(D.flows.filter((f) => path.every((p) => f.path.includes(p))), (f) => f.count), ALLTYPOS = sum(D.flows, (f) => f.count);
 card({
   title: "Who does the work in the app (practice)",
-  text: `The way of every practice typo with ML on, for someone the app does not know yet. The simple rule answers first, and only for misspelled words. The model is asked about the rest. Real words are never changed: they get a suggestion, or are left alone. The rule fixed ${count2("The simple rule", "Fixed")} of ${ALLTYPOS}, the model ${count2("ML", "Fixed")} more, and suggested the right word for ${count2(GOOD)}.`,
+  text: `The way of every practice typo with ML on, for someone the app does not know yet. The rule and the model decide together about misspelled words. What they hold back is only suggested. Real words are never changed: they get a suggestion from the model, or are left alone. ${count2("Fixed")} of ${ALLTYPOS} were fixed, and for ${count2(GOOD)} more the right word was suggested.`,
   legend: ["Fixed", GOOD, BAD, "Changed to a wrong word", "Left alone"],
   charts: [{
     draw(svg, width) {
       const narrow = width < 640, high = 380, gap = 16, thick = 14, top = 34;
-      const columns = [["Not a word", "Another real word"], ["The simple rule", "ML", "Nobody"], ["Fixed", GOOD, BAD, "Changed to a wrong word", "Left alone"]];
+      const columns = [["Not a word", "Another real word"], ["Rule and ML together", "ML", "Nobody"], ["Fixed", GOOD, BAD, "Changed to a wrong word", "Left alone"]];
       const unit = (high - 4 * gap) / ALLTYPOS, xs = [0, (width - thick) * (narrow ? .5 : .46), width - thick], at = {};
       (narrow ? ["Typed", "Answer", "Result"] : ["What was typed", "Who answered", "What happened"]).forEach((name, c) =>
         node("text", { x: c === 2 ? width : c ? xs[c] + thick / 2 : 0, y: 14, "text-anchor": ["start", "middle", "end"][c], class: "bold", style: narrow ? "font-size: 11px" : "" }, svg, name));
@@ -444,17 +456,17 @@ numbers();
 const unseen = D.locked.ways.map((w) => [w.name, w.groups[2]]);
 card({
   title: "The weak spot: words it never trained on (locked)",
-  text: `We kept some words out of all training sentences, and put slips of real people into them. The simple rule fixed ${unseen[0][1].Fixed} of ${number(unseen[0][1].of)}, with our model only ${unseen[1][1].Fixed}. The rule only needs a list of words. The model must have met a word to trust it. This is one more reason why the rule comes first in the app.`,
+  text: `We kept some words out of all training sentences, and put slips of real people into them. The simple rule fixed ${unseen[0][1].Fixed} of ${number(unseen[0][1].of)}, with our model only ${unseen[1][1].Fixed}. The rule only needs a list of words. The model must have met a word to trust it. Deciding together does not cure this: in the practice texts it fixed ${D.kept.together.fixed} of ${D.kept.together.misspelled}, the rule alone ${D.kept["rule first"].fixed}. So the app suggests what the rule would have changed.`,
   legend: ENDS,
   charts: [{ draw: stacked(unseen, unseen[0][1].of, 44) }],
   table: () => [["Way", ...ENDS], ...unseen.map(([n, g]) => [n, ...ENDS.map((e) => g[e])])],
 });
 
 let chosen = 0, choice, line;
-const PARTS = { "Whole score": "all", "Sentence only": "sentence", "Slip only": "slip" };
+const PARTS = { "Above the limit": "all", "From the sentence": "sentence", "From the slip": "slip", "Close and common": "near" };
 const showWords = card({
   title: "Look inside one decision (made-up typing)",
-  text: `Real answers of the round 2 model on our own test sentences. Every bar is one word it could choose. Right of the line: better than what was typed. The dashed line is how much better a word must be. The examples are spread evenly over the results, not picked by hand.`,
+  text: `Real answers of the round 2 model on our own test sentences. Every bar is one word it could choose. Right of the line: sure enough to act. For a misspelled word it also counts how close and how common the other word is, as the simple rule does. The examples are spread evenly over the results, not picked by hand.`,
   before(box) {
     choice = html("select", { ariaLabel: "Example" }, box);
     for (const end of [GOOD, BAD, ...ENDS]) {
@@ -468,36 +480,31 @@ const showWords = card({
   },
   charts: [{
     draw(svg, width) {
-      const e = D.examples[chosen], words = e.words.slice(1).sort((a, b) => b.all - a.all), step = 30;
+      const e = D.examples[chosen], words = [...e.words].sort((a, b) => b.all - a.all), step = 30;
       const low = Math.min(-2, ...words.map((w) => w.all)), high = Math.max(3, ...words.map((w) => w.all));
-      const left = Math.max(...words.map((w) => letters(w.word + " (meant)"))) + 12, x = scale(low, high, left + 48, width - 52), bottom = 26 + words.length * step;
+      const left = Math.max(...words.map((w) => letters(w.word + " (meant)"))) + 12, x = scale(low, high, left + 62, width - 52), bottom = 26 + words.length * step;
       words.forEach((w, i) => {
         const y = 26 + i * step, from = Math.min(x(0), x(w.all)), right = w.word === e.right;
         node("text", { x: left, y: y + 15, "text-anchor": "end", class: right ? "bold" : "" }, svg, w.word + (right ? " (meant)" : ""));
-        const group = hint(node("g", {}, svg), `${w.word}: ${signed(w.all)}\nFrom the sentence: ${signed(w.sentence)}\nFrom the slip: ${signed(w.slip)}`);
+        const group = hint(node("g", {}, svg), `${w.word}: ${signed(w.all)}\nFrom the sentence: ${signed(w.sentence)}\nFrom the slip: ${signed(w.slip)}${e.real ? "" : `\nClose and common: ${signed(w.near)}`}`);
         node("rect", { x: 0, y: y - 4, width, height: step, fill: "transparent" }, group);
         node("rect", { x: from, y, width: Math.max(1, Math.abs(x(w.all) - x(0))), height: 20, rx: 3, fill: right ? "var(--fixed)" : "var(--left)" }, group);
         node("text", { x: x(w.all) + (w.all < 0 ? -6 : 6), y: y + 15, "text-anchor": w.all < 0 ? "end" : "start" }, group, signed(w.all));
       });
       node("line", { x1: x(0), x2: x(0), y1: 20, y2: bottom, stroke: "var(--ink)" }, svg);
-      node("text", { x: x(0) - 6, y: 12, "text-anchor": "end" }, svg, e.typed);
-      const gate = e.real ? D.suggest : D.gate;
-      if (gate < high) {
-        node("line", { x1: x(gate), x2: x(gate), y1: 20, y2: bottom, stroke: "var(--accent)", "stroke-dasharray": "5 5" }, svg);
-        node("text", { x: x(gate) + 6, y: 12 }, svg, e.real ? "suggest" : "change");
-      }
+      node("text", { x: x(0), y: 12, "text-anchor": "middle" }, svg, e.real ? "suggest" : "change");
       return bottom + 4;
     },
   }],
-  table: () => [["Word", "Whole score", "Sentence only", "Slip only"], ...D.examples[chosen].words.map((w) => [w.word, ...Object.values(PARTS).map((k) => signed(w[k]))])],
+  table: () => [["Word", ...Object.keys(PARTS)], ...D.examples[chosen].words.map((w) => [w.word, ...Object.values(PARTS).map((k) => signed(w[k]))])],
 });
 function sentence() {
-  const e = D.examples[chosen], best = e.words.slice(1).reduce((a, b) => a.all >= b.all ? a : b);
+  const e = D.examples[chosen], best = e.words.reduce((a, b) => a.all >= b.all ? a : b);
   line.replaceChildren(e.before ? e.before + " " : "");
   html("mark", {}, line, e.typed);
   const result = { "Fixed": `Changed to “${best.word}”. That is right.`, "Changed to a wrong word": `Changed to “${best.word}”, but “${e.right}” was meant.`,
-    [GOOD]: `Suggested “${best.word}”. That is right.`, [BAD]: e.typed === e.right ? `Suggested “${best.word}”, but “${e.typed}” was right.` : `Suggested “${best.word}”, but “${e.right}” was meant.`,
-    "Left alone": `Left alone: no word is better by ${(e.real ? D.suggest : D.gate).toFixed(2)} or more.` }[e.end];
+    [GOOD]: `Suggested “${best.word}”. That is right.${e.real ? "" : " Not sure enough to change it."}`, [BAD]: e.typed === e.right ? `Suggested “${best.word}”, but “${e.typed}” was right.` : `Suggested “${best.word}”, but “${e.right}” was meant.`,
+    "Left alone": "Left alone: no word is above the limit." }[e.end];
   line.append(" ", html("br"), result);
 }
 sentence();
@@ -535,7 +542,7 @@ card({
 
 const end = html("section", { className: "card" }, main);
 html("h2", {}, end, "What this does not show");
-html("p", {}, end, "Whether a suggestion helps or bothers while you type: nobody has tested that yet. Whether it fits you better with use: that is not measured either. The locked test has now been seen, so the next fair test needs new texts.");
+html("p", {}, end, "Whether a suggestion helps or bothers while you type: nobody has tested that yet. Whether it fits you better with use: that is not measured either. Both locked tests have now been seen, so the next fair test needs new texts.");
 html("a", { href: "https://github.com/AlienTechSoftware/LexiDrift" }, html("p", {}, end), "The code, the model, the rules of the test and the saved runs");
 
 const root = document.documentElement, KEY = "lexidrift-charts-theme";

@@ -55,7 +55,7 @@
 <section>
   <img src="../../brand/logo/png/logo-1024.png" width="500" alt="The LexiDrift chipmunk at its keyboard">
   <h1>ML for typos, round 2</h1>
-  <p class="big">We gave our model a fair test. It made the app better, in a way we did not expect.</p>
+  <p class="big">With ML on, LexiDrift now makes about a third fewer harmful changes. Tested on new texts, with the rules locked first.</p>
 </section>
 
 <section>
@@ -63,12 +63,12 @@
   <div class="rounds">
     <b></b><b>Round 1</b><b>Round 2</b>
     <p>A new misspelling, like becuase</p><p>only suggested</p><p class="now">fixed, about 2 in 3</p>
+    <p>Harmful changes, with ML on</p><p>not measured</p><p class="now">about a third fewer</p>
     <p>A real word in the wrong place</p><p>left alone</p><p class="now">sometimes suggested</p>
-    <p>Sentences to learn from</p><p>212</p><p class="now">100,000</p>
-    <p>How we test</p><p>a test we had seen</p><p class="now">a locked test, once</p>
+    <p>How we test</p><p>a test we had seen</p><p class="now">two locked tests</p>
   </div>
-  <p class="big">The first one needs no ML at all. Here is how we found that out.</p>
-  <p class="note">With the options as they come, except the second line: that one needs ML switched on. Real words that you often swap yourself were fixed in round 1 too, with ML on.</p>
+  <p>The first one needs no ML at all. Here is how we got there.</p>
+  <p class="note">Harmful: a right word changed, or a typo made into another wrong word. The second and third line need ML switched on. Real words that you often swap yourself were fixed in round 1 too, with ML on.</p>
 </section>
 
 <section>
@@ -180,6 +180,36 @@
 </section>
 
 <section>
+  <h2>Then we let them decide together.</h2>
+  <div class="flow">
+    <div class="pair">
+      <div class="card"><p><b>The rule</b><br>Is the word close, and common?</p></div>
+      <div class="card"><p><b>The model</b><br>Does it fit the sentence?</p></div>
+    </div>
+    <span>↓</span>
+    <div class="card strong big">One score. Sure enough?</div>
+    <span>↓</span>
+    <div class="pair">
+      <div class="card"><p><b>Yes:</b><br>fix it</p></div>
+      <div class="card"><p><b>No:</b><br>only suggest it</p></div>
+    </div>
+  </div>
+  <p>Before, the rule answered first, and nobody checked it.</p>
+</section>
+
+<section>
+  <h2>A second locked test. It passed.</h2>
+  <p>Harmful changes, in 257 new texts:</p>
+  <div class="bars tall">
+    <p>Rule alone</p><div class="quiet" style="--n:78">97</div>
+    <p>Rule + ML</p><div style="--n:49.9">62</div>
+  </div>
+  <div class="card"><p class="number">36% fewer</p><p>And this time chance does not explain it.</p></div>
+  <p>Right words changed: 87 → 56.<br>Typos made into a wrong word: 10 → 6.</p>
+  <p class="note">95% range: 21 to 51 fewer. 175,466 right words. Our rule was: at least a third fewer. Not shown: that it also fixes more. It fixed 14 instead of 13 of 33 misspelled words, and that is too few to tell.</p>
+</section>
+
+<section>
   <h2>Bigger, and still quick</h2>
   <div class="two">
     <div class="card"><p class="number">11.2 M</p><p>parameters, from Google’s BERT-Mini</p></div>
@@ -195,18 +225,21 @@
   <h2>What we take with us</h2>
   <div class="steps">
     <div class="card"><i>1</i><p><b>Lock the test before you train.</b><br>Practice numbers flatter you.</p></div>
-    <div class="card"><i>2</i><p><b>Always race the simplest rule.</b><br>Ours was hard to beat.</p></div>
+    <div class="card"><i>2</i><p><b>Race the simplest rule. Then team up.</b><br>Together they beat the rule alone.</p></div>
     <div class="card"><i>3</i><p><b>Not sure? Ask, don’t act.</b><br>A wrong fix costs more than none.</p></div>
   </div>
-  <p class="note">Still open: words that we kept out of training. There the simple rule fixed 949 of 1,089, and with the model only 480.</p>
+  <p class="note">Still open: words that the model never learned. In practice the rule alone fixed 728 of 839 such slips, both together only 386. What they hold back, the app suggests.</p>
 </section>
 
 <section>
   <h2>The data</h2>
+  <div class="steps tight">
   <div class="card"><p><b>Trained on:</b> 100,000 sentences from Tatoeba (tatoeba.org) and its contributors (CC BY 2.0 FR), and 212 of our own. We added the mistakes.</p></div>
-  <div class="card"><p><b>Tested on:</b> real typos marked in the Universal Dependencies English Web Treebank r2.19 (CC BY-SA 4.0). 109 slips to learn from came from its practice part.</p></div>
+  <div class="card"><p><b>First test:</b> Universal Dependencies English Web Treebank r2.19 (CC BY-SA 4.0). 109 slips to learn from came from its practice part.</p></div>
+  <div class="card"><p><b>Second test:</b> Universal Dependencies English GUM r2.19 (CC BY-NC-SA 4.0). Only for testing.</p></div>
   <div class="card"><p><b>Started from:</b> Google’s BERT-Mini (Apache 2.0).</p></div>
-  <p class="note">Nobody’s typing in LexiDrift was used. The web texts are not from people with dyslexia in particular.</p>
+  </div>
+  <p class="note">Nobody’s typing in LexiDrift was used. The writers of these texts are not people with dyslexia in particular.</p>
 </section>
 
 <section>

@@ -5,7 +5,7 @@
     python make.py --tries F   first read the scores of every save from folder F. For each recipe in TRIES, made with:
                                python ML/lexi.py --recipe RECIPE fair --all > F/all-RECIPE.txt
 
-The locked test is never run from here. Its numbers come from the saved run, ML/texts/fair-runs.jsonl.txt.
+The two locked tests are never run from here. Their numbers come from the saved runs, ML/texts/fair-runs.jsonl.txt and proof-runs.jsonl.txt.
 """
 
 import argparse
@@ -62,11 +62,10 @@ def groups(result: dict, way: str) -> list[dict]:
 def inside() -> dict:
     """What the scores of both models say on the practice part, and what the app does with them."""
     import numpy as np
-    from lexidrift_ml import fair, places
+    from lexidrift_ml import fair, places, proof
     from lexidrift_ml.data import examples, rows
     from lexidrift_ml.deploy import opened
     from lexidrift_ml.download import base
-    from lexidrift_ml.evaluate import decide
     from lexidrift_ml.model import load
 
     model, gate, about = opened(places.RELEASED)
@@ -82,23 +81,28 @@ def inside() -> dict:
     where = np.unique([c.document for c in cases], return_inverse=True)[1]
     margins = {n: np.array([g.max() if len(g) else -1e4 for g in given]) for n, given in alone.items()}
 
-    # What the app does with ML on, for someone without a past: the simple rule first, then the model.
+    # What the app does with ML on, for someone without a past: both together for what is no word, the model alone for real words.
+    def together(typed, choices, far, better):
+        """Which word, and whether the app changes it. What the model holds back is only suggested."""
+        both = far + proof.HALF * better
+        if both.max() > proof.TOGETHER:
+            return choices[1 + int(both.argmax())], True
+        return (choices[1 + int(far.argmax())], False) if far.max() > CLOSE else (None, False)
+
     rule, flows, suggested = fair.simple(cases, words, TRUST), {}, []
     for c, r, m in zip(cases, rule, alone["Round 2 model"], strict=True):
-        who, word = "Nobody", None
-        if not c.known and len(r) and r.max() > CLOSE:
-            who, word = "The simple rule", c.choices[1 + int(r.argmax())]
-        elif len(m):
+        who, word, change = "Nobody", None, False
+        if not c.known and len(r):
+            word, change = together(c.typed, c.choices, r, m)
+            who = "Rule and ML together" if word else who
+        elif c.known and len(m):
             best, better = c.choices[1 + int(m.argmax())], float(m.max())
-            if c.known:
-                suggested.append((better, c.typed != c.right, best == c.right and c.typed != c.right))
-                if better > gate.suggest:
-                    who, word = "ML", best
-            elif better > gate.not_a_word:
+            suggested.append((better, c.typed != c.right, best == c.right and c.typed != c.right))
+            if better > gate.suggest:
                 who, word = "ML", best
         if c.typed != c.right:
             right = word == c.right
-            end = LEFT if word is None else (GOOD if right else BAD) if c.known else (FIXED if right else WRONG)
+            end = LEFT if word is None else (FIXED if right else WRONG) if change else (GOOD if right else BAD)
             key = ("Another real word" if c.known else "Not a word", who, end)
             flows[key] = flows.get(key, 0) + 1
 
@@ -113,13 +117,18 @@ def inside() -> dict:
     model.slips.register_forward_hook(lambda _, __, out: halves.append(out.squeeze(-1)))
     asked = examples([r for r in rows("en") if r["part"] == "test"], after=0)
     picked, seen = {}, set()
-    for e, word, better in decide(model, asked):
-        real = e.typed in words.rank
-        if (e.typed == e.right and not (real and better > gate.suggest)) or (e.before, e.typed) in seen:
+    from lexidrift_ml.evaluate import decide
+
+    for e, best, better in decide(model, asked):
+        real, change = e.typed in words.rank, False
+        if (e.typed == e.right and not (real and better > gate.suggest)) or (e.before, e.typed) in seen or len(e.choices) < 2:
             continue
         seen.add((e.before, e.typed))
+        word = best if better > gate.suggest else None
+        if not real:
+            word, change = together(e.typed, e.choices, fair.close([e], words, TRUST)[0], fair.asked(model, [fair.Case(e.before, e.typed, e.right, choices=e.choices)])[0])
         right = word == e.right
-        end = ((GOOD if right else BAD) if real else (FIXED if right else WRONG)) if better > (gate.suggest if real else gate.not_a_word) else LEFT
+        end = LEFT if word is None else (FIXED if right else WRONG) if change else (GOOD if right else BAD)
         picked.setdefault(end, []).append((e, real))
     import torch
 
@@ -132,14 +141,18 @@ def inside() -> dict:
             with torch.no_grad():
                 both = model.score([e])[0].tolist()
             slip = halves[-1].reshape(-1).tolist()
+            part, far = (1, [0] * len(e.choices)) if real else (proof.HALF, [0, *fair.close([e], words, TRUST)[0].tolist()])
+            over = gate.suggest if real else proof.TOGETHER
             shown.append({"before": e.before, "typed": e.typed, "right": e.right, "end": end, "real": real, "words": [
-                {"word": w, "all": round(both[n] - both[0], 2), "slip": round(slip[n] - slip[0], 2),
-                 "sentence": round(both[n] - both[0] - slip[n] + slip[0], 2)} for n, w in enumerate(e.choices)]})  # fmt: skip
+                {"word": w, "all": round(part * (both[n] - both[0]) + far[n] - over, 2), "slip": round(part * (slip[n] - slip[0]), 2),
+                 "sentence": round(part * (both[n] - both[0] - slip[n] + slip[0]), 2), "near": round(far[n], 2)}
+                for n, w in enumerate(e.choices) if n]})  # fmt: skip
     return {
+        "kept": proof.compare(model, [c for c in fair.test(fair.PRACTICE, words) if c.kind != "real"])["ways"],
         "roc": [round1.roc("What was typed is not a word", margins, wrong, where, ~known),
                 round1.roc("It is another real word", margins, wrong, where, known)],
         "flows": [{"path": list(k), "count": n} for k, n in sorted(flows.items())],
-        "gate": round(gate.not_a_word, 4), "suggest": gate.suggest, "limits": limits, "words": int(known.sum()),
+        "gate": proof.TOGETHER, "suggest": gate.suggest, "limits": limits, "words": int(known.sum()),
         "real_mistakes": int((known & wrong).sum()), "examples": shown, "made_up": about["test"], "tested": about["made"],
     }  # fmt: skip
 
@@ -150,7 +163,7 @@ def measure() -> dict:
     first = json.loads((ROUND1 / "ml_results.json").read_text("utf-8"))
     before = {w["name"]: w["groups"] for w in first["typos"]["ways"]}
     made_up = {o["name"]: o for o in first["outcomes"]}
-    pick = lambda g: {k: g[k] for k in (FIXED, WRONG, LEFT)}  # noqa: E731
+    pick = lambda g: {k: g[k] for k in (FIXED, WRONG, LEFT)}
     test, new = found.pop("made_up"), groups(compared, "with the model")
     simple = groups(compared, "simple fixer")
     if [pick(g) for g in simple] != [pick(g) for g in before["simple fixer"][1:]]:
@@ -159,9 +172,12 @@ def measure() -> dict:
                "Round 2": {FIXED: test["fixed"], WRONG: test["wrong"], LEFT: test["mistakes"] - test["fixed"] - test["wrong"]}}]  # fmt: skip
     for i, name in enumerate(("Real typos: not a word", "Real typos: another real word", "Words kept out of training")):
         rounds.append({"name": name, "Simple rule": pick(simple[i]), "Round 1": pick(before["with the model"][i + 1]), "Round 2": pick(new[i])})
+    del rounds[-1]["Round 1"]  # its model saw these words in training, as single words. Only round 2 kept them out
     ways = {"Simple rule": "simple fixer", "+ our model": "with the model", "Model alone": "the model alone"}
-    total = lambda r: {k: r["ways"]["with the model"]["real mistakes"][k] for k in ("more in 100", "range", "of")}  # noqa: E731
+    total = lambda r: {k: r["ways"]["with the model"]["real mistakes"][k] for k in ("more in 100", "range", "of")}
+    proven = json.loads((ROOT / "ML/texts/proof-runs.jsonl.txt").read_text("utf-8").splitlines()[-1])
     return found | {
+        "proof": proven,
         "rounds": rounds,
         "locked": {"documents": locked["documents"], "ways": [
             {"name": n, "groups": groups(locked, w), "right": locked["ways"][w]["right words"]} for n, w in ways.items()]},

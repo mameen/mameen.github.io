@@ -2811,45 +2811,45 @@
   {
    "path": [
     "Not a word",
-    "ML",
-    "Changed to a wrong word"
-   ],
-   "count": 1
-  },
-  {
-   "path": [
-    "Not a word",
-    "ML",
-    "Fixed"
-   ],
-   "count": 4
-  },
-  {
-   "path": [
-    "Not a word",
     "Nobody",
     "Left alone"
    ],
-   "count": 19
+   "count": 20
   },
   {
    "path": [
     "Not a word",
-    "The simple rule",
+    "Rule and ML together",
     "Changed to a wrong word"
    ],
-   "count": 19
+   "count": 7
   },
   {
    "path": [
     "Not a word",
-    "The simple rule",
+    "Rule and ML together",
     "Fixed"
    ],
-   "count": 88
+   "count": 90
+  },
+  {
+   "path": [
+    "Not a word",
+    "Rule and ML together",
+    "Suggested a wrong word"
+   ],
+   "count": 6
+  },
+  {
+   "path": [
+    "Not a word",
+    "Rule and ML together",
+    "Suggested the right word"
+   ],
+   "count": 8
   }
  ],
- "gate": 3.3403,
+ "gate": -1.411,
  "suggest": 6.26,
  "limits": [
   {
@@ -3356,340 +3356,390 @@
    "real": true,
    "words": [
     {
-     "word": "ra",
-     "all": 0.0,
-     "slip": 0.0,
-     "sentence": 0.0
-    },
-    {
      "word": "a",
-     "all": -1.8,
+     "all": -8.06,
      "slip": -0.23,
-     "sentence": -1.57
+     "sentence": -1.57,
+     "near": 0
     },
     {
      "word": "re",
-     "all": -2.63,
+     "all": -8.89,
      "slip": -0.02,
-     "sentence": -2.61
+     "sentence": -2.61,
+     "near": 0
     },
     {
      "word": "ran",
-     "all": 7.14,
+     "all": 0.88,
      "slip": 0.36,
-     "sentence": 6.78
+     "sentence": 6.78,
+     "near": 0
     },
     {
      "word": "ar",
-     "all": -4.33,
+     "all": -10.59,
      "slip": -0.7,
-     "sentence": -3.63
+     "sentence": -3.63,
+     "near": 0
     },
     {
      "word": "ray",
-     "all": -1.2,
+     "all": -7.46,
      "slip": 0.11,
-     "sentence": -1.31
+     "sentence": -1.31,
+     "near": 0
     },
     {
      "word": "fa",
-     "all": -5.84,
+     "all": -12.1,
      "slip": -1.16,
-     "sentence": -4.68
+     "sentence": -4.68,
+     "near": 0
     },
     {
      "word": "la",
-     "all": -4.45,
+     "all": -10.71,
      "slip": -1.61,
-     "sentence": -2.85
+     "sentence": -2.85,
+     "near": 0
     },
     {
      "word": "ta",
-     "all": -5.16,
+     "all": -11.42,
      "slip": -1.34,
-     "sentence": -3.81
+     "sentence": -3.81,
+     "near": 0
     },
     {
      "word": "raw",
-     "all": 0.72,
+     "all": -5.54,
      "slip": -0.07,
-     "sentence": 0.78
+     "sentence": 0.78,
+     "near": 0
     },
     {
      "word": "rs",
-     "all": -2.77,
+     "all": -9.03,
      "slip": -0.05,
-     "sentence": -2.73
+     "sentence": -2.73,
+     "near": 0
     },
     {
      "word": "raf",
-     "all": -2.57,
+     "all": -8.83,
      "slip": -0.11,
-     "sentence": -2.46
+     "sentence": -2.46,
+     "near": 0
     }
    ]
   },
   {
-   "before": "I will write to you next",
-   "typed": "meek",
-   "right": "week",
+   "before": "Fields slid past, brown and then",
+   "typed": "brght",
+   "right": "bright",
    "end": "Suggested the right word",
-   "real": true,
+   "real": false,
    "words": [
     {
-     "word": "meek",
-     "all": 0.0,
-     "slip": 0.0,
-     "sentence": 0.0
+     "word": "bright",
+     "all": -0.36,
+     "slip": 2.69,
+     "sentence": -2.13,
+     "near": -2.33
     },
     {
-     "word": "week",
-     "all": 8.5,
-     "slip": -1.44,
-     "sentence": 9.94
+     "word": "brought",
+     "all": -0.35,
+     "slip": 1.45,
+     "sentence": -0.33,
+     "near": -2.89
     },
     {
-     "word": "meet",
-     "all": 6.41,
-     "slip": -0.23,
-     "sentence": 6.64
+     "word": "night",
+     "all": -3.91,
+     "slip": 0.57,
+     "sentence": -3.07,
+     "near": -2.82
     },
     {
-     "word": "seek",
-     "all": 0.48,
-     "slip": -1.89,
-     "sentence": 2.37
+     "word": "right",
+     "all": -3.45,
+     "slip": 0.47,
+     "sentence": -2.53,
+     "near": -2.8
     },
     {
-     "word": "peek",
-     "all": -0.03,
-     "slip": -2.26,
-     "sentence": 2.23
+     "word": "bought",
+     "all": -1.64,
+     "slip": 0.88,
+     "sentence": -0.63,
+     "near": -3.31
     },
     {
-     "word": "geek",
+     "word": "light",
+     "all": -4.11,
+     "slip": -0.02,
+     "sentence": -2.31,
+     "near": -3.18
+    },
+    {
+     "word": "might",
+     "all": -4.46,
+     "slip": -0.03,
+     "sentence": -2.64,
+     "near": -3.2
+    },
+    {
+     "word": "wright",
+     "all": -4.91,
+     "slip": 0.1,
+     "sentence": -2.99,
+     "near": -3.44
+    },
+    {
+     "word": "eight",
      "all": -5.87,
+     "slip": -0.11,
+     "sentence": -3.86,
+     "near": -3.31
+    },
+    {
+     "word": "brent",
+     "all": -5.14,
+     "slip": 0.8,
+     "sentence": -3.82,
+     "near": -3.53
+    },
+    {
+     "word": "fight",
+     "all": -5.72,
+     "slip": -0.13,
+     "sentence": -3.66,
+     "near": -3.34
+    }
+   ]
+  },
+  {
+   "before": "I",
+   "typed": "wil",
+   "right": "will",
+   "end": "Suggested the right word",
+   "real": true,
+   "words": [
+    {
+     "word": "will",
+     "all": 0.93,
+     "slip": 1.01,
+     "sentence": 6.18,
+     "near": 0
+    },
+    {
+     "word": "wild",
+     "all": -9.73,
+     "slip": 0.35,
+     "sentence": -3.81,
+     "near": 0
+    },
+    {
+     "word": "win",
+     "all": -6.33,
+     "slip": -0.21,
+     "sentence": 0.14,
+     "near": 0
+    },
+    {
+     "word": "oil",
+     "all": -11.15,
+     "slip": -1.73,
+     "sentence": -3.17,
+     "near": 0
+    },
+    {
+     "word": "il",
+     "all": -12.02,
+     "slip": -2.12,
+     "sentence": -3.65,
+     "near": 0
+    },
+    {
+     "word": "gil",
+     "all": -12.7,
+     "slip": -2.25,
+     "sentence": -4.19,
+     "near": 0
+    },
+    {
+     "word": "lil",
+     "all": -13.74,
+     "slip": -2.26,
+     "sentence": -5.22,
+     "near": 0
+    },
+    {
+     "word": "wi",
+     "all": -9.51,
+     "slip": -1.08,
+     "sentence": -2.16,
+     "near": 0
+    },
+    {
+     "word": "wit",
+     "all": -12.0,
+     "slip": -0.98,
+     "sentence": -4.76,
+     "near": 0
+    },
+    {
+     "word": "wii",
+     "all": -14.16,
+     "slip": -0.99,
+     "sentence": -6.92,
+     "near": 0
+    },
+    {
+     "word": "til",
+     "all": -13.4,
+     "slip": -2.35,
+     "sentence": -4.79,
+     "near": 0
+    }
+   ]
+  },
+  {
+   "before": "We",
+   "typed": "where",
+   "right": "were",
+   "end": "Suggested the right word",
+   "real": true,
+   "words": [
+    {
+     "word": "were",
+     "all": 1.01,
+     "slip": -0.91,
+     "sentence": 8.18,
+     "near": 0
+    },
+    {
+     "word": "there",
+     "all": -7.45,
+     "slip": -2.26,
+     "sentence": 1.08,
+     "near": 0
+    },
+    {
+     "word": "here",
+     "all": -6.7,
+     "slip": -2.69,
+     "sentence": 2.25,
+     "near": 0
+    },
+    {
+     "word": "wear",
+     "all": -11.64,
+     "slip": -8.23,
+     "sentence": 2.85,
+     "near": 0
+    },
+    {
+     "word": "whore",
+     "all": -13.67,
      "slip": -2.37,
-     "sentence": -3.5
+     "sentence": -5.04,
+     "near": 0
     },
     {
-     "word": "weeks",
-     "all": 1.98,
-     "slip": -4.33,
-     "sentence": 6.31
+     "word": "three",
+     "all": -9.74,
+     "slip": -4.58,
+     "sentence": 1.1,
+     "near": 0
     },
     {
-     "word": "greek",
-     "all": -4.05,
-     "slip": -4.37,
-     "sentence": 0.31
+     "word": "her",
+     "all": -14.01,
+     "slip": -5.86,
+     "sentence": -1.88,
+     "near": 0
     },
     {
-     "word": "creek",
-     "all": -1.65,
-     "slip": -4.42,
-     "sentence": 2.78
+     "word": "white",
+     "all": -11.99,
+     "slip": -3.93,
+     "sentence": -1.8,
+     "near": 0
     },
     {
-     "word": "marek",
-     "all": -5.18,
-     "slip": -2.74,
-     "sentence": -2.44
+     "word": "sheer",
+     "all": -15.01,
+     "slip": -4.68,
+     "sentence": -4.07,
+     "near": 0
     },
     {
-     "word": "mere",
-     "all": -3.55,
-     "slip": -3.22,
-     "sentence": -0.33
+     "word": "when",
+     "all": -10.4,
+     "slip": -4.68,
+     "sentence": 0.54,
+     "near": 0
     },
     {
-     "word": "cheek",
-     "all": -4.38,
-     "slip": -4.59,
-     "sentence": 0.21
+     "word": "while",
+     "all": -10.78,
+     "slip": -4.74,
+     "sentence": 0.22,
+     "near": 0
     }
    ]
   },
   {
-   "before": "We expect",
-   "typed": "th",
-   "right": "the",
-   "end": "Suggested the right word",
-   "real": true,
-   "words": [
-    {
-     "word": "th",
-     "all": 0.0,
-     "slip": 0.0,
-     "sentence": 0.0
-    },
-    {
-     "word": "the",
-     "all": 9.56,
-     "slip": 1.7,
-     "sentence": 7.87
-    },
-    {
-     "word": "to",
-     "all": 3.69,
-     "slip": 0.77,
-     "sentence": 2.92
-    },
-    {
-     "word": "ty",
-     "all": -2.54,
-     "slip": 0.32,
-     "sentence": -2.86
-    },
-    {
-     "word": "tv",
-     "all": 0.5,
-     "slip": -0.29,
-     "sentence": 0.79
-    },
-    {
-     "word": "oh",
-     "all": -3.49,
-     "slip": -1.62,
-     "sentence": -1.86
-    },
-    {
-     "word": "tb",
-     "all": -0.49,
-     "slip": -0.12,
-     "sentence": -0.37
-    },
-    {
-     "word": "tn",
-     "all": -2.61,
-     "slip": -0.14,
-     "sentence": -2.47
-    },
-    {
-     "word": "thy",
-     "all": 2.73,
-     "slip": -0.22,
-     "sentence": 2.96
-    },
-    {
-     "word": "tha",
-     "all": -3.29,
-     "slip": -0.33,
-     "sentence": -2.96
-    },
-    {
-     "word": "ah",
-     "all": -6.0,
-     "slip": -2.05,
-     "sentence": -3.94
-    },
-    {
-     "word": "tho",
-     "all": -5.0,
-     "slip": -0.38,
-     "sentence": -4.62
-    }
-   ]
-  },
-  {
-   "before": "The smell is the best part",
+   "before": "The owner says a map is a kind",
    "typed": "off",
    "right": "of",
    "end": "Suggested the right word",
    "real": true,
    "words": [
     {
-     "word": "off",
-     "all": 0.0,
-     "slip": 0.0,
-     "sentence": 0.0
-    },
-    {
      "word": "of",
-     "all": 7.45,
+     "all": 4.33,
      "slip": 0.92,
-     "sentence": 6.53
+     "sentence": 9.67,
+     "near": 0
     },
     {
      "word": "offs",
-     "all": -9.35,
+     "all": -14.74,
      "slip": -1.35,
-     "sentence": -8.0
+     "sentence": -7.13,
+     "near": 0
     },
     {
      "word": "ff",
-     "all": -12.39,
+     "all": -16.79,
      "slip": -3.75,
-     "sentence": -8.64
+     "sentence": -6.78,
+     "near": 0
     },
     {
      "word": "offer",
-     "all": -6.8,
+     "all": -12.58,
      "slip": -3.65,
-     "sentence": -3.15
+     "sentence": -2.67,
+     "near": 0
     },
     {
      "word": "wolff",
-     "all": -15.14,
+     "all": -20.86,
      "slip": -6.32,
-     "sentence": -8.83
+     "sentence": -8.28,
+     "near": 0
     },
     {
      "word": "geoff",
-     "all": -14.28,
+     "all": -20.55,
      "slip": -6.92,
-     "sentence": -7.36
-    }
-   ]
-  },
-  {
-   "before": "Some",
-   "typed": "off",
-   "right": "of",
-   "end": "Suggested the right word",
-   "real": true,
-   "words": [
-    {
-     "word": "off",
-     "all": 0.0,
-     "slip": 0.0,
-     "sentence": 0.0
-    },
-    {
-     "word": "of",
-     "all": 6.83,
-     "slip": 0.92,
-     "sentence": 5.9
-    },
-    {
-     "word": "offs",
-     "all": -4.8,
-     "slip": -1.35,
-     "sentence": -3.46
-    },
-    {
-     "word": "ff",
-     "all": -8.13,
-     "slip": -3.75,
-     "sentence": -4.38
-    },
-    {
-     "word": "offer",
-     "all": -4.84,
-     "slip": -3.65,
-     "sentence": -1.19
-    },
-    {
-     "word": "wolff",
-     "all": -10.89,
-     "slip": -6.32,
-     "sentence": -4.57
-    },
-    {
-     "word": "geoff",
-     "all": -12.32,
-     "slip": -6.92,
-     "sentence": -5.4
+     "sentence": -7.37,
+     "near": 0
     }
    ]
   },
@@ -3701,76 +3751,81 @@
    "real": true,
    "words": [
     {
-     "word": "te",
-     "all": 0.0,
-     "slip": 0.0,
-     "sentence": 0.0
-    },
-    {
      "word": "the",
-     "all": 8.22,
+     "all": 1.96,
      "slip": 1.51,
-     "sentence": 6.71
+     "sentence": 6.71,
+     "near": 0
     },
     {
      "word": "to",
-     "all": 5.84,
+     "all": -0.42,
      "slip": 0.58,
-     "sentence": 5.26
+     "sentence": 5.26,
+     "near": 0
     },
     {
      "word": "he",
-     "all": -0.65,
+     "all": -6.91,
      "slip": -0.71,
-     "sentence": 0.06
+     "sentence": 0.06,
+     "near": 0
     },
     {
      "word": "re",
-     "all": -1.24,
+     "all": -7.5,
      "slip": -0.33,
-     "sentence": -0.91
+     "sentence": -0.91,
+     "near": 0
     },
     {
      "word": "be",
-     "all": -2.52,
+     "all": -8.78,
      "slip": -0.99,
-     "sentence": -1.53
+     "sentence": -1.53,
+     "near": 0
     },
     {
      "word": "me",
-     "all": 3.25,
+     "all": -3.01,
      "slip": -1.07,
-     "sentence": 4.32
+     "sentence": 4.32,
+     "near": 0
     },
     {
      "word": "et",
-     "all": -3.71,
+     "all": -9.97,
      "slip": -0.33,
-     "sentence": -3.39
+     "sentence": -3.39,
+     "near": 0
     },
     {
      "word": "we",
-     "all": -0.78,
+     "all": -7.04,
      "slip": -1.19,
-     "sentence": 0.41
+     "sentence": 0.41,
+     "near": 0
     },
     {
      "word": "ten",
-     "all": 3.75,
+     "all": -2.51,
      "slip": 0.31,
-     "sentence": 3.44
+     "sentence": 3.44,
+     "near": 0
     },
     {
      "word": "de",
-     "all": -5.62,
+     "all": -11.88,
      "slip": -1.38,
-     "sentence": -4.25
+     "sentence": -4.25,
+     "near": 0
     },
     {
      "word": "ve",
-     "all": -4.16,
+     "all": -10.42,
      "slip": -1.57,
-     "sentence": -2.59
+     "sentence": -2.59,
+     "near": 0
     }
    ]
   },
@@ -3782,886 +3837,871 @@
    "real": true,
    "words": [
     {
-     "word": "won",
-     "all": 0.0,
-     "slip": 0.0,
-     "sentence": 0.0
-    },
-    {
      "word": "own",
-     "all": 1.16,
+     "all": -5.1,
      "slip": -0.73,
-     "sentence": 1.9
+     "sentence": 1.9,
+     "near": 0
     },
     {
      "word": "on",
-     "all": 7.73,
+     "all": 1.47,
      "slip": -1.82,
-     "sentence": 9.55
+     "sentence": 9.55,
+     "near": 0
     },
     {
      "word": "son",
-     "all": -1.58,
+     "all": -7.84,
      "slip": -1.48,
-     "sentence": -0.1
+     "sentence": -0.1,
+     "near": 0
     },
     {
      "word": "one",
-     "all": 2.57,
+     "all": -3.69,
      "slip": -4.82,
-     "sentence": 7.39
+     "sentence": 7.39,
+     "near": 0
     },
     {
      "word": "win",
-     "all": -2.01,
+     "all": -8.27,
      "slip": -0.34,
-     "sentence": -1.67
+     "sentence": -1.67,
+     "near": 0
     },
     {
      "word": "now",
-     "all": 5.85,
+     "all": -0.41,
      "slip": -5.26,
-     "sentence": 11.11
+     "sentence": 11.11,
+     "near": 0
     },
     {
      "word": "don",
-     "all": -0.04,
+     "all": -6.3,
      "slip": -2.26,
-     "sentence": 2.22
+     "sentence": 2.22,
+     "near": 0
     },
     {
      "word": "non",
-     "all": 0.85,
+     "all": -5.41,
      "slip": -2.61,
-     "sentence": 3.46
+     "sentence": 3.46,
+     "near": 0
     },
     {
      "word": "worn",
-     "all": 1.81,
+     "all": -4.45,
      "slip": -1.03,
-     "sentence": 2.84
+     "sentence": 2.84,
+     "near": 0
     },
     {
      "word": "wong",
-     "all": -1.12,
+     "all": -7.38,
      "slip": -1.24,
-     "sentence": 0.12
+     "sentence": 0.12,
+     "near": 0
     },
     {
      "word": "von",
-     "all": -0.24,
+     "all": -6.5,
      "slip": -2.94,
-     "sentence": 2.7
+     "sentence": 2.7,
+     "near": 0
     }
    ]
   },
   {
-   "before": "The shop is",
-   "typed": "clozed",
-   "right": "closed",
+   "before": "Fields",
+   "typed": "sllid",
+   "right": "slid",
    "end": "Fixed",
    "real": false,
    "words": [
     {
-     "word": "clozed",
-     "all": 0.0,
-     "slip": 0.0,
-     "sentence": 0.0
+     "word": "slid",
+     "all": 0.91,
+     "slip": 2.92,
+     "sentence": -1.26,
+     "near": -2.17
     },
     {
-     "word": "closed",
-     "all": 7.98,
-     "slip": 6.0,
-     "sentence": 1.99
+     "word": "solid",
+     "all": -0.21,
+     "slip": 2.79,
+     "sentence": -2.14,
+     "near": -2.27
     },
     {
-     "word": "close",
-     "all": 1.81,
-     "slip": 2.34,
-     "sentence": -0.53
+     "word": "said",
+     "all": -1.06,
+     "slip": 1.6,
+     "sentence": -1.65,
+     "near": -2.42
     },
     {
-     "word": "closes",
-     "all": -2.4,
-     "slip": 2.7,
-     "sentence": -5.1
+     "word": "slide",
+     "all": -0.42,
+     "slip": 1.45,
+     "sentence": -0.2,
+     "near": -3.09
     },
     {
-     "word": "closer",
-     "all": -0.75,
-     "slip": 2.13,
-     "sentence": -2.88
+     "word": "allied",
+     "all": -4.14,
+     "slip": 0.65,
+     "sentence": -3.07,
+     "near": -3.13
     },
     {
-     "word": "closet",
-     "all": -2.99,
-     "slip": 1.72,
-     "sentence": -4.7
-    },
-    {
-     "word": "cooled",
-     "all": -1.3,
-     "slip": 1.61,
-     "sentence": -2.92
-    },
-    {
-     "word": "cooked",
+     "word": "sold",
      "all": -1.44,
-     "slip": 1.61,
-     "sentence": -3.05
+     "slip": 1.08,
+     "sentence": -0.91,
+     "near": -3.02
     },
     {
-     "word": "flowed",
-     "all": -6.29,
-     "slip": 0.21,
-     "sentence": -6.5
+     "word": "allie",
+     "all": -3.92,
+     "slip": 0.61,
+     "sentence": -2.65,
+     "near": -3.29
     },
     {
-     "word": "colored",
-     "all": -2.33,
-     "slip": 1.56,
-     "sentence": -3.89
+     "word": "slip",
+     "all": -2.18,
+     "slip": 1.02,
+     "sentence": -1.32,
+     "near": -3.29
     },
     {
-     "word": "clones",
-     "all": -5.21,
-     "slip": 1.43,
-     "sentence": -6.64
+     "word": "slim",
+     "all": -3.35,
+     "slip": 0.95,
+     "sentence": -2.3,
+     "near": -3.41
     },
     {
-     "word": "loved",
-     "all": -6.05,
-     "slip": -0.52,
-     "sentence": -5.53
+     "word": "lid",
+     "all": -3.96,
+     "slip": 0.19,
+     "sentence": -2.15,
+     "near": -3.41
+    },
+    {
+     "word": "solids",
+     "all": -4.17,
+     "slip": 1.12,
+     "sentence": -3.22,
+     "near": -3.48
     }
    ]
   },
   {
-   "before": "The owner",
-   "typed": "syas",
-   "right": "says",
+   "before": "Fields slid past, brown and then bright",
+   "typed": "yellos",
+   "right": "yellow",
    "end": "Fixed",
    "real": false,
    "words": [
     {
-     "word": "syas",
-     "all": 0.0,
-     "slip": 0.0,
-     "sentence": 0.0
+     "word": "yellow",
+     "all": 2.46,
+     "slip": 2.88,
+     "sentence": 0.33,
+     "near": -2.17
     },
     {
-     "word": "says",
-     "all": 6.79,
-     "slip": 6.42,
-     "sentence": 0.37
+     "word": "solely",
+     "all": -12.36,
+     "slip": -4.31,
+     "sentence": -3.3,
+     "near": -6.16
     },
     {
-     "word": "seas",
-     "all": -3.29,
-     "slip": 4.18,
-     "sentence": -7.47
-    },
-    {
-     "word": "sas",
-     "all": -4.85,
-     "slip": 3.91,
-     "sentence": -8.77
-    },
-    {
-     "word": "stars",
-     "all": -2.15,
-     "slip": 2.98,
-     "sentence": -5.12
-    },
-    {
-     "word": "stays",
-     "all": 2.35,
-     "slip": 2.81,
-     "sentence": -0.46
-    },
-    {
-     "word": "stats",
-     "all": -3.55,
-     "slip": 2.22,
-     "sentence": -5.77
-    },
-    {
-     "word": "seats",
-     "all": -4.09,
-     "slip": 1.72,
-     "sentence": -5.81
-    },
-    {
-     "word": "scars",
-     "all": -3.37,
-     "slip": 1.28,
-     "sentence": -4.65
-    },
-    {
-     "word": "seals",
-     "all": -3.33,
-     "slip": 1.28,
-     "sentence": -4.6
-    },
-    {
-     "word": "spans",
-     "all": -4.29,
-     "slip": 1.26,
-     "sentence": -5.55
-    },
-    {
-     "word": "smash",
-     "all": -5.52,
-     "slip": 1.25,
-     "sentence": -6.77
-    }
-   ]
-  },
-  {
-   "before": "I will",
-   "typed": "wirte",
-   "right": "write",
-   "end": "Fixed",
-   "real": false,
-   "words": [
-    {
-     "word": "wirte",
-     "all": 0.0,
-     "slip": 0.0,
-     "sentence": 0.0
-    },
-    {
-     "word": "write",
-     "all": 9.01,
-     "slip": 6.18,
-     "sentence": 2.83
-    },
-    {
-     "word": "wire",
-     "all": 1.3,
-     "slip": 4.28,
-     "sentence": -2.98
-    },
-    {
-     "word": "writer",
-     "all": -1.84,
-     "slip": 3.4,
-     "sentence": -5.24
-    },
-    {
-     "word": "with",
-     "all": -1.11,
-     "slip": 2.09,
-     "sentence": -3.21
-    },
-    {
-     "word": "were",
-     "all": -2.26,
-     "slip": 1.93,
-     "sentence": -4.19
-    },
-    {
-     "word": "writes",
-     "all": -0.2,
-     "slip": 3.02,
-     "sentence": -3.22
-    },
-    {
-     "word": "wife",
-     "all": -1.51,
-     "slip": 2.27,
-     "sentence": -3.78
-    },
-    {
-     "word": "site",
-     "all": -3.83,
-     "slip": 0.86,
-     "sentence": -4.69
-    },
-    {
-     "word": "white",
-     "all": -0.9,
-     "slip": 2.15,
-     "sentence": -3.05
-    },
-    {
-     "word": "wrote",
-     "all": -1.84,
+     "word": "yells",
+     "all": -1.97,
      "slip": 1.98,
-     "sentence": -3.82
+     "sentence": -2.42,
+     "near": -2.94
     },
     {
-     "word": "worth",
-     "all": -0.85,
-     "slip": 2.01,
-     "sentence": -2.86
+     "word": "fellow",
+     "all": -5.5,
+     "slip": 0.37,
+     "sentence": -4.15,
+     "near": -3.14
+    },
+    {
+     "word": "tells",
+     "all": -5.58,
+     "slip": 0.27,
+     "sentence": -4.05,
+     "near": -3.21
+    },
+    {
+     "word": "yelled",
+     "all": -5.39,
+     "slip": 0.9,
+     "sentence": -4.3,
+     "near": -3.4
+    },
+    {
+     "word": "hello",
+     "all": -4.69,
+     "slip": 0.14,
+     "sentence": -2.85,
+     "near": -3.4
+    },
+    {
+     "word": "ellis",
+     "all": -5.7,
+     "slip": 0.12,
+     "sentence": -3.81,
+     "near": -3.43
+    },
+    {
+     "word": "fellows",
+     "all": -4.31,
+     "slip": -0.03,
+     "sentence": -2.05,
+     "near": -3.64
+    },
+    {
+     "word": "cells",
+     "all": -3.53,
+     "slip": -0.29,
+     "sentence": -1.11,
+     "near": -3.53
+    },
+    {
+     "word": "wells",
+     "all": -5.43,
+     "slip": -0.39,
+     "sentence": -2.78,
+     "near": -3.68
+    }
+   ]
+  },
+  {
+   "before": "",
+   "typed": "evwryone",
+   "right": "everyone",
+   "end": "Fixed",
+   "real": false,
+   "words": [
+    {
+     "word": "everyone",
+     "all": 2.45,
+     "slip": 2.98,
+     "sentence": 0.13,
+     "near": -2.07
+    }
+   ]
+  },
+  {
+   "before": "We were tired after",
+   "typed": "tbe",
+   "right": "the",
+   "end": "Fixed",
+   "real": false,
+   "words": [
+    {
+     "word": "the",
+     "all": 4.18,
+     "slip": 3.56,
+     "sentence": 0.14,
+     "near": -0.92
+    },
+    {
+     "word": "be",
+     "all": -2.21,
+     "slip": 2.08,
+     "sentence": -4.03,
+     "near": -1.67
+    },
+    {
+     "word": "tube",
+     "all": -2.37,
+     "slip": 2.55,
+     "sentence": -3.84,
+     "near": -2.48
+    },
+    {
+     "word": "tie",
+     "all": -3.13,
+     "slip": 2.21,
+     "sentence": -4.14,
+     "near": -2.6
+    },
+    {
+     "word": "bet",
+     "all": -5.58,
+     "slip": 0.24,
+     "sentence": -3.78,
+     "near": -3.46
+    },
+    {
+     "word": "te",
+     "all": -3.31,
+     "slip": 2.08,
+     "sentence": -4.06,
+     "near": -2.74
+    },
+    {
+     "word": "toe",
+     "all": -3.01,
+     "slip": 2.08,
+     "sentence": -3.69,
+     "near": -2.81
+    },
+    {
+     "word": "abe",
+     "all": -3.51,
+     "slip": 1.33,
+     "sentence": -3.4,
+     "near": -2.86
+    },
+    {
+     "word": "obe",
+     "all": -5.63,
+     "slip": 1.32,
+     "sentence": -5.5,
+     "near": -2.87
+    },
+    {
+     "word": "cbe",
+     "all": -5.36,
+     "slip": 1.32,
+     "sentence": -5.22,
+     "near": -2.87
+    },
+    {
+     "word": "tee",
+     "all": -3.76,
+     "slip": 2.02,
+     "sentence": -4.3,
+     "near": -2.89
     }
    ]
   },
   {
    "before": "The",
-   "typed": "mraket",
-   "right": "market",
-   "end": "Fixed",
-   "real": false,
-   "words": [
-    {
-     "word": "mraket",
-     "all": 0.0,
-     "slip": 0.0,
-     "sentence": 0.0
-    },
-    {
-     "word": "market",
-     "all": 6.17,
-     "slip": 6.43,
-     "sentence": -0.26
-    },
-    {
-     "word": "markets",
-     "all": -2.54,
-     "slip": 3.1,
-     "sentence": -5.64
-    },
-    {
-     "word": "marker",
-     "all": -0.51,
-     "slip": 3.13,
-     "sentence": -3.63
-    },
-    {
-     "word": "marked",
-     "all": -3.73,
-     "slip": 2.39,
-     "sentence": -6.12
-    },
-    {
-     "word": "make",
-     "all": -2.45,
-     "slip": 1.34,
-     "sentence": -3.79
-    },
-    {
-     "word": "maker",
-     "all": -0.55,
-     "slip": 1.62,
-     "sentence": -2.17
-    },
-    {
-     "word": "makes",
-     "all": -3.86,
-     "slip": 1.0,
-     "sentence": -4.87
-    },
-    {
-     "word": "bracket",
-     "all": -6.47,
-     "slip": -0.19,
-     "sentence": -6.28
-    },
-    {
-     "word": "drake",
-     "all": -5.73,
-     "slip": -0.82,
-     "sentence": -4.9
-    },
-    {
-     "word": "brake",
-     "all": -3.68,
-     "slip": -1.0,
-     "sentence": -2.68
-    },
-    {
-     "word": "brakes",
-     "all": -3.02,
-     "slip": -0.9,
-     "sentence": -2.12
-    }
-   ]
-  },
-  {
-   "before": "There is a small",
    "typed": "snop",
    "right": "shop",
    "end": "Changed to a wrong word",
    "real": false,
    "words": [
     {
-     "word": "snop",
-     "all": 0.0,
-     "slip": 0.0,
-     "sentence": 0.0
-    },
-    {
      "word": "shop",
-     "all": 4.39,
-     "slip": 5.6,
-     "sentence": -1.21
+     "all": 1.41,
+     "slip": 2.8,
+     "sentence": -0.56,
+     "near": -2.24
     },
     {
      "word": "stop",
-     "all": 4.47,
-     "slip": 4.9,
-     "sentence": -0.43
+     "all": 0.89,
+     "slip": 2.45,
+     "sentence": -0.7,
+     "near": -2.27
     },
     {
      "word": "snow",
-     "all": 4.9,
-     "slip": 4.54,
-     "sentence": 0.37
+     "all": 1.79,
+     "slip": 2.27,
+     "sentence": 0.65,
+     "near": -2.54
     },
     {
      "word": "snoop",
-     "all": -2.06,
-     "slip": 4.73,
-     "sentence": -6.79
+     "all": -1.7,
+     "slip": 2.37,
+     "sentence": -2.68,
+     "near": -2.79
     },
     {
      "word": "snap",
-     "all": -1.0,
-     "slip": 4.23,
-     "sentence": -5.23
+     "all": -1.32,
+     "slip": 2.12,
+     "sentence": -2.07,
+     "near": -2.77
     },
     {
      "word": "shops",
-     "all": -1.51,
-     "slip": 2.61,
-     "sentence": -4.12
+     "all": -1.27,
+     "slip": 1.3,
+     "sentence": -0.8,
+     "near": -3.19
     },
     {
      "word": "stops",
-     "all": -6.06,
-     "slip": 1.52,
-     "sentence": -7.58
+     "all": -3.7,
+     "slip": 0.76,
+     "sentence": -2.4,
+     "near": -3.46
     },
     {
      "word": "soap",
-     "all": -2.38,
-     "slip": 1.36,
-     "sentence": -3.74
+     "all": -2.18,
+     "slip": 0.68,
+     "sentence": -0.76,
+     "near": -3.5
     },
     {
      "word": "scope",
-     "all": -1.24,
-     "slip": 1.4,
-     "sentence": -2.64
+     "all": -2.43,
+     "slip": 0.7,
+     "sentence": -0.99,
+     "near": -3.56
     },
     {
      "word": "slope",
-     "all": -0.91,
-     "slip": 1.39,
-     "sentence": -2.3
+     "all": -2.11,
+     "slip": 0.7,
+     "sentence": -0.66,
+     "near": -3.56
     },
     {
      "word": "soup",
-     "all": -0.26,
-     "slip": 1.23,
-     "sentence": -1.49
+     "all": -1.92,
+     "slip": 0.62,
+     "sentence": -0.35,
+     "near": -3.6
     }
    ]
   },
   {
-   "before": "There is a small",
-   "typed": "shoq",
-   "right": "shop",
+   "before": "Try",
+   "typed": "uot",
+   "right": "not",
    "end": "Changed to a wrong word",
    "real": false,
    "words": [
     {
-     "word": "shoq",
-     "all": 0.0,
-     "slip": 0.0,
-     "sentence": 0.0
+     "word": "out",
+     "all": 1.98,
+     "slip": 2.84,
+     "sentence": -0.9,
+     "near": -1.37
     },
     {
-     "word": "show",
-     "all": 3.72,
-     "slip": 6.15,
-     "sentence": -2.42
+     "word": "not",
+     "all": 1.95,
+     "slip": 2.12,
+     "sentence": 0.11,
+     "near": -1.69
     },
     {
-     "word": "shot",
-     "all": 1.59,
-     "slip": 4.81,
-     "sentence": -3.22
+     "word": "got",
+     "all": -3.01,
+     "slip": 1.84,
+     "sentence": -4.14,
+     "near": -2.11
     },
     {
-     "word": "shop",
-     "all": 3.43,
-     "slip": 4.54,
-     "sentence": -1.12
-    },
-    {
-     "word": "shoe",
-     "all": 2.05,
-     "slip": 4.21,
-     "sentence": -2.16
-    },
-    {
-     "word": "sho",
-     "all": -2.79,
-     "slip": 3.86,
-     "sentence": -6.65
-    },
-    {
-     "word": "shows",
-     "all": -3.4,
-     "slip": 3.04,
-     "sentence": -6.43
-    },
-    {
-     "word": "shown",
-     "all": -4.32,
-     "slip": 2.95,
-     "sentence": -7.27
-    },
-    {
-     "word": "short",
-     "all": -2.76,
-     "slip": 2.14,
-     "sentence": -4.9
-    },
-    {
-     "word": "shook",
-     "all": -3.24,
-     "slip": 1.89,
-     "sentence": -5.13
-    },
-    {
-     "word": "shock",
-     "all": 0.27,
-     "slip": 1.62,
-     "sentence": -1.35
-    },
-    {
-     "word": "shore",
-     "all": -0.56,
-     "slip": 1.61,
-     "sentence": -2.17
-    }
-   ]
-  },
-  {
-   "before": "By",
-   "typed": "dsk",
-   "right": "dusk",
-   "end": "Changed to a wrong word",
-   "real": false,
-   "words": [
-    {
-     "word": "dsk",
-     "all": 0.0,
-     "slip": 0.0,
-     "sentence": 0.0
-    },
-    {
-     "word": "desk",
-     "all": 5.36,
-     "slip": 5.28,
-     "sentence": 0.08
-    },
-    {
-     "word": "ask",
-     "all": 0.35,
-     "slip": 3.3,
-     "sentence": -2.96
-    },
-    {
-     "word": "disk",
-     "all": 1.59,
-     "slip": 5.0,
-     "sentence": -3.42
-    },
-    {
-     "word": "dusk",
-     "all": 3.62,
-     "slip": 4.82,
-     "sentence": -1.2
-    },
-    {
-     "word": "sk",
-     "all": -3.03,
-     "slip": 2.56,
-     "sentence": -5.58
-    },
-    {
-     "word": "ds",
-     "all": -1.15,
-     "slip": 3.97,
-     "sentence": -5.11
-    },
-    {
-     "word": "dso",
-     "all": -1.3,
-     "slip": 3.97,
-     "sentence": -5.26
-    },
-    {
-     "word": "sky",
-     "all": -1.47,
-     "slip": 0.29,
-     "sentence": -1.76
-    },
-    {
-     "word": "des",
-     "all": -4.37,
-     "slip": 1.61,
-     "sentence": -5.98
-    },
-    {
-     "word": "das",
-     "all": -4.84,
-     "slip": 1.67,
-     "sentence": -6.51
-    },
-    {
-     "word": "disks",
-     "all": -3.21,
-     "slip": 1.95,
-     "sentence": -5.16
-    }
-   ]
-  },
-  {
-   "before": "Try to see it from another",
-   "typed": "angel",
-   "right": "angle",
-   "end": "Left alone",
-   "real": true,
-   "words": [
-    {
-     "word": "angel",
-     "all": 0.0,
-     "slip": 0.0,
-     "sentence": 0.0
-    },
-    {
-     "word": "angle",
-     "all": -0.47,
-     "slip": 0.54,
-     "sentence": -1.02
-    },
-    {
-     "word": "angels",
-     "all": -6.14,
-     "slip": -0.38,
-     "sentence": -5.77
-    },
-    {
-     "word": "angela",
-     "all": -7.78,
-     "slip": -0.51,
-     "sentence": -7.28
-    },
-    {
-     "word": "angelo",
-     "all": -5.78,
-     "slip": -0.56,
-     "sentence": -5.22
-    },
-    {
-     "word": "anger",
-     "all": -5.5,
-     "slip": -1.05,
-     "sentence": -4.45
-    },
-    {
-     "word": "galen",
-     "all": -20.83,
-     "slip": -12.93,
-     "sentence": -7.9
-    },
-    {
-     "word": "lange",
-     "all": -15.23,
-     "slip": -5.97,
-     "sentence": -9.26
-    },
-    {
-     "word": "angeles",
-     "all": -13.41,
-     "slip": -2.81,
-     "sentence": -10.6
-    },
-    {
-     "word": "angles",
-     "all": -10.06,
-     "slip": -2.72,
-     "sentence": -7.34
-    },
-    {
-     "word": "angled",
-     "all": -9.21,
-     "slip": -2.84,
-     "sentence": -6.37
-    },
-    {
-     "word": "angry",
-     "all": -6.12,
-     "slip": -3.6,
-     "sentence": -2.52
-    }
-   ]
-  },
-  {
-   "before": "",
-   "typed": "th",
-   "right": "the",
-   "end": "Left alone",
-   "real": true,
-   "words": [
-    {
-     "word": "th",
-     "all": 0.0,
-     "slip": 0.0,
-     "sentence": 0.0
-    },
-    {
-     "word": "the",
-     "all": 5.4,
+     "word": "lot",
+     "all": -3.41,
      "slip": 1.7,
-     "sentence": 3.7
+     "sentence": -4.2,
+     "near": -2.32
     },
     {
-     "word": "to",
-     "all": -2.35,
-     "slip": 0.77,
-     "sentence": -3.12
+     "word": "hot",
+     "all": -1.6,
+     "slip": 1.68,
+     "sentence": -2.34,
+     "near": -2.35
     },
     {
-     "word": "ty",
-     "all": -2.22,
-     "slip": 0.32,
-     "sentence": -2.53
+     "word": "pot",
+     "all": -4.36,
+     "slip": 1.41,
+     "sentence": -4.45,
+     "near": -2.74
     },
     {
-     "word": "tv",
-     "all": -2.3,
-     "slip": -0.29,
-     "sentence": -2.01
+     "word": "dot",
+     "all": -4.02,
+     "slip": 1.38,
+     "sentence": -4.02,
+     "near": -2.79
+    },
+    {
+     "word": "rot",
+     "all": -4.45,
+     "slip": 1.3,
+     "sentence": -4.25,
+     "near": -2.91
+    },
+    {
+     "word": "ut",
+     "all": -3.64,
+     "slip": 1.95,
+     "sentence": -4.06,
+     "near": -2.93
+    },
+    {
+     "word": "cot",
+     "all": -5.49,
+     "slip": 1.25,
+     "sentence": -5.18,
+     "near": -2.97
+    },
+    {
+     "word": "ot",
+     "all": -4.74,
+     "slip": 1.2,
+     "sentence": -4.37,
+     "near": -2.98
+    }
+   ]
+  },
+  {
+   "before": "There is a small shop near the bridge that sells",
+   "typed": "od",
+   "right": "old",
+   "end": "Changed to a wrong word",
+   "real": false,
+   "words": [
+    {
+     "word": "of",
+     "all": 1.5,
+     "slip": 3.49,
+     "sentence": -2.43,
+     "near": -0.98
+    },
+    {
+     "word": "do",
+     "all": -1.96,
+     "slip": 2.75,
+     "sentence": -4.64,
+     "near": -1.48
+    },
+    {
+     "word": "on",
+     "all": 3.18,
+     "slip": 2.87,
+     "sentence": 0.4,
+     "near": -1.51
+    },
+    {
+     "word": "or",
+     "all": 0.08,
+     "slip": 2.75,
+     "sentence": -2.36,
+     "near": -1.72
+    },
+    {
+     "word": "old",
+     "all": 3.07,
+     "slip": 2.92,
+     "sentence": 0.6,
+     "near": -1.86
+    },
+    {
+     "word": "id",
+     "all": -2.55,
+     "slip": 1.93,
+     "sentence": -3.45,
+     "near": -2.44
+    },
+    {
+     "word": "os",
+     "all": -0.46,
+     "slip": 2.61,
+     "sentence": -2.02,
+     "near": -2.46
+    },
+    {
+     "word": "god",
+     "all": -0.4,
+     "slip": 1.77,
+     "sentence": -1.32,
+     "near": -2.27
+    },
+    {
+     "word": "odd",
+     "all": 0.81,
+     "slip": 2.57,
+     "sentence": -0.74,
+     "near": -2.43
     },
     {
      "word": "oh",
-     "all": -4.77,
-     "slip": -1.62,
-     "sentence": -3.14
+     "all": -1.74,
+     "slip": 2.38,
+     "sentence": -3.22,
+     "near": -2.32
     },
     {
-     "word": "tb",
-     "all": -3.46,
-     "slip": -0.12,
-     "sentence": -3.34
-    },
-    {
-     "word": "tn",
-     "all": -2.41,
-     "slip": -0.14,
-     "sentence": -2.27
-    },
-    {
-     "word": "thy",
-     "all": -1.44,
-     "slip": -0.22,
-     "sentence": -1.21
-    },
-    {
-     "word": "tha",
-     "all": -4.69,
-     "slip": -0.33,
-     "sentence": -4.36
-    },
-    {
-     "word": "ah",
-     "all": -7.5,
-     "slip": -2.05,
-     "sentence": -5.44
-    },
-    {
-     "word": "tho",
-     "all": -4.05,
-     "slip": -0.38,
-     "sentence": -3.67
+     "word": "pd",
+     "all": -3.3,
+     "slip": 1.78,
+     "sentence": -3.85,
+     "near": -2.65
     }
    ]
   },
   {
-   "before": "Fields slid past, brown and",
-   "typed": "than",
-   "right": "then",
+   "before": "Bring a bag, and do not wear",
+   "typed": "you",
+   "right": "your",
    "end": "Left alone",
    "real": true,
    "words": [
     {
-     "word": "than",
-     "all": 0.0,
-     "slip": 0.0,
-     "sentence": 0.0
+     "word": "your",
+     "all": -5.74,
+     "slip": -0.66,
+     "sentence": 1.19,
+     "near": 0
     },
     {
-     "word": "that",
-     "all": 3.77,
-     "slip": -0.65,
-     "sentence": 4.42
+     "word": "yu",
+     "all": -15.78,
+     "slip": -2.59,
+     "sentence": -6.93,
+     "near": 0
     },
     {
-     "word": "then",
-     "all": 4.4,
-     "slip": -1.0,
-     "sentence": 5.4
+     "word": "lou",
+     "all": -19.14,
+     "slip": -3.81,
+     "sentence": -9.07,
+     "near": 0
     },
     {
-     "word": "thank",
-     "all": -1.18,
-     "slip": -1.03,
-     "sentence": -0.16
+     "word": "yo",
+     "all": -14.76,
+     "slip": -2.62,
+     "sentence": -5.88,
+     "near": 0
     },
     {
-     "word": "thin",
-     "all": 3.52,
-     "slip": -1.91,
-     "sentence": 5.44
+     "word": "ou",
+     "all": -17.79,
+     "slip": -4.05,
+     "sentence": -7.48,
+     "near": 0
     },
     {
-     "word": "khan",
-     "all": -5.14,
-     "slip": -3.25,
-     "sentence": -1.89
+     "word": "yoo",
+     "all": -16.58,
+     "slip": -2.75,
+     "sentence": -7.56,
+     "near": 0
     },
     {
-     "word": "ethan",
-     "all": -2.27,
-     "slip": -3.22,
-     "sentence": 0.95
+     "word": "out",
+     "all": -12.76,
+     "slip": -5.38,
+     "sentence": -1.12,
+     "near": 0
     },
     {
-     "word": "thai",
-     "all": -0.15,
-     "slip": -2.07,
-     "sentence": 1.92
+     "word": "young",
+     "all": -16.27,
+     "slip": -3.67,
+     "sentence": -6.34,
+     "near": 0
     },
     {
-     "word": "han",
-     "all": -2.78,
-     "slip": -3.53,
-     "sentence": 0.75
+     "word": "youth",
+     "all": -17.39,
+     "slip": -3.98,
+     "sentence": -7.15,
+     "near": 0
     },
     {
-     "word": "tan",
-     "all": 3.09,
-     "slip": -2.26,
-     "sentence": 5.35
+     "word": "our",
+     "all": -13.4,
+     "slip": -5.81,
+     "sentence": -1.33,
+     "near": 0
     },
     {
-     "word": "chan",
-     "all": -1.89,
-     "slip": -3.48,
-     "sentence": 1.59
+     "word": "yours",
+     "all": -12.3,
+     "slip": -4.3,
+     "sentence": -1.74,
+     "near": 0
+    }
+   ]
+  },
+  {
+   "before": "I will write",
+   "typed": "too",
+   "right": "to",
+   "end": "Left alone",
+   "real": true,
+   "words": [
+    {
+     "word": "to",
+     "all": -5.24,
+     "slip": 0.92,
+     "sentence": 0.09,
+     "near": 0
     },
     {
-     "word": "shan",
-     "all": -3.27,
-     "slip": -3.68,
-     "sentence": 0.4
+     "word": "top",
+     "all": -13.58,
+     "slip": -0.14,
+     "sentence": -7.17,
+     "near": 0
+    },
+    {
+     "word": "took",
+     "all": -14.63,
+     "slip": -0.23,
+     "sentence": -8.14,
+     "near": 0
+    },
+    {
+     "word": "two",
+     "all": -10.55,
+     "slip": -0.76,
+     "sentence": -3.53,
+     "near": 0
+    },
+    {
+     "word": "tool",
+     "all": -15.68,
+     "slip": -1.04,
+     "sentence": -8.38,
+     "near": 0
+    },
+    {
+     "word": "tom",
+     "all": -8.72,
+     "slip": -1.53,
+     "sentence": -0.93,
+     "near": 0
+    },
+    {
+     "word": "yoo",
+     "all": -14.91,
+     "slip": -2.52,
+     "sentence": -6.13,
+     "near": 0
+    },
+    {
+     "word": "goo",
+     "all": -16.11,
+     "slip": -2.53,
+     "sentence": -7.33,
+     "near": 0
+    },
+    {
+     "word": "togo",
+     "all": -17.18,
+     "slip": -1.4,
+     "sentence": -9.53,
+     "near": 0
+    },
+    {
+     "word": "toro",
+     "all": -18.4,
+     "slip": -1.4,
+     "sentence": -10.74,
+     "near": 0
+    },
+    {
+     "word": "toy",
+     "all": -17.0,
+     "slip": -1.94,
+     "sentence": -8.8,
+     "near": 0
+    }
+   ]
+  },
+  {
+   "before": "Please fill in the",
+   "typed": "from",
+   "right": "form",
+   "end": "Left alone",
+   "real": true,
+   "words": [
+    {
+     "word": "form",
+     "all": -4.37,
+     "slip": -0.13,
+     "sentence": 2.02,
+     "near": 0
+    },
+    {
+     "word": "frog",
+     "all": -9.01,
+     "slip": -2.55,
+     "sentence": -0.2,
+     "near": 0
+    },
+    {
+     "word": "rom",
+     "all": -14.19,
+     "slip": -4.14,
+     "sentence": -3.8,
+     "near": 0
+    },
+    {
+     "word": "prom",
+     "all": -12.29,
+     "slip": -4.08,
+     "sentence": -1.96,
+     "near": 0
+    },
+    {
+     "word": "front",
+     "all": -8.61,
+     "slip": -3.45,
+     "sentence": 1.1,
+     "near": 0
+    },
+    {
+     "word": "forms",
+     "all": -12.43,
+     "slip": -3.45,
+     "sentence": -2.72,
+     "near": 0
+    },
+    {
+     "word": "room",
+     "all": -4.71,
+     "slip": -5.52,
+     "sentence": 7.07,
+     "near": 0
+    },
+    {
+     "word": "forum",
+     "all": -11.56,
+     "slip": -3.75,
+     "sentence": -1.56,
+     "near": 0
+    },
+    {
+     "word": "frown",
+     "all": -11.63,
+     "slip": -4.27,
+     "sentence": -1.09,
+     "near": 0
+    },
+    {
+     "word": "groom",
+     "all": -14.07,
+     "slip": -5.73,
+     "sentence": -2.09,
+     "near": 0
+    },
+    {
+     "word": "firm",
+     "all": -13.16,
+     "slip": -5.06,
+     "sentence": -1.85,
+     "near": 0
     }
    ]
   }
@@ -4681,9 +4721,9 @@
     "Left alone": 183
    },
    "Round 2": {
-    "Fixed": 220,
-    "Changed to a wrong word": 19,
-    "Left alone": 129
+    "Fixed": 232,
+    "Changed to a wrong word": 24,
+    "Left alone": 112
    }
   },
   {
@@ -4728,11 +4768,6 @@
     "Fixed": 728,
     "Changed to a wrong word": 80,
     "Left alone": 31
-   },
-   "Round 1": {
-    "Fixed": 573,
-    "Changed to a wrong word": 55,
-    "Left alone": 211
    },
    "Round 2": {
     "Fixed": 381,
@@ -5276,5 +5311,50 @@
     }
    ]
   }
- ]
+ ],
+ "kept": {
+  "rule first": {
+   "misspelled": 839,
+   "fixed": 728,
+   "to a wrong word": 80,
+   "right words": 0,
+   "right words changed": 0
+  },
+  "together": {
+   "misspelled": 839,
+   "fixed": 386,
+   "to a wrong word": 50,
+   "right words": 0,
+   "right words changed": 0
+  }
+ },
+ "proof": {
+  "documents": 257,
+  "ways": {
+   "rule first": {
+    "misspelled": 33,
+    "fixed": 13,
+    "to a wrong word": 10,
+    "right words": 175466,
+    "right words changed": 87
+   },
+   "together": {
+    "misspelled": 33,
+    "fixed": 14,
+    "to a wrong word": 6,
+    "right words": 175466,
+    "right words changed": 56
+   }
+  },
+  "harm": [
+   97,
+   62
+  ],
+  "difference": -35,
+  "range": [
+   -51.0,
+   -21.0
+  ],
+  "passed": true
+ }
 }
