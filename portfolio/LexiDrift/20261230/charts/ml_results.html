@@ -200,13 +200,13 @@ function frame(svg, { x, y, xTicks, yTicks, xName, yName, xText = String, yText 
 const scale = (from, to, start, end) => Object.assign((v) => start + (v - from) / (to - from) * (end - start), { range: [start, end], back: (p) => from + (p - start) / (end - start) * (to - from) });
 
 const [habits, model, careful, always] = D.outcomes, first = sum(D.flows.filter((f) => f.path[1] === "Right word first"), (f) => f.count);
-document.getElementById("intro").textContent = `LexiDrift fixes typing mistakes. Counting your habits fixed ${habits.Fixed} of ${D.mistakes} mistakes in our test. A small model that also reads the sentence fixed ${model.Fixed}. A simple fixer without machine learning fixed ${careful.Fixed}. So these charts do not show that the model is the better choice. They show how it works, and where it fails.`;
+document.getElementById("intro").textContent = `LexiDrift fixes typing mistakes. Counting your habits fixed ${habits.Fixed} of ${D.mistakes} mistakes in our test. A small model that also reads the sentence fixed ${model.Fixed}. A simple fixer without machine learning fixed ${careful.Fixed}. So the simple fixer is ahead for now. On typos of real people the two are about level, and the model makes fewer wrong changes. The charts show how it works, and where it fails.`;
 document.getElementById("scope").innerHTML = `<b>What this does not prove:</b> that it helps real people. Only chart 1 uses real typos. In all others the mistakes are made up. That test has ${number(D.mistakes + D.right_words)} words, but only ${D.sentences} different sentences, typed by six made-up people. Of the words typed right, only ${D.strange_right} could be changed at all, and all of those are the same word. The gate was also changed twice after we had seen results on this test. A fair answer needs new, real sentences. Model of ${D.tested}, English only. <b>Corrected 2026-12-30:</b> the first version of this page left out the simple fixer. <b>Data:</b> <a href="https://github.com/UniversalDependencies/UD_English-EWT">Universal Dependencies English Web Treebank</a> r2.19, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, for chart 1. Made-up typing of this project for the rest.`;
 
 const WAYS = { "simple fixer": "Simple fixer", "with neighbour counts": "+ word counts", "with the model": "+ our model", "the model alone": "Model alone" };
 const typos = (i, way = 0) => D.typos.ways[way].groups[i], allOf = (g) => sum(ENDS, (e) => g[e]);
 card({
-  title: "Real typos: ML does not fix more, but errs less",
+  title: "Real typos: about as many fixed, half the wrong changes",
   text: `${allOf(typos(0))} typos of real people, from ${D.typos.documents} web texts in the English Web Treebank. All ways may change equally few right words, at most ${D.typos.ways[0].right.changed} of ${number(D.typos.ways[0].right.of)}. The simple fixer takes a close and common word. It fixed ${typos(0).Fixed}, and with our model added ${typos(0, 2).Fixed}. The model made fewer wrong changes: ${typos(0, 2)[ENDS[1]]} instead of ${typos(0)[ENDS[1]]}. Half of these typos are another real word, such as “then” for “than”, and hardly any of those is fixed. This is the part for practice, so the settings were chosen on it. A bigger part is kept apart for one final test.`,
   legend: ENDS,
   charts: [1, 2].map((i) => ({ name: ["", "What was typed is not a word", "It is another real word"][i], draw: stacked(D.typos.ways.map((w) => [WAYS[w.name], w.groups[i]]), allOf(typos(i)), 44) })),
@@ -470,7 +470,7 @@ card({
 
 const end = html("section", { className: "card" }, main);
 html("h2", {}, end, "What has no chart");
-html("p", {}, end, "Learning from your corrections (RLHF). It is built, but it has shown no gain yet, so there is nothing to draw.");
+html("p", {}, end, "Learning from your corrections (RLHF). It is built. In the first small tries the score did not go up yet, so there is no chart.");
 html("a", { href: "https://github.com/AlienCraftSoftware/LexiDrift" }, html("p", {}, end), "The code, the model and the made-up data");
 
 const root = document.documentElement, KEY = "lexidrift-charts-theme";
