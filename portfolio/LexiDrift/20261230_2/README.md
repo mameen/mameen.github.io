@@ -19,3 +19,21 @@ python make.py --preview
 | Datasets | [Texts of others](../../../ML/texts/README.md) |
 
 The `then` and `than` example is tested in `crates/lexidrift-model/src/lib.rs`.
+
+## Charts
+
+[charts/ml_round2.embedded.html](charts/ml_round2.embedded.html) is an interactive page with ten charts, the first one comparing round 1 and
+round 2. It is one file that loads nothing, so it opens with a double click. GitHub shows only its code: download it first, or put it on a web page.
+
+| File in `charts` | What it is |
+|---|---|
+| `ml_round2.html` | The page, without numbers. Change words and charts here |
+| `ml_round2.json` | The numbers. Made by `make.py`, never by hand |
+| `ml_round2.embedded.html` | Both together. Made by `make.py` |
+
+```powershell
+python charts/make.py
+```
+
+`--measure` and `--tries` measure again on the practice texts; how is written at the top of `charts/make.py`. The numbers of round 1 come from
+[its own charts](../20261230/charts/ml_results.json). The locked test is never run again: its numbers are those of the one saved run.

@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LexiDrift: round 2 in charts</title>
+<!-- The source of ml_round2.embedded.html. Change this file, then run make.py. Colours: docs/brand/style.md. -->
+<style>
+  :root { --bg: #F7F3EC; --surface: #EFE9DF; --ink: #1E1B18; --accent: #B83B1E; --soft: #F7DDD5; --line: #A79F92; --grid: #DDD5C8;
+    --fixed: #00806A; --wrong: #8B4FB8; --left: #B9B0A2; --whole: #B83B1E; --sentence: #2F6FB0; --slip: #8A6D00; --good: #7CC4B4; --bad: #C9A6E0 }
+  :root[data-theme=dark] { --bg: #141312; --surface: #1E1C1A; --ink: #EFEAE2; --accent: #FF886B; --soft: #3A211B; --line: #6F675D; --grid: #35312D;
+    --fixed: #00A383; --wrong: #A874D6; --left: #5E574F; --whole: #E8674A; --sentence: #4F93D6; --slip: #B08A00; --good: #1F6B5C; --bad: #6B4A8C }
+  * { box-sizing: border-box }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 Verdana, sans-serif }
+  main { max-width: 1040px; margin: 0 auto; padding: 24px 20px 60px; display: grid; gap: 28px }
+  main > * { min-width: 0 }
+  h1 { font-size: 36px; line-height: 1.2; margin: 0; color: var(--accent) }
+  h2 { font-size: 23px; line-height: 1.3; margin: 0; flex: 1 }
+  p { margin: 0; max-width: 78ch }
+  a { color: var(--accent) }
+  header { display: grid; gap: 14px }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 16px }
+  .card { border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; display: grid; gap: 14px }
+  .card > * { min-width: 0 }
+  .scope { border-left: 8px solid var(--accent); background: var(--surface) }
+  .title { display: flex; gap: 16px; align-items: start }
+  button, select, summary { font: inherit; color: var(--ink); cursor: pointer }
+  button, select { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; max-width: 100% }
+  .small { font-size: 14px; padding: 4px 10px; white-space: nowrap }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 15px }
+  .legend[hidden] { display: none }
+  .legend button { display: flex; align-items: center; gap: 8px; text-align: left }
+  .legend button[aria-pressed=false] { opacity: .55; text-decoration: line-through }
+  .legend i { width: 16px; height: 16px; border-radius: 4px; flex: none }
+  svg { display: block; width: 100%; overflow: visible }
+  svg text { font: 14px Verdana, sans-serif; fill: var(--ink) }
+  svg .bold { font-weight: bold }
+  svg .grid { stroke: var(--grid) }
+  svg .axis { stroke: var(--line) }
+  svg .edge { stroke: var(--bg); stroke-width: 2 }
+  .off { display: none }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px }
+  .two h3 { font-size: 16px; margin: 0 0 8px }
+  .numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px }
+  .numbers div { background: var(--surface); border-radius: 10px; padding: 12px 16px; font-size: 15px; line-height: 1.4 }
+  .numbers b { display: block; font-size: 32px; line-height: 1.2 }
+  input[type=range] { width: 100%; accent-color: var(--accent); height: 28px }
+  mark { background: var(--soft); color: inherit; border-radius: 5px; padding: 1px 7px }
+  table { border-collapse: collapse; font-size: 15px; margin-top: 10px }
+  th, td { text-align: left; padding: 6px 18px 6px 0; border-bottom: 1px solid var(--grid) }
+  details > div { overflow-x: auto }
+  #tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--bg); padding: 8px 12px; border-radius: 8px; font-size: 14px; line-height: 1.45; max-width: 300px; white-space: pre-line; z-index: 9 }
+  #tip[hidden] { display: none }
+  @media (max-width: 720px) { .two { grid-template-columns: 1fr } .card { padding: 16px 14px } h1 { font-size: 28px } .numbers { gap: 8px } .numbers div { padding: 10px } .numbers b { font-size: 24px } }
+</style>
+
+<main>
+  <header>
+    <div class="top"><b>LexiDrift</b><button id="theme" class="small">Light / dark</button></div>
+    <h1>Round 2 in charts</h1>
+    <p id="intro"></p>
+    <details>
+      <summary>How to read this page</summary>
+      <p>Point at a chart for exact numbers. Press a name above a chart to hide or show it. Under every chart is a table with the same numbers.
+      This page is one file: it loads nothing and sends nothing.</p>
+    </details>
+  </header>
+  <section class="card scope"><p id="scope"></p></section>
+</main>
+<div id="tip" hidden></div>
+
+<!-- VISUAL_ANALYTICS_EMBEDDED_DATA -->
+<script>
+const D = JSON.parse(document.getElementById("visual-analytics-embedded-data").textContent);
+const ENDS = ["Fixed", "Changed to a wrong word", "Left alone"], GOOD = "Suggested the right word", BAD = "Suggested a wrong word";
+const COLOR = { "Fixed": "var(--fixed)", "Changed to a wrong word": "var(--wrong)", "Left alone": "var(--left)", [GOOD]: "var(--good)", [BAD]: "var(--bad)",
+  "Simple rule": "var(--left)", "Round 1": "var(--sentence)", "Round 2": "var(--whole)", "Round 1 model": "var(--sentence)", "Round 2 model": "var(--whole)",
+  "Practice": "var(--sentence)", "Locked": "var(--whole)", "Right": "var(--fixed)", "Wrong": "var(--wrong)",
+  "Try 1: more text": "var(--sentence)", "Try 2: real slips": "var(--slip)", "Try 3: bigger model": "var(--whole)" };
+const SHORT = { "Another real word": "Real word", "The simple rule": "Simple rule", "Changed to a wrong word": "Wrong word", [GOOD]: "Suggest: right", [BAD]: "Suggest: wrong" };
+const main = document.querySelector("main"), tip = document.getElementById("tip");
+const number = (n) => n.toLocaleString("en-US"), percent = (part, all, digits = 0) => (100 * part / all).toFixed(digits) + "%";
+const sum = (list, get) => list.reduce((all, x) => all + get(x), 0);
+const signed = (n) => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n).toFixed(1);
+const letters = (text) => text.length * 8.6; // a safe width for a text of 14 pixels
+
+function node(name, attributes = {}, parent, text) {
+  const made = document.createElementNS("http://www.w3.org/2000/svg", name);
+  for (const [key, value] of Object.entries(attributes)) made.setAttribute(key, value);
+  if (text !== undefined) made.textContent = text;
+  parent?.append(made);
+  return made;
+}
+function html(name, attributes = {}, parent, text) {
+  const made = Object.assign(document.createElement(name), attributes);
+  if (text !== undefined) made.textContent = text;
+  parent?.append(made);
+  return made;
+}
+function showTip(event, text) {
+  tip.textContent = text;
+  tip.hidden = false;
+  const box = tip.getBoundingClientRect();
+  tip.style.left = Math.max(8, Math.min(event.clientX + 16, innerWidth - box.width - 8)) + "px";
+  tip.style.top = (event.clientY + 20 + box.height > innerHeight ? event.clientY - box.height - 12 : event.clientY + 20) + "px";
+}
+const hideTip = () => { tip.hidden = true; };
+function hint(mark, text) {
+  mark.addEventListener("pointermove", (event) => showTip(event, text));
+  mark.addEventListener("pointerleave", hideTip);
+  return mark;
+}
+
+/** A card with a title, a line of text, a legend, a chart and a table. `draw(svg, width)` returns the height. */
+let count = 0;
+function card({ title, text, legend = [], charts, table, before }) {
+  const box = html("section", { className: "card" }, main), hidden = new Set();
+  const head = html("div", { className: "title" }, box);
+  html("h2", {}, head, `[${++count}] ${title}`);
+  const toggle = html("button", { className: "small", disabled: !legend.length }, head, legend.length ? "Hide legend" : "No legend");
+  html("p", {}, box, text);
+  const names = html("div", { className: "legend", hidden: !legend.length }, box);
+  toggle.onclick = () => { names.hidden = !names.hidden; toggle.textContent = names.hidden ? "Show legend" : "Hide legend"; };
+  const apply = () => box.querySelectorAll("[data-series]").forEach((mark) => mark.classList.toggle("off", hidden.has(mark.dataset.series)));
+  for (const name of legend) {
+    const button = html("button", {}, names);
+    button.setAttribute("aria-pressed", "true");
+    html("i", {}, button).style.background = COLOR[name];
+    button.append(name);
+    button.onclick = () => {
+      hidden.has(name) ? hidden.delete(name) : hidden.add(name);
+      button.setAttribute("aria-pressed", String(!hidden.has(name)));
+      apply();
+    };
+  }
+  before?.(box);
+  const place = charts.length > 1 ? html("div", { className: "two" }, box) : box, redraws = [];
+  for (const { name, about, draw } of charts) {
+    const cell = html("div", {}, place);
+    if (name) html("h3", {}, cell, name);
+    const svg = node("svg", { role: "img", "aria-label": about ?? title }, cell);
+    const redraw = () => {
+      const width = cell.clientWidth;
+      svg.replaceChildren();
+      const height = draw(svg, width);
+      svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      apply();
+    };
+    redraws.push(redraw);
+    let last = 0;
+    new ResizeObserver(() => { if (cell.clientWidth !== last) { last = cell.clientWidth; redraw(); } }).observe(cell);
+  }
+  const details = html("details", {}, box);
+  html("summary", {}, details, "The numbers as a table");
+  const rows = html("table", {}, html("div", {}, details));
+  const fill = () => {
+    rows.replaceChildren();
+    table().forEach((row, i) => { const line = html("tr", {}, rows); row.forEach((cell) => html(i ? "td" : "th", {}, line, cell)); });
+  };
+  fill();
+  return () => { redraws.forEach((redraw) => redraw()); fill(); };
+}
+
+/** Bars that add up. Rows: [name, {part: amount}]. */
+function stacked(rows, most, tall) {
+  return (svg, width) => {
+    const narrow = width < 560, left = narrow ? 0 : Math.max(...rows.map((r) => letters(r[0]))) + 16, step = tall + (narrow ? 46 : 20);
+    rows.forEach(([name, parts], i) => {
+      const y = i * step + (narrow ? 24 : 0), all = sum(ENDS, (end) => parts[end]);
+      node("text", narrow ? { x: 0, y: y - 8 } : { x: left - 16, y: y + tall / 2 + 5, "text-anchor": "end" }, svg, name);
+      let x = left;
+      for (const end of ENDS) {
+        const wide = parts[end] / most * (width - left);
+        if (!parts[end]) continue;
+        const group = hint(node("g", { "data-series": end }, svg), `${name}\n${end}: ${parts[end]} of ${all} (${percent(parts[end], all)})`);
+        node("rect", { x, y, width: wide, height: tall, fill: COLOR[end], class: "edge" }, group);
+        if (wide > letters(String(parts[end])) + 6)
+          node("text", { x: x + wide / 2, y: y + tall / 2 + 5, "text-anchor": "middle", class: "bold", style: end === "Left alone" ? "" : "fill: var(--bg)" }, group, parts[end]);
+        x += wide;
+      }
+    });
+    return rows.length * step;
+  };
+}
+
+function frame(svg, { x, y, xTicks, yTicks, xName, yName, xText = String, yText = String }) {
+  const [left, right] = x.range, [bottom, top] = y.range;
+  for (const t of yTicks) {
+    node("line", { x1: left, x2: right, y1: y(t), y2: y(t), class: "grid" }, svg);
+    node("text", { x: left - 8, y: y(t) + 5, "text-anchor": "end" }, svg, yText(t));
+  }
+  for (const t of xTicks) {
+    node("line", { x1: x(t), x2: x(t), y1: top, y2: bottom, class: "grid" }, svg);
+    node("text", { x: x(t), y: bottom + 22, "text-anchor": "middle" }, svg, xText(t));
+  }
+  node("line", { x1: left, x2: right, y1: bottom, y2: bottom, class: "axis" }, svg);
+  node("text", { x: (left + right) / 2, y: bottom + 46, "text-anchor": "middle" }, svg, xName);
+  node("text", { x: 0, y: top - 14 }, svg, yName);
+}
+const scale = (from, to, start, end) => Object.assign((v) => start + (v - from) / (to - from) * (end - start), { range: [start, end], back: (p) => from + (p - start) / (end - start) * (to - from) });
+
+const RIGHT = D.locked.ways[1].right, gain = D.gains.map((g) => g.all), at = (l) => D.limits.find((x) => x.limit === l), now = at(D.suggest), all = (l) => l.right + l.other + l.needless;
+const share = (g) => 100 * g.Fixed / sum(ENDS, (e) => g[e]), range = (r) => `${signed(r[0])} to ${signed(r[1])}`;
+const [simple, ours, alone] = D.locked.ways, both = (w) => Object.fromEntries(ENDS.map((e) => [e, w.groups[0][e] + w.groups[1][e]]));
+document.getElementById("intro").textContent = `In round 1 our small model was about level with a simple rule that needs no machine learning. In round 2 it got more text, slips of real people, and a bigger base. Then it took one locked test. There it fixed ${both(ours).Fixed} of ${gain[1].of} typos, the simple rule ${both(simple).Fixed}: no clear gain. But it catches some real words in the wrong place, which the rule never does. So the app now fixes misspelled words with the simple rule, and lets the model suggest.`;
+document.getElementById("scope").innerHTML = `<b>How to trust this page:</b> charts marked “locked” come from ${D.locked.documents} texts that were used once, after training. Charts marked “practice” come from texts we could look at as often as we liked, and from which we chose the best model. Some slips to learn from also came from them. So practice numbers are a bit too good. English only. The writers are not people with dyslexia in particular. <b>Data:</b> typos from the <a href="https://github.com/UniversalDependencies/UD_English-EWT">Universal Dependencies English Web Treebank</a> r2.19, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Training sentences from <a href="https://tatoeba.org">Tatoeba</a>, <a href="https://creativecommons.org/licenses/by/2.0/fr/">CC BY 2.0 FR</a>. <a href="../../20261230/charts/ml_results.embedded.html">The charts of round 1</a>`;
+
+const SIDES = ["Simple rule", "Round 1", "Round 2"], [madeUp, , realWords, keptOut] = D.rounds;
+card({
+  title: "Round 1 and round 2, side by side",
+  text: `How many mistakes were fixed, of 100. The model of round 2 fixes more in our made-up test (${madeUp["Round 2"].Fixed} instead of ${madeUp["Round 1"].Fixed}), and more real words in the wrong place (${realWords["Round 2"].Fixed} instead of ${realWords["Round 1"].Fixed}). It got worse on words that we kept out of the training of round 2: ${keptOut["Round 2"].Fixed} instead of ${keptOut["Round 1"].Fixed}. Practice texts, except the made-up test.`,
+  legend: SIDES,
+  charts: [{
+    draw(svg, width) {
+      const narrow = width < 640, left = narrow ? 10 : Math.max(...D.rounds.map((r) => letters(r.name))) + 8, x = scale(0, 100, left, width - 20), step = narrow ? 74 : 62, bottom = 10 + D.rounds.length * step;
+      for (const t of [0, 25, 50, 75, 100]) {
+        node("line", { x1: x(t), x2: x(t), y1: 0, y2: bottom, class: "grid" }, svg);
+        node("text", { x: x(t), y: bottom + 20, "text-anchor": "middle" }, svg, t + "%");
+      }
+      D.rounds.forEach((r, i) => {
+        const y = 10 + i * step + (narrow ? 50 : step / 2), a = x(share(r["Round 1"])), b = x(share(r["Round 2"])), way = Math.sign(b - a);
+        node("text", narrow ? { x: left, y: y - 28 } : { x: left - 20, y: y + 5, "text-anchor": "end" }, svg, r.name);
+        if (Math.abs(b - a) > 24) {
+          node("line", { x1: a, x2: b - way * 16, y1: y, y2: y, stroke: "var(--ink)", "stroke-width": 2 }, svg);
+          node("path", { d: `M${b - way * 10},${y}l${-way * 9},-6v12Z`, fill: "var(--ink)" }, svg);
+        }
+        for (const side of SIDES) {
+          const total = sum(ENDS, (e) => r[side][e]), group = hint(node("g", { "data-series": side }, svg), `${r.name}\n${side}: ${r[side].Fixed} of ${total} fixed (${share(r[side]).toFixed(0)}%)\n${r[side][ENDS[1]]} became a wrong word`);
+          const cx = x(share(r[side]));
+          if (side === "Simple rule") node("rect", { x: cx - 3, y: y - 17, width: 6, height: 34, rx: 2, fill: "var(--line)" }, group);
+          else node("circle", { cx, cy: y, r: 9, fill: COLOR[side], stroke: "var(--bg)", "stroke-width": 2 }, group);
+        }
+      });
+      return bottom + 28;
+    },
+  }],
+  table: () => [["Mistakes", "Way", ...ENDS, "Share fixed"], ...D.rounds.flatMap((r) => SIDES.map((s) => [r.name, s, ...ENDS.map((e) => r[s][e]), share(r[s]).toFixed(0) + "%"]))],
+  before: (box) => html("p", {}, box, "The upright bar is the simple rule. In the made-up test each way worked alone, and the rule there is a simpler one. In the others the model works together with the rule."),
+});
+
+card({
+  title: "The locked test: ahead on real words only",
+  text: `${gain[1].of} typos of real people, used once. On misspelled words the simple rule fixed ${simple.groups[0].Fixed}, with our model ${ours.groups[0].Fixed}. On real words in the wrong place, such as “then” for “than”, the rule fixed none, with our model ${ours.groups[1].Fixed}. Fewer mistakes became a wrong word: ${both(ours)[ENDS[1]]} instead of ${both(simple)[ENDS[1]]}. Right words changed: ${simple.right.changed} by the rule, ${ours.right.changed} with our model, of ${number(RIGHT.of)}.`,
+  legend: ENDS,
+  charts: [0, 1].map((i) => ({ name: ["What was typed is not a word", "It is another real word"][i], draw: stacked(D.locked.ways.map((w) => [w.name, w.groups[i]]), simple.groups[i].of, 44) })),
+  table: () => [["Mistakes", "Way", ...ENDS, "Right words changed"], ...[0, 1].flatMap((i) => D.locked.ways.map((w) => [["Not a word", "Another real word"][i], w.name, ...ENDS.map((e) => w.groups[i][e]), `${w.right.changed} of ${number(w.right.of)}`]))],
+});
+
+const GAINS = [["All typos", (g) => ({ more: g.all["more in 100"], range: g.all.range })], ["Not a word", (g) => g.groups[0]], ["Another real word", (g) => g.groups[1]]];
+card({
+  title: "Practice promised more than the locked test kept",
+  text: `How many more of 100 typos were fixed with our model than with the simple rule alone. The dot is the result, the line is the range that chance allows (95%). A line that crosses zero shows no clear gain. On all typos practice said ${signed(gain[0]["more in 100"])}, the locked test ${signed(gain[1]["more in 100"])}. Our goal was +15.`,
+  legend: ["Practice", "Locked"],
+  charts: [{
+    draw(svg, width) {
+      const narrow = width < 640, left = narrow ? 10 : 170, x = scale(-10, 20, left, width - 62), step = narrow ? 92 : 78, top = 30, bottom = top + GAINS.length * step;
+      for (const t of [-10, -5, 0, 5, 10, 15, 20]) {
+        node("line", { x1: x(t), x2: x(t), y1: top - 6, y2: bottom, class: "grid" }, svg);
+        node("text", { x: x(t), y: bottom + 20, "text-anchor": "middle" }, svg, t > 0 ? "+" + t : t < 0 ? "−" + -t : "0");
+      }
+      node("line", { x1: x(0), x2: x(0), y1: top - 6, y2: bottom, stroke: "var(--ink)", "stroke-width": 1.5 }, svg);
+      node("text", { x: x(0), y: 14, "text-anchor": "middle" }, svg, narrow ? "Same" : "Same as the rule");
+      node("line", { x1: x(15), x2: x(15), y1: top - 6, y2: bottom, stroke: "var(--ink)", "stroke-dasharray": "5 5", "stroke-width": 1.5 }, svg);
+      node("text", { x: x(15), y: 14, "text-anchor": "middle" }, svg, "Our goal");
+      GAINS.forEach(([name, get], i) => {
+        const y = top + i * step + (narrow ? 22 : 0);
+        node("text", narrow ? { x: left, y: y - 4 } : { x: left - 16, y: y + step / 2 + 5, "text-anchor": "end" }, svg, name);
+        D.gains.forEach((part, k) => {
+          const v = get(part), cy = y + (k ? 51 : 26) - (narrow ? 6 : 0), group = hint(node("g", { "data-series": part.part }, svg), `${name}, ${part.part.toLowerCase()} texts\n${signed(v.more)} in 100\nRange: ${range(v.range)}`);
+          node("rect", { x: x(v.range[0]) - 10, y: cy - 12, width: x(v.range[1]) - x(v.range[0]) + 20, height: 24, fill: "transparent" }, group);
+          node("line", { x1: x(v.range[0]), x2: x(v.range[1]), y1: cy, y2: cy, stroke: COLOR[part.part], "stroke-width": 4, "stroke-linecap": "round", opacity: .55 }, group);
+          node("circle", { cx: x(v.more), cy, r: 7, fill: COLOR[part.part], stroke: "var(--bg)", "stroke-width": 2 }, group);
+          node("text", { x: x(v.range[1]) + 10, y: cy + 5, class: "bold", style: "paint-order: stroke; stroke: var(--bg); stroke-width: 4px" }, group, signed(v.more));
+        });
+      });
+      return bottom + 28;
+    },
+  }],
+  table: () => [["Typos", "Texts", "More fixed, of 100", "Range (95%)"], ...GAINS.flatMap(([n, get]) => D.gains.map((g) => [n, g.part, signed(get(g).more), range(get(g).range)]))],
+});
+
+const TRY = D.tries.map((t) => t.name), best = D.tries.map((t) => Math.max(...t.saves.map((s) => s.fixed)));
+card({
+  title: "Three trainings, and every save on the way (practice)",
+  text: `Each dot is one saved model, tested together with the simple rule on the ${D.simple.of} practice typos. The dashed line is the rule alone: ${D.simple.fixed}. The best saves reached ${best.join(", ")}. Trying ${sum(D.tries, (t) => t.saves.length)} saves and keeping the best one also picks some luck. That is why the locked test exists. The outlined dot is the model in the app.`,
+  legend: TRY,
+  charts: [{
+    draw(svg, width) {
+      const most = Math.max(...D.tries.flatMap((t) => t.saves.map((s) => s.step))), x = scale(0, most, 52, width - 20), y = scale(80, 115, 320, 30);
+      frame(svg, { x, y, xTicks: width < 560 ? [0, 20000, 40000] : [0, 10000, 20000, 30000, 40000], yTicks: [80, 90, 100, 110], xName: "Training steps", yName: "Typos fixed (the scale starts at 80)", xText: number });
+      node("line", { x1: x(0), x2: x(most), y1: y(D.simple.fixed), y2: y(D.simple.fixed), stroke: "var(--ink)", "stroke-dasharray": "5 5" }, svg);
+      node("text", { x: x(most), y: y(D.simple.fixed) + 18, "text-anchor": "end" }, svg, "Simple rule alone");
+      for (const t of D.tries) {
+        const group = node("g", { "data-series": t.name }, svg);
+        node("path", { d: "M" + t.saves.map((s) => `${x(s.step)},${y(s.fixed)}`).join("L"), fill: "none", stroke: COLOR[t.name], "stroke-width": 2.5, "stroke-linejoin": "round" }, group);
+        for (const s of t.saves) {
+          const inApp = t === D.tries[2] && s.step === 8000;
+          hint(node("circle", { cx: x(s.step), cy: y(s.fixed), r: inApp ? 9 : 5, fill: COLOR[t.name], stroke: inApp ? "var(--ink)" : "var(--bg)", "stroke-width": inApp ? 3 : 2 }, group),
+            `${t.name}, ${number(s.step)} steps${inApp ? " (in the app)" : ""}\nFixed: ${s.fixed} of ${s.of}\nOf these, real words: ${s["real words"]}\nWrong word: ${s.wrong}\nRight words changed: ${s.spoiled}`);
+        }
+      }
+      return y(80) + 54;
+    },
+  }],
+  table: () => [["Training", "Steps", "Fixed", "Of these, real words", "Wrong word", "Right words changed"], ...D.tries.flatMap((t) => t.saves.map((s) => [t.name, number(s.step), `${s.fixed} of ${s.of}`, s["real words"], s.wrong, s.spoiled]))],
+});
+
+const count2 = (...path) => sum(D.flows.filter((f) => path.every((p) => f.path.includes(p))), (f) => f.count), ALLTYPOS = sum(D.flows, (f) => f.count);
+card({
+  title: "Who does the work in the app (practice)",
+  text: `The way of every practice typo with ML on, for someone the app does not know yet. The simple rule answers first, and only for misspelled words. The model is asked about the rest. Real words are never changed: they get a suggestion, or are left alone. The rule fixed ${count2("The simple rule", "Fixed")} of ${ALLTYPOS}, the model ${count2("ML", "Fixed")} more, and suggested the right word for ${count2(GOOD)}.`,
+  legend: ["Fixed", GOOD, BAD, "Changed to a wrong word", "Left alone"],
+  charts: [{
+    draw(svg, width) {
+      const narrow = width < 640, high = 380, gap = 16, thick = 14, top = 34;
+      const columns = [["Not a word", "Another real word"], ["The simple rule", "ML", "Nobody"], ["Fixed", GOOD, BAD, "Changed to a wrong word", "Left alone"]];
+      const unit = (high - 4 * gap) / ALLTYPOS, xs = [0, (width - thick) * (narrow ? .5 : .46), width - thick], at = {};
+      (narrow ? ["Typed", "Answer", "Result"] : ["What was typed", "Who answered", "What happened"]).forEach((name, c) =>
+        node("text", { x: c === 2 ? width : c ? xs[c] + thick / 2 : 0, y: 14, "text-anchor": ["start", "middle", "end"][c], class: "bold", style: narrow ? "font-size: 11px" : "" }, svg, name));
+      const ribbons = node("g", {}, svg);
+      columns.forEach((names, c) => {
+        let y = top;
+        for (const name of names) {
+          const all = sum(D.flows.filter((f) => f.path[c] === name), (f) => f.count), tall = all * unit;
+          at[c + name] = { y, out: y, in: y };
+          hint(node("rect", { x: xs[c], y, width: thick, height: tall, fill: "var(--ink)", rx: 2 }, svg), `${name}: ${all} of ${ALLTYPOS}`);
+          const label = node("text", { x: c === 2 ? xs[c] - 8 : xs[c] + thick + 8, y: y + tall / 2 + 5, "text-anchor": c === 2 ? "end" : "start", style: `paint-order: stroke; stroke: var(--bg); stroke-width: 5px;${narrow ? "font-size: 11px" : ""}` }, svg);
+          label.textContent = `${narrow ? SHORT[name] ?? name : name}: ${all}`;
+          y += tall + gap;
+        }
+      });
+      const order = (f, c) => columns[c].indexOf(f.path[c]);
+      const flows = [...D.flows].sort((a, b) => order(a, 0) - order(b, 0) || order(a, 1) - order(b, 1) || order(a, 2) - order(b, 2));
+      for (const c of [0, 1]) {
+        const mine = c ? [...flows].sort((a, b) => order(a, 1) - order(b, 1) || order(a, 2) - order(b, 2) || order(a, 0) - order(b, 0)) : flows;
+        const starts = new Map(), ends = new Map();
+        for (const f of mine) { starts.set(f, at[c + f.path[c]].out); at[c + f.path[c]].out += f.count * unit; }
+        const into = c ? [...mine].sort((a, b) => order(a, 2) - order(b, 2) || order(a, 1) - order(b, 1)) : [...mine].sort((a, b) => order(a, 1) - order(b, 1) || order(a, 2) - order(b, 2) || order(a, 0) - order(b, 0));
+        for (const f of into) { ends.set(f, at[c + 1 + f.path[c + 1]].in); at[c + 1 + f.path[c + 1]].in += f.count * unit; }
+        for (const f of mine) {
+          const x0 = xs[c] + thick, x1 = xs[c + 1], m = (x0 + x1) / 2, h = f.count * unit, a = starts.get(f), b = ends.get(f);
+          hint(node("path", { d: `M${x0},${a}C${m},${a} ${m},${b} ${x1},${b}V${b + h}C${m},${b + h} ${m},${a + h} ${x0},${a + h}Z`, fill: COLOR[f.path[2]], "fill-opacity": .62, "data-series": f.path[2] }, ribbons),
+            `${f.path.join(" → ")}\n${f.count} of ${ALLTYPOS} typos`);
+        }
+      }
+      return top + high + 4;
+    },
+  }],
+  table: () => [["What was typed", "Who answered", "What happened", "Typos"], ...D.flows.map((f) => [...f.path, f.count])],
+  before: (box) => html("p", {}, box, "“Left alone” means by these two. The app may still show a spelling suggestion there. Habits come before all of this, and are not in this test."),
+});
+
+const [strange, real] = D.roc, auc = (r, name) => r.series.find((s) => s.name === name).auc.toFixed(2);
+card({
+  title: "Did the model itself get better? Yes, on real words (practice)",
+  text: `Can the score tell a mistake from a right word? Up is mistakes caught. Right is right words wrongly suspected. A curve close to the top left corner is good, the dashed line is guessing. This is called a ROC curve. AUC is the area under it: 0.5 is guessing, 1 is perfect. For real words in the wrong place it went from ${auc(real, "Round 1 model")} to ${auc(real, "Round 2 model")}. Right words are ${Math.round(real.right / real.mistakes)} times as common as these mistakes, so even a good curve gives many false alarms.`,
+  legend: ["Round 1 model", "Round 2 model"],
+  charts: D.roc.map((r) => ({
+    name: `${r.name}: ${r.mistakes} mistakes, ${number(r.right)} right words`, about: `ROC curves, ${r.name}`,
+    draw(svg, width) {
+      const x = scale(0, 1, 52, width - 12), high = Math.min(width - 64, 400), y = scale(0, 1, 30 + high, 30), ticks = [0, .25, .5, .75, 1], shown = (v) => Math.round(100 * v) + "%";
+      frame(svg, { x, y, xTicks: ticks, yTicks: ticks, xName: "Right words suspected", yName: "Mistakes caught", xText: shown, yText: shown });
+      node("line", { x1: x(0), y1: y(0), x2: x(1), y2: y(1), class: "axis", "stroke-dasharray": "6 6" }, svg);
+      r.series.toReversed().forEach((s) =>
+        node("path", { d: "M" + s.points.map(([f, c]) => `${x(f / r.right).toFixed(1)},${y(c / r.mistakes).toFixed(1)}`).join("L"), fill: "none", stroke: COLOR[s.name], "stroke-width": 2.5, "stroke-linejoin": "round", "data-series": s.name }, svg));
+      r.series.forEach((s, i) => {
+        const group = node("g", { "data-series": s.name }, svg), top = y(0) - 58 + i * 26;
+        node("rect", { x: x(1) - 214, y: top, width: 14, height: 14, rx: 3, fill: COLOR[s.name] }, group);
+        node("text", { x: x(1) - 192, y: top + 12 }, group, `${s.name}: AUC ${s.auc.toFixed(2)}`);
+      });
+      const cross = node("line", { y1: y(1), y2: y(0), class: "axis", visibility: "hidden" }, svg);
+      const area = node("rect", { x: x(0), y: y(1), width: x(1) - x(0), height: y(0) - y(1), fill: "transparent" }, svg);
+      area.addEventListener("pointermove", (event) => {
+        const box = svg.getBoundingClientRect(), share = Math.max(0, Math.min(1, x.back((event.clientX - box.left) * width / box.width)));
+        const caught = (s) => {
+          const after = s.points.findIndex(([f]) => f / r.right > share);
+          if (after < 1) return s.points.at(-1)[1];
+          const [a, b] = [s.points[after - 1], s.points[after]];
+          return a[1] + (b[1] - a[1]) * (share * r.right - a[0]) / (b[0] - a[0]);
+        };
+        cross.setAttribute("x1", x(share)); cross.setAttribute("x2", x(share)); cross.setAttribute("visibility", "visible");
+        showTip(event, `${(100 * share).toFixed(1)}% of right words suspected\n` + r.series.map((s) => `${s.name}: ${percent(caught(s), r.mistakes)} of mistakes caught`).join("\n"));
+      });
+      area.addEventListener("pointerleave", () => { hideTip(); cross.setAttribute("visibility", "hidden"); });
+      return y(0) + 54;
+    },
+  })),
+  table: () => [["Words", "Score", "AUC", "Range (95%)"], ...D.roc.flatMap((r) => r.series.map((s) => [r.name, s.name, s.auc.toFixed(3), `${s.low.toFixed(2)} to ${s.high.toFixed(2)}`]))],
+  before: (box) => html("p", {}, box, `The model alone, without the simple rule. The first chart has only ${strange.right} right words, so its curves are rough.`),
+});
+
+let limit = D.suggest, slider, readout;
+const TOP = 150, shownLimits = D.limits;
+const showGate = card({
+  title: "Speak up, or stay quiet? (practice)",
+  text: `The model suggests another word for a real one only when that word is better by this much. Move the slider: a lower limit finds more mistakes, and bothers you more often. The dashed line is the limit in the app: ${now.right} of ${all(now)} suggestions were right, in ${number(D.words)} real words. Bars over 150 are cut off.`,
+  legend: ["Right", "Wrong"],
+  before(box) {
+    readout = html("div", { className: "numbers" }, box);
+    readout.setAttribute("aria-live", "polite");
+    const row = html("label", {}, box, "Limit"), home = shownLimits.findIndex((l) => l.limit === D.suggest);
+    slider = html("input", { type: "range", min: 0, max: shownLimits.length - 1, step: 1, value: home }, row);
+    const back = html("button", { className: "small" }, html("div", {}, box), "Back to the limit in the app");
+    slider.oninput = () => { limit = shownLimits[slider.value].limit; showGate(); numbers(); };
+    back.onclick = () => { slider.value = home; slider.oninput(); };
+  },
+  charts: [{
+    draw(svg, width) {
+      const x = scale(2, 10, 52, width - 12), y = scale(0, TOP, 300, 30), here = at(limit), wide = Math.max(2, (x(10) - x(2)) / 81 - 1), clip = "clip" + Math.round(width);
+      frame(svg, { x, y, xTicks: [2, 4, 6, 8, 10], yTicks: [0, 50, 100, 150], xName: "Limit", yName: "Suggestions" });
+      node("rect", { x: x(2), y: y(TOP), width: x(10) - x(2), height: y(0) - y(TOP) }, node("clipPath", { id: clip }, svg));
+      const plot = node("g", { "clip-path": `url(#${clip})` }, svg);
+      for (const l of shownLimits.filter((l) => l.limit !== D.suggest || limit === D.suggest)) {
+        const on = l === here ? 1 : .5;
+        node("rect", { x: x(l.limit) - wide / 2, y: y(l.right), width: wide, height: y(0) - y(l.right), fill: COLOR.Right, opacity: on, "data-series": "Right" }, plot);
+        node("rect", { x: x(l.limit) - wide / 2, y: y(all(l)), width: wide, height: y(l.right) - y(all(l)), fill: COLOR["Wrong"], opacity: on, "data-series": "Wrong" }, plot);
+      }
+      node("line", { x1: x(D.suggest), x2: x(D.suggest), y1: y(TOP), y2: y(0), stroke: "var(--ink)", "stroke-dasharray": "5 5" }, svg);
+      node("path", { d: `M${x(limit)},${y(0) + 1}l-7,10h14Z`, fill: "var(--accent)" }, svg);
+      const area = node("rect", { x: x(2), y: y(TOP), width: x(10) - x(2), height: y(0) - y(TOP), fill: "transparent" }, svg);
+      area.addEventListener("pointermove", (event) => {
+        const box = svg.getBoundingClientRect(), v = x.back((event.clientX - box.left) * width / box.width);
+        const l = shownLimits.reduce((b, one) => Math.abs(one.limit - v) < Math.abs(b.limit - v) ? one : b);
+        showTip(event, `Limit ${l.limit}\n${all(l)} suggestions\nRight: ${l.right}\nA mistake, but another word was meant: ${l.other}\nThe word was fine: ${l.needless}`);
+      });
+      area.addEventListener("pointerleave", hideTip);
+      return y(0) + 54;
+    },
+  }],
+  table: () => [["Limit", "Suggestions", "Right", "A mistake, but another word was meant", "The word was fine"], ...shownLimits.filter((l) => l.limit === D.suggest || Number.isInteger(l.limit)).map((l) => [l.limit === D.suggest ? `${l.limit} (in the app)` : l.limit, all(l), l.right, l.other, l.needless])],
+});
+function numbers() {
+  const l = at(limit);
+  readout.replaceChildren();
+  for (const [value, name] of [[all(l) ? percent(l.right, all(l)) : "–", `of suggestions right (${l.right} of ${all(l)})`], [percent(l.right, D.real_mistakes), `of ${D.real_mistakes} mixed-up words found`], [all(l) ? number(Math.round(D.words / all(l) / 100) * 100) : "–", "words between two suggestions, about"]]) {
+    const cell = html("div", {}, readout);
+    html("b", {}, cell, value);
+    cell.append(name);
+  }
+  slider.setAttribute("aria-valuetext", `Limit ${limit}`);
+}
+numbers();
+
+const unseen = D.locked.ways.map((w) => [w.name, w.groups[2]]);
+card({
+  title: "The weak spot: words it never trained on (locked)",
+  text: `We kept some words out of all training sentences, and put slips of real people into them. The simple rule fixed ${unseen[0][1].Fixed} of ${number(unseen[0][1].of)}, with our model only ${unseen[1][1].Fixed}. The rule only needs a list of words. The model must have met a word to trust it. This is one more reason why the rule comes first in the app.`,
+  legend: ENDS,
+  charts: [{ draw: stacked(unseen, unseen[0][1].of, 44) }],
+  table: () => [["Way", ...ENDS], ...unseen.map(([n, g]) => [n, ...ENDS.map((e) => g[e])])],
+});
+
+let chosen = 0, choice, line;
+const PARTS = { "Whole score": "all", "Sentence only": "sentence", "Slip only": "slip" };
+const showWords = card({
+  title: "Look inside one decision (made-up typing)",
+  text: `Real answers of the round 2 model on our own test sentences. Every bar is one word it could choose. Right of the line: better than what was typed. The dashed line is how much better a word must be. The examples are spread evenly over the results, not picked by hand.`,
+  before(box) {
+    choice = html("select", { ariaLabel: "Example" }, box);
+    for (const end of [GOOD, BAD, ...ENDS]) {
+      if (!D.examples.some((e) => e.end === end)) continue;
+      const group = html("optgroup", { label: end }, choice);
+      D.examples.forEach((e, i) => { if (e.end === end) html("option", { value: i }, group, e.typed === e.right ? `${e.typed} (was right)` : `${e.typed} (meant: ${e.right})`); });
+    }
+    choice.value = chosen = D.examples.findIndex((e) => e.end === GOOD);
+    line = html("p", {}, box);
+    choice.onchange = () => { chosen = Number(choice.value); showWords(); sentence(); };
+  },
+  charts: [{
+    draw(svg, width) {
+      const e = D.examples[chosen], words = e.words.slice(1).sort((a, b) => b.all - a.all), step = 30;
+      const low = Math.min(-2, ...words.map((w) => w.all)), high = Math.max(3, ...words.map((w) => w.all));
+      const left = Math.max(...words.map((w) => letters(w.word + " (meant)"))) + 12, x = scale(low, high, left + 48, width - 52), bottom = 26 + words.length * step;
+      words.forEach((w, i) => {
+        const y = 26 + i * step, from = Math.min(x(0), x(w.all)), right = w.word === e.right;
+        node("text", { x: left, y: y + 15, "text-anchor": "end", class: right ? "bold" : "" }, svg, w.word + (right ? " (meant)" : ""));
+        const group = hint(node("g", {}, svg), `${w.word}: ${signed(w.all)}\nFrom the sentence: ${signed(w.sentence)}\nFrom the slip: ${signed(w.slip)}`);
+        node("rect", { x: 0, y: y - 4, width, height: step, fill: "transparent" }, group);
+        node("rect", { x: from, y, width: Math.max(1, Math.abs(x(w.all) - x(0))), height: 20, rx: 3, fill: right ? "var(--fixed)" : "var(--left)" }, group);
+        node("text", { x: x(w.all) + (w.all < 0 ? -6 : 6), y: y + 15, "text-anchor": w.all < 0 ? "end" : "start" }, group, signed(w.all));
+      });
+      node("line", { x1: x(0), x2: x(0), y1: 20, y2: bottom, stroke: "var(--ink)" }, svg);
+      node("text", { x: x(0) - 6, y: 12, "text-anchor": "end" }, svg, e.typed);
+      const gate = e.real ? D.suggest : D.gate;
+      if (gate < high) {
+        node("line", { x1: x(gate), x2: x(gate), y1: 20, y2: bottom, stroke: "var(--accent)", "stroke-dasharray": "5 5" }, svg);
+        node("text", { x: x(gate) + 6, y: 12 }, svg, e.real ? "suggest" : "change");
+      }
+      return bottom + 4;
+    },
+  }],
+  table: () => [["Word", "Whole score", "Sentence only", "Slip only"], ...D.examples[chosen].words.map((w) => [w.word, ...Object.values(PARTS).map((k) => signed(w[k]))])],
+});
+function sentence() {
+  const e = D.examples[chosen], best = e.words.slice(1).reduce((a, b) => a.all >= b.all ? a : b);
+  line.replaceChildren(e.before ? e.before + " " : "");
+  html("mark", {}, line, e.typed);
+  const result = { "Fixed": `Changed to “${best.word}”. That is right.`, "Changed to a wrong word": `Changed to “${best.word}”, but “${e.right}” was meant.`,
+    [GOOD]: `Suggested “${best.word}”. That is right.`, [BAD]: e.typed === e.right ? `Suggested “${best.word}”, but “${e.typed}” was right.` : `Suggested “${best.word}”, but “${e.right}” was meant.`,
+    "Left alone": `Left alone: no word is better by ${(e.real ? D.suggest : D.gate).toFixed(2)} or more.` }[e.end];
+  line.append(" ", html("br"), result);
+}
+sentence();
+
+const T = D.times, TIMES = T["Round 1"].map((t, i) => [t, T["Round 2"][i]]);
+card({
+  title: "Bigger, slower, and still quick enough",
+  text: `The model file grew from 8.8 to 22.4 MB, and one word takes ${TIMES[0][1].middle} ms instead of ${TIMES[0][0].middle}. The dot is the middle time, the bar goes to the slowest. The keyboard waits ${D.waits} ms at most, then you just keep typing. One computer, an AMD Ryzen 9 7900X, one thread, no graphics card. A slower one was not tried.`,
+  legend: ["Round 1", "Round 2"],
+  charts: [{
+    draw(svg, width) {
+      const rows = TIMES.filter(([t]) => !t.name.startsWith("Loading")), narrow = width < 760, left = narrow ? 10 : Math.max(...rows.map(([t]) => letters(t.name))) + 8, x = scale(0, 45, left, width - 16), step = narrow ? 86 : 66, top = 34, bottom = top + rows.length * step;
+      for (const t of [0, 10, 20, 30, 40]) {
+        node("line", { x1: x(t), x2: x(t), y1: top - 8, y2: bottom, class: "grid" }, svg);
+        node("text", { x: x(t), y: bottom + 20, "text-anchor": "middle" }, svg, t + " ms");
+      }
+      node("line", { x1: x(D.waits), x2: x(D.waits), y1: top - 8, y2: bottom, stroke: "var(--ink)", "stroke-dasharray": "5 5", "stroke-width": 1.5 }, svg);
+      node("text", { x: x(D.waits) + 8, y: 14, "text-anchor": "end" }, svg, "The keyboard stops waiting");
+      rows.forEach((pair, i) => {
+        const y = top + i * step + (narrow ? 20 : 0);
+        node("text", narrow ? { x: left, y: y - 2, style: "font-size: 12px" } : { x: left - 16, y: y + step / 2 + 5, "text-anchor": "end" }, svg, pair[0].name);
+        pair.forEach((t, k) => {
+          const name = ["Round 1", "Round 2"][k], cy = y + (k ? 44 : 20), group = hint(node("g", { "data-series": name }, svg), `${t.name}, ${name.toLowerCase()}\nMiddle: ${t.middle} ms\n95 of 100 within: ${t.most} ms\nSlowest: ${t.slowest} ms`);
+          node("rect", { x: x(0), y: cy - 12, width: x(45) - x(0), height: 24, fill: "transparent" }, group);
+          node("line", { x1: x(t.middle), x2: x(t.slowest), y1: cy, y2: cy, stroke: COLOR[name], "stroke-width": 5, "stroke-linecap": "round", opacity: .45 }, group);
+          node("circle", { cx: x(t.middle), cy, r: 7, fill: COLOR[name], stroke: "var(--bg)", "stroke-width": 2 }, group);
+          node("text", { x: x(t.slowest) + 12, y: cy + 5, class: "bold" }, group, `${t.middle} ms`);
+        });
+      });
+      return bottom + 30;
+    },
+  }],
+  table: () => [["Part", "Round", "Middle", "95 of 100 within", "Slowest"], ...TIMES.flatMap((p) => p.map((t, k) => [t.name, k + 1, ...[t.middle, t.most, t.slowest].map((v) => v + " ms")]))],
+});
+
+const end = html("section", { className: "card" }, main);
+html("h2", {}, end, "What this does not show");
+html("p", {}, end, "Whether a suggestion helps or bothers while you type: nobody has tested that yet. Whether it fits you better with use: that is not measured either. The locked test has now been seen, so the next fair test needs new texts.");
+html("a", { href: "https://github.com/AlienTechSoftware/LexiDrift" }, html("p", {}, end), "The code, the model, the rules of the test and the saved runs");
+
+const root = document.documentElement, KEY = "lexidrift-charts-theme";
+let kept = null;
+try { kept = localStorage.getItem(KEY); } catch { /* some browsers do not allow it for local files */ }
+root.dataset.theme = kept ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+document.getElementById("theme").onclick = () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  try { localStorage.setItem(KEY, root.dataset.theme); } catch { /* the same */ }
+};
+</script>
+</html>
