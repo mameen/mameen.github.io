@@ -17,6 +17,8 @@ python make.py --preview
 | Suggestions | [The gate](../../systems/model.md#5-the-gate) |
 | The simple rule | [Common typos](../../systems/correction.md#common-typos) |
 | Size and times | [The model](../../systems/model.md), [Benchmarks](../../systems/benchmarks.md) |
+| 100, 99 and 107 of 260 | The best save of each try, after 5,000, 10,000 and 8,000 steps. Every save is in `charts/ml_round2.json`, under `tries` |
+| 212 sentences of our own | What is left for learning of `data/synthetic/en.tsv` and `ML/sentences-en.txt`, without those for checking and testing: `sentences` in `ML/lexidrift_ml/data.py` |
 | Datasets | [Texts of others](../../../ML/texts/README.md) |
 
 The `then` and `than` example is tested in `crates/lexidrift-model/src/lib.rs`.
